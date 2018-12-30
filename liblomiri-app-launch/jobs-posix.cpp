@@ -214,7 +214,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
         {
             copyEnvByPrefix("QT_", env);
             copyEnvByPrefix("XDG_", env);
-            copyEnv("UBUNTU_APP_LAUNCH_XMIR_PATH", env);
 
             /* If we're in Lomiri we don't want to pass it's platform, we want
              * an application platform. */
@@ -285,9 +284,9 @@ std::shared_ptr<Application::Instance> POSIX::launch(
 
         /* Clean up env before shipping it */
         for (const auto& rmenv :
-             {"APP_XMIR_ENABLE", "APP_DIR", "APP_URIS", "APP_EXEC", "APP_EXEC_POLICY", "APP_LAUNCHER_PID",
+             {"APP_DIR", "APP_URIS", "APP_EXEC", "APP_EXEC_POLICY", "APP_LAUNCHER_PID",
               "INSTANCE_ID", "MIR_SERVER_PLATFORM_PATH", "MIR_SERVER_PROMPT_FILE", "MIR_SERVER_HOST_SOCKET",
-              "UBUNTU_APP_LAUNCH_OOM_HELPER", "UBUNTU_APP_LAUNCH_LEGACY_ROOT", "UBUNTU_APP_LAUNCH_XMIR_HELPER"})
+              "UBUNTU_APP_LAUNCH_OOM_HELPER", "UBUNTU_APP_LAUNCH_LEGACY_ROOT"})
         {
             removeEnv(rmenv, env);
         }
@@ -317,7 +316,7 @@ std::shared_ptr<Application::Instance> POSIX::launch(
         for(auto loop = commands.begin(); loop != commands.end(); ++loop)
         {
             argv.push_back(&(*loop)[0]);
-            g_debug(argv.back());
+            g_debug("%s", argv.back());
         }
         argv.push_back(NULL);
 
@@ -348,7 +347,7 @@ std::shared_ptr<Application::Instance> POSIX::launch(
 
             g_debug("execvpe failed from child.");
             g_debug("errno: %d", errno);
-            g_debug(strerror(errno));
+            g_debug("errmsg: %s", strerror(errno));
         }
         g_debug("child_pid: %d", child_pid);
         launchedpids.emplace_back(child_pid);
@@ -503,34 +502,6 @@ std::vector<std::string> POSIX::parseExec(std::list<std::pair<std::string, std::
     if (retval.empty())
     {
         g_warning("After parsing 'APP_EXEC=%s' we ended up with no tokens", exec.c_str());
-    }
-
-    /* See if we need the xmir helper */
-    if (findEnv("APP_XMIR_ENABLE", env) == "1" && getenv("DISPLAY") == nullptr)
-    {
-        retval.emplace(retval.begin(), findEnv("APP_ID", env));
-
-        auto snapenv = getenv("SNAP");
-        if (snapenv == nullptr)
-        {
-            auto xmirenv = getenv("UBUNTU_APP_LAUNCH_XMIR_HELPER");
-            if (xmirenv == nullptr)
-            {
-                retval.emplace(retval.begin(), XMIR_HELPER);
-            }
-            else
-            {
-                retval.emplace(retval.begin(), xmirenv);
-            }
-        }
-        else
-        {
-            /* If we're in a snap we need to use the utility which
-               gets us back into the snap */
-            std::string snappath{snapenv};
-
-            retval.emplace(retval.begin(), snappath + SNAPPY_XMIR);
-        }
     }
 
     /* See if we're doing apparmor by hand */
