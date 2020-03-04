@@ -34,7 +34,7 @@ namespace app_impls
     system as Snaps. This class connects to snapd to get information
     on the interfaces of the installed snaps and sees if any of them
     are applicable to the user session. Currently that means if the
-    command has the mir, lomiri, lomiri7 or x11 interfaces.
+    command has the mir, lomiri, unity7 or x11 interfaces.
 
     For Application IDs snaps use a very similar scheme to Click
     packages. The package field is the name of the snap package, typically

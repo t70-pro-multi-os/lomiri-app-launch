@@ -95,7 +95,7 @@ TEST_F(SnapdInfo, InterfacesForAppID)
                      SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(
                          SnapdMock::interfacesJson({{"lomiri", "test-package", {"foo"}},
                                                     {"noniface", "test-package", {"bar", "bamf", "bunny"}},
-                                                    {"lomiri7", "test-package", {"bar", "foo"}}})))}
+                                                    {"unity7", "test-package", {"bar", "foo"}}})))}
 
                    }};
 
@@ -107,7 +107,7 @@ TEST_F(SnapdInfo, InterfacesForAppID)
     mock.result();
 
     EXPECT_EQ(2, int(ifaces.size()));
-    EXPECT_NE(ifaces.end(), ifaces.find("lomiri7"));
+    EXPECT_NE(ifaces.end(), ifaces.find("unity7"));
     EXPECT_NE(ifaces.end(), ifaces.find("lomiri"));
 }
 

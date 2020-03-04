@@ -35,7 +35,7 @@ namespace app_store
  ************************/
 
 /** All the interfaces that we run XMir for by default */
-const std::set<std::string> X11_INTERFACES{"lomiri7", "x11"};
+const std::set<std::string> X11_INTERFACES{"unity7", "x11"};
 /** The interface to indicate direct Mir support */
 const std::string MIR_INTERFACE{"mir"};
 /** The interface to indicate Lomiri lifecycle support */

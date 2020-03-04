@@ -40,7 +40,7 @@ namespace app_impls
  ************************/
 
 /** All the interfaces that use X11 translation layers */
-const std::set<std::string> X11_INTERFACES{"lomiri7", "x11"};
+const std::set<std::string> X11_INTERFACES{"unity7", "x11"};
 /** The interface to indicate direct Mir support */
 const std::string MIR_INTERFACE{"mir"};
 /** The interface to indicate Lomiri lifecycle support */
