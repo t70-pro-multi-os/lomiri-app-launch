@@ -12,7 +12,7 @@ install(TARGETS oom-adjust-setuid-helper RUNTIME DESTINATION "${pkglibexecdir}")
 
 ########################
 # NOTE: This only can link to libraries that are in
-# the base UBUNTU CORE image. Which is basically libc
+# the base LOMIRI CORE image. Which is basically libc
 # and not much else. Don't add libs.
 ########################
 

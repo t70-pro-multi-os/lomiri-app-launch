@@ -5,4 +5,4 @@ Exec=qmlapp
 NoDisplay=false
 Hidden=false
 Terminal=false
-Icon=/snap/unity8-package/current/qmlapp.png
+Icon=/snap/lomiri-package/current/qmlapp.png

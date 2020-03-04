@@ -27,15 +27,15 @@
 #include <gtest/gtest.h>
 #include <libdbustest/dbus-test.h>
 
-class instanceMock : public ubuntu::app_launch::jobs::instance::Base
+class instanceMock : public lomiri::app_launch::jobs::instance::Base
 {
 public:
-    instanceMock(const ubuntu::app_launch::AppID& appId,
+    instanceMock(const lomiri::app_launch::AppID& appId,
                  const std::string& job,
                  const std::string& instance,
-                 const std::vector<ubuntu::app_launch::Application::URL>& urls,
-                 const std::shared_ptr<ubuntu::app_launch::Registry::Impl>& registry)
-        : ubuntu::app_launch::jobs::instance::Base(appId, job, instance, urls, registry)
+                 const std::vector<lomiri::app_launch::Application::URL>& urls,
+                 const std::shared_ptr<lomiri::app_launch::Registry::Impl>& registry)
+        : lomiri::app_launch::jobs::instance::Base(appId, job, instance, urls, registry)
     {
     }
 
@@ -66,17 +66,17 @@ protected:
         service.reset();
     }
 
-    ubuntu::app_launch::AppID simpleAppID()
+    lomiri::app_launch::AppID simpleAppID()
     {
-        return {ubuntu::app_launch::AppID::Package::from_raw("package"),
-                ubuntu::app_launch::AppID::AppName::from_raw("appname"),
-                ubuntu::app_launch::AppID::Version::from_raw("version")};
+        return {lomiri::app_launch::AppID::Package::from_raw("package"),
+                lomiri::app_launch::AppID::AppName::from_raw("appname"),
+                lomiri::app_launch::AppID::Version::from_raw("version")};
     }
 
     std::shared_ptr<instanceMock> simpleInstance()
     {
         return std::make_shared<instanceMock>(simpleAppID(), "application-job", "1234567890",
-                                              std::vector<ubuntu::app_launch::Application::URL>{}, registry->impl);
+                                              std::vector<lomiri::app_launch::Application::URL>{}, registry->impl);
     }
 };
 
@@ -102,7 +102,7 @@ TEST_F(JobBaseTest, isRunning)
 
 TEST_F(JobBaseTest, pauseResume)
 {
-    g_setenv("UBUNTU_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/jobs-base-proc", TRUE);
+    g_setenv("LOMIRI_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/jobs-base-proc", TRUE);
 
     /* Setup some spew */
     SpewMaster spew;
@@ -127,7 +127,7 @@ TEST_F(JobBaseTest, pauseResume)
 
     EXPECT_EQ(0u, spew.dataCnt());
 
-    EXPECT_EQ(std::to_string(int(ubuntu::app_launch::oom::paused())), spew.oomScore());
+    EXPECT_EQ(std::to_string(int(lomiri::app_launch::oom::paused())), spew.oomScore());
 
     /* Setup for Resume */
     EXPECT_CALL(dynamic_cast<RegistryImplMock&>(*registry->impl), zgSendEvent(simpleAppID(), ZEITGEIST_ZG_ACCESS_EVENT))
@@ -141,7 +141,7 @@ TEST_F(JobBaseTest, pauseResume)
 
     EXPECT_EVENTUALLY_FUNC_NE(gsize{0}, std::function<gsize()>{[&spew] { return spew.dataCnt(); }});
 
-    EXPECT_EQ(std::to_string(int(ubuntu::app_launch::oom::focused())), spew.oomScore());
+    EXPECT_EQ(std::to_string(int(lomiri::app_launch::oom::focused())), spew.oomScore());
 }
 
 TEST_F(JobBaseTest, pauseResumeNone)
@@ -169,7 +169,7 @@ TEST_F(JobBaseTest, pauseResumeNone)
 
 TEST_F(JobBaseTest, pauseResumeMany)
 {
-    g_setenv("UBUNTU_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/jobs-base-proc", TRUE);
+    g_setenv("LOMIRI_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/jobs-base-proc", TRUE);
 
     /* Setup some A TON OF spew */
     std::array<SpewMaster, 50> spews;
@@ -203,7 +203,7 @@ TEST_F(JobBaseTest, pauseResumeMany)
     {
         EXPECT_EQ(0u, spew.dataCnt());
 
-        EXPECT_EQ(std::to_string(int(ubuntu::app_launch::oom::paused())), spew.oomScore());
+        EXPECT_EQ(std::to_string(int(lomiri::app_launch::oom::paused())), spew.oomScore());
     }
 
     /* Setup for Resume */
@@ -223,6 +223,6 @@ TEST_F(JobBaseTest, pauseResumeMany)
     {
         EXPECT_EVENTUALLY_FUNC_NE(gsize{0}, std::function<gsize()>{[&spew] { return spew.dataCnt(); }});
 
-        EXPECT_EQ(std::to_string(int(ubuntu::app_launch::oom::focused())), spew.oomScore());
+        EXPECT_EQ(std::to_string(int(lomiri::app_launch::oom::focused())), spew.oomScore());
     }
 }

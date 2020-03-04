@@ -25,29 +25,29 @@
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
 #include <libdbustest/dbus-test.h>
-#include <unity/util/GObjectMemory.h>
-#include <unity/util/GlibMemory.h>
+#include <lomiri/util/GObjectMemory.h>
+#include <lomiri/util/GlibMemory.h>
 
 class AppStoreLegacy : public EventuallyFixture
 {
 protected:
-    std::unique_ptr<DbusTestService, unity::util::GObjectDeleter> service;
+    std::unique_ptr<DbusTestService, lomiri::util::GObjectDeleter> service;
     std::shared_ptr<RegistryMock> registry;
 
     virtual void SetUp()
     {
         setenv("XDG_DATA_DIRS", CMAKE_SOURCE_DIR, 1);
 
-        service = unity::util::unique_gobject(dbus_test_service_new(nullptr));
+        service = lomiri::util::unique_gobject(dbus_test_service_new(nullptr));
         dbus_test_service_start_tasks(service.get());
-        registry = std::make_shared<RegistryMock>(std::list<std::shared_ptr<ubuntu::app_launch::app_store::Base>>{},
-                                                  std::shared_ptr<ubuntu::app_launch::jobs::manager::Base>{});
+        registry = std::make_shared<RegistryMock>(std::list<std::shared_ptr<lomiri::app_launch::app_store::Base>>{},
+                                                  std::shared_ptr<lomiri::app_launch::jobs::manager::Base>{});
     }
 };
 
 TEST_F(AppStoreLegacy, Init)
 {
-    auto store = std::make_shared<ubuntu::app_launch::app_store::Legacy>(registry->impl);
+    auto store = std::make_shared<lomiri::app_launch::app_store::Legacy>(registry->impl);
     store.reset();
 }
 
@@ -63,10 +63,10 @@ TEST_F(AppStoreLegacy, FindApp)
                          {G_KEY_FILE_DESKTOP_KEY_EXEC, "foo"},
                      }}});
 
-    auto store = std::make_shared<ubuntu::app_launch::app_store::Legacy>(registry->impl);
+    auto store = std::make_shared<lomiri::app_launch::app_store::Legacy>(registry->impl);
 
-    EXPECT_TRUE(store->verifyAppname(ubuntu::app_launch::AppID::Package::from_raw({}),
-                                     ubuntu::app_launch::AppID::AppName::from_raw("testapp")));
+    EXPECT_TRUE(store->verifyAppname(lomiri::app_launch::AppID::Package::from_raw({}),
+                                     lomiri::app_launch::AppID::AppName::from_raw("testapp")));
 }
 
 TEST_F(AppStoreLegacy, RemoveApp)
@@ -81,10 +81,10 @@ TEST_F(AppStoreLegacy, RemoveApp)
                          {G_KEY_FILE_DESKTOP_KEY_EXEC, "foo"},
                      }}});
 
-    auto store = std::make_shared<ubuntu::app_launch::app_store::Legacy>(registry->impl);
+    auto store = std::make_shared<lomiri::app_launch::app_store::Legacy>(registry->impl);
 
     std::promise<std::string> removedAppId;
-    store->appRemoved().connect([&](const ubuntu::app_launch::AppID &appid) { removedAppId.set_value(appid); });
+    store->appRemoved().connect([&](const lomiri::app_launch::AppID &appid) { removedAppId.set_value(appid); });
 
     testdir.removeApp("testapp");
 
@@ -94,11 +94,11 @@ TEST_F(AppStoreLegacy, RemoveApp)
 TEST_F(AppStoreLegacy, AddedApp)
 {
     TestDirectory testdir;
-    auto store = std::make_shared<ubuntu::app_launch::app_store::Legacy>(registry->impl);
+    auto store = std::make_shared<lomiri::app_launch::app_store::Legacy>(registry->impl);
 
     std::promise<std::string> addedAppId;
     store->appAdded().connect(
-        [&](const std::shared_ptr<ubuntu::app_launch::Application> &app) { addedAppId.set_value(app->appId()); });
+        [&](const std::shared_ptr<lomiri::app_launch::Application> &app) { addedAppId.set_value(app->appId()); });
 
     testdir.addApp("testapp",
                    {{G_KEY_FILE_DESKTOP_GROUP,
@@ -134,14 +134,14 @@ TEST_F(AppStoreLegacy, ShadowDelete)
                           {G_KEY_FILE_DESKTOP_KEY_EXEC, "foo"},
                       }}});
 
-    auto store = std::make_shared<ubuntu::app_launch::app_store::Legacy>(registry->impl);
+    auto store = std::make_shared<lomiri::app_launch::app_store::Legacy>(registry->impl);
 
     std::promise<std::string> updatedAppId;
     store->infoChanged().connect(
-        [&](const std::shared_ptr<ubuntu::app_launch::Application> &app) { updatedAppId.set_value(app->appId()); });
+        [&](const std::shared_ptr<lomiri::app_launch::Application> &app) { updatedAppId.set_value(app->appId()); });
 
     std::promise<std::string> deleteAppId;
-    store->appRemoved().connect([&](const ubuntu::app_launch::AppID &appid) { deleteAppId.set_value(appid); });
+    store->appRemoved().connect([&](const lomiri::app_launch::AppID &appid) { deleteAppId.set_value(appid); });
     std::shared_future<std::string> deleteFuture = deleteAppId.get_future();
 
     testdir.removeApp("testapp");

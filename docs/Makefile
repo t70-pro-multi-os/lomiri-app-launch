@@ -94,9 +94,9 @@ qthelp:
 	@echo
 	@echo "Build finished; now you can run "qcollectiongenerator" with the" \
 	      ".qhcp project file in $(BUILDDIR)/qthelp, like this:"
-	@echo "# qcollectiongenerator $(BUILDDIR)/qthelp/UbuntuAppLaunch.qhcp"
+	@echo "# qcollectiongenerator $(BUILDDIR)/qthelp/LomiriAppLaunch.qhcp"
 	@echo "To view the help file:"
-	@echo "# assistant -collectionFile $(BUILDDIR)/qthelp/UbuntuAppLaunch.qhc"
+	@echo "# assistant -collectionFile $(BUILDDIR)/qthelp/LomiriAppLaunch.qhc"
 
 .PHONY: applehelp
 applehelp:
@@ -113,8 +113,8 @@ devhelp:
 	@echo
 	@echo "Build finished."
 	@echo "To view the help file:"
-	@echo "# mkdir -p $$HOME/.local/share/devhelp/UbuntuAppLaunch"
-	@echo "# ln -s $(BUILDDIR)/devhelp $$HOME/.local/share/devhelp/UbuntuAppLaunch"
+	@echo "# mkdir -p $$HOME/.local/share/devhelp/LomiriAppLaunch"
+	@echo "# ln -s $(BUILDDIR)/devhelp $$HOME/.local/share/devhelp/LomiriAppLaunch"
 	@echo "# devhelp"
 
 .PHONY: epub

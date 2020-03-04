@@ -56,9 +56,9 @@ protected:
         g_setenv("XDG_CACHE_HOME", CMAKE_SOURCE_DIR "/libertine-data", TRUE);
         g_setenv("XDG_DATA_HOME", CMAKE_SOURCE_DIR "/libertine-home", TRUE);
 
-        g_setenv("UBUNTU_APP_LAUNCH_SNAPD_SOCKET", SNAPD_LIST_APPS_SOCKET, TRUE);
-        g_setenv("UBUNTU_APP_LAUNCH_SNAP_BASEDIR", SNAP_BASEDIR, TRUE);
-        g_setenv("UBUNTU_APP_LAUNCH_DISABLE_SNAPD_TIMEOUT", "You betcha!", TRUE);
+        g_setenv("LOMIRI_APP_LAUNCH_SNAPD_SOCKET", SNAPD_LIST_APPS_SOCKET, TRUE);
+        g_setenv("LOMIRI_APP_LAUNCH_SNAP_BASEDIR", SNAP_BASEDIR, TRUE);
+        g_setenv("LOMIRI_APP_LAUNCH_DISABLE_SNAPD_TIMEOUT", "You betcha!", TRUE);
 #ifdef HAVE_LIBERTINE
         service = dbus_test_service_new(nullptr);
 
@@ -87,13 +87,13 @@ protected:
 #endif // HAVE_LIBERTINE
     }
 
-    bool findApp(const std::list<std::shared_ptr<ubuntu::app_launch::Application>>& apps, const std::string& appid)
+    bool findApp(const std::list<std::shared_ptr<lomiri::app_launch::Application>>& apps, const std::string& appid)
     {
-        return findApp(apps, ubuntu::app_launch::AppID::parse(appid));
+        return findApp(apps, lomiri::app_launch::AppID::parse(appid));
     }
 
-    bool findApp(const std::list<std::shared_ptr<ubuntu::app_launch::Application>>& apps,
-                 const ubuntu::app_launch::AppID& appId)
+    bool findApp(const std::list<std::shared_ptr<lomiri::app_launch::Application>>& apps,
+                 const lomiri::app_launch::AppID& appId)
     {
         try
         {
@@ -106,14 +106,14 @@ protected:
         }
     }
 
-    std::shared_ptr<ubuntu::app_launch::Application> getApp(
-        const std::list<std::shared_ptr<ubuntu::app_launch::Application>>& apps, const std::string& appid)
+    std::shared_ptr<lomiri::app_launch::Application> getApp(
+        const std::list<std::shared_ptr<lomiri::app_launch::Application>>& apps, const std::string& appid)
     {
-        return getApp(apps, ubuntu::app_launch::AppID::parse(appid));
+        return getApp(apps, lomiri::app_launch::AppID::parse(appid));
     }
 
-    std::shared_ptr<ubuntu::app_launch::Application> getApp(
-        const std::list<std::shared_ptr<ubuntu::app_launch::Application>>& apps, const ubuntu::app_launch::AppID& appId)
+    std::shared_ptr<lomiri::app_launch::Application> getApp(
+        const std::list<std::shared_ptr<lomiri::app_launch::Application>>& apps, const lomiri::app_launch::AppID& appId)
     {
         for (auto app : apps)
         {
@@ -126,11 +126,11 @@ protected:
         throw std::runtime_error{"Unable to find app: " + std::string{appId}};
     }
 
-    void printApps(const std::list<std::shared_ptr<ubuntu::app_launch::Application>>& apps)
+    void printApps(const std::list<std::shared_ptr<lomiri::app_launch::Application>>& apps)
     {
         g_debug("Got apps: %s",
                 std::accumulate(apps.begin(), apps.end(), std::string{},
-                                [](const std::string& prev, std::shared_ptr<ubuntu::app_launch::Application> app) {
+                                [](const std::string& prev, std::shared_ptr<lomiri::app_launch::Application> app) {
                                     if (prev.empty())
                                     {
                                         return std::string(app->appId());
@@ -146,24 +146,24 @@ protected:
 
 TEST_F(ListApps, ListLegacy)
 {
-    auto registry = std::make_shared<ubuntu::app_launch::Registry>();
-    ubuntu::app_launch::app_store::Legacy store(registry->impl);
+    auto registry = std::make_shared<lomiri::app_launch::Registry>();
+    lomiri::app_launch::app_store::Legacy store(registry->impl);
     auto apps = store.list();
 
     printApps(apps);
 
     EXPECT_EQ(1, int(apps.size()));
 
-    EXPECT_TRUE(findApp(apps, ubuntu::app_launch::AppID(ubuntu::app_launch::AppID::Package::from_raw({}),
-                                                        ubuntu::app_launch::AppID::AppName::from_raw("no-exec"),
-                                                        ubuntu::app_launch::AppID::Version::from_raw({}))));
+    EXPECT_TRUE(findApp(apps, lomiri::app_launch::AppID(lomiri::app_launch::AppID::Package::from_raw({}),
+                                                        lomiri::app_launch::AppID::AppName::from_raw("no-exec"),
+                                                        lomiri::app_launch::AppID::Version::from_raw({}))));
 }
 
 #ifdef HAVE_LIBERTINE
 TEST_F(ListApps, ListLibertine)
 {
-    auto registry = std::make_shared<ubuntu::app_launch::Registry>();
-    ubuntu::app_launch::app_store::Libertine store(registry->impl);
+    auto registry = std::make_shared<lomiri::app_launch::Registry>();
+    lomiri::app_launch::app_store::Libertine store(registry->impl);
     auto apps = store.list();
 
     printApps(apps);
@@ -178,21 +178,21 @@ TEST_F(ListApps, ListLibertine)
 static std::pair<std::string, std::string> interfaces{
     "GET /v2/interfaces HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
     SnapdMock::httpJsonResponse(
-        SnapdMock::snapdOkay(SnapdMock::interfacesJson({{"unity8", "unity8-package", {"foo", "bar"}},
-                                                        {"mir", "unity8-package", {"qmlapp"}},
-                                                        {"unity7", "unity8-package", {"foo"}},
-                                                        {"unity7", "unity7-package", {"single", "multiple"}},
+        SnapdMock::snapdOkay(SnapdMock::interfacesJson({{"lomiri", "lomiri-package", {"foo", "bar"}},
+                                                        {"mir", "lomiri-package", {"qmlapp"}},
+                                                        {"lomiri7", "lomiri-package", {"foo"}},
+                                                        {"lomiri7", "lomiri7-package", {"single", "multiple"}},
                                                         {"x11", "x11-package", {"multiple", "hidden"}}
 
         })))};
 static std::pair<std::string, std::string> u8Package{
-    "GET /v2/snaps/unity8-package HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
+    "GET /v2/snaps/lomiri-package HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
     SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(
-        SnapdMock::packageJson("unity8-package", "active", "app", "1.2.3.4", "x123", {"foo", "bar", "qmlapp"})))};
+        SnapdMock::packageJson("lomiri-package", "active", "app", "1.2.3.4", "x123", {"foo", "bar", "qmlapp"})))};
 static std::pair<std::string, std::string> u7Package{
-    "GET /v2/snaps/unity7-package HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
+    "GET /v2/snaps/lomiri7-package HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
     SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(SnapdMock::packageJson(
-        "unity7-package", "active", "app", "1.2.3.4", "x123", {"scope", "single", "multiple"})))};
+        "lomiri7-package", "active", "app", "1.2.3.4", "x123", {"scope", "single", "multiple"})))};
 static std::pair<std::string, std::string> x11Package{
     "GET /v2/snaps/x11-package HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
     SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(
@@ -201,13 +201,13 @@ static std::pair<std::string, std::string> x11Package{
 TEST_F(ListApps, ListSnap)
 {
     SnapdMock mock{SNAPD_LIST_APPS_SOCKET,
-                   {interfaces, u8Package,                                             /* unity8 check */
+                   {interfaces, u8Package,                                             /* lomiri check */
                     interfaces, u8Package, u8Package,                                  /* mir check */
-                    interfaces, u8Package, u7Package, u7Package, u7Package, u8Package, /* unity7 check */
+                    interfaces, u8Package, u7Package, u7Package, u7Package, u8Package, /* lomiri7 check */
                     interfaces, x11Package, x11Package, x11Package}};                  /* x11 check */
-    auto registry = std::make_shared<ubuntu::app_launch::Registry>();
+    auto registry = std::make_shared<lomiri::app_launch::Registry>();
 
-    ubuntu::app_launch::app_store::Snap store(registry->impl);
+    lomiri::app_launch::app_store::Snap store(registry->impl);
     auto apps = store.list();
 
     printApps(apps);
@@ -215,46 +215,46 @@ TEST_F(ListApps, ListSnap)
     mock.result();
 
     EXPECT_EQ(5, int(apps.size()));
-    EXPECT_TRUE(findApp(apps, "unity8-package_foo_x123"));
-    EXPECT_TRUE(findApp(apps, "unity8-package_qmlapp_x123"));
-    EXPECT_TRUE(findApp(apps, "unity7-package_single_x123"));
-    EXPECT_TRUE(findApp(apps, "unity7-package_multiple_x123"));
+    EXPECT_TRUE(findApp(apps, "lomiri-package_foo_x123"));
+    EXPECT_TRUE(findApp(apps, "lomiri-package_qmlapp_x123"));
+    EXPECT_TRUE(findApp(apps, "lomiri7-package_single_x123"));
+    EXPECT_TRUE(findApp(apps, "lomiri7-package_multiple_x123"));
     EXPECT_TRUE(findApp(apps, "x11-package_multiple_x123"));
 
-    EXPECT_FALSE(findApp(apps, "unity8-package_bar_x123"));
-    EXPECT_FALSE(findApp(apps, "unity7-package_scope_x123"));
+    EXPECT_FALSE(findApp(apps, "lomiri-package_bar_x123"));
+    EXPECT_FALSE(findApp(apps, "lomiri7-package_scope_x123"));
     EXPECT_FALSE(findApp(apps, "x11-package_hidden_x123"));
 
-    EXPECT_TRUE(getApp(apps, "unity8-package_foo_x123")->info()->supportsUbuntuLifecycle());
-    EXPECT_FALSE(getApp(apps, "unity7-package_single_x123")->info()->supportsUbuntuLifecycle());
-    EXPECT_FALSE(getApp(apps, "unity7-package_multiple_x123")->info()->supportsUbuntuLifecycle());
+    EXPECT_TRUE(getApp(apps, "lomiri-package_foo_x123")->info()->supportsLomiriLifecycle());
+    EXPECT_FALSE(getApp(apps, "lomiri7-package_single_x123")->info()->supportsLomiriLifecycle());
+    EXPECT_FALSE(getApp(apps, "lomiri7-package_multiple_x123")->info()->supportsLomiriLifecycle());
 
-    EXPECT_FALSE(std::dynamic_pointer_cast<ubuntu::app_launch::app_info::Desktop>(
+    EXPECT_FALSE(std::dynamic_pointer_cast<lomiri::app_launch::app_info::Desktop>(
                     getApp(apps, "x11-package_multiple_x123")->info())
                     ->xMirEnable());
-    EXPECT_FALSE(std::dynamic_pointer_cast<ubuntu::app_launch::app_info::Desktop>(
-                    getApp(apps, "unity7-package_single_x123")->info())
+    EXPECT_FALSE(std::dynamic_pointer_cast<lomiri::app_launch::app_info::Desktop>(
+                    getApp(apps, "lomiri7-package_single_x123")->info())
                     ->xMirEnable());
-    EXPECT_FALSE(std::dynamic_pointer_cast<ubuntu::app_launch::app_info::Desktop>(
-                    getApp(apps, "unity8-package_foo_x123")->info())
+    EXPECT_FALSE(std::dynamic_pointer_cast<lomiri::app_launch::app_info::Desktop>(
+                    getApp(apps, "lomiri-package_foo_x123")->info())
                     ->xMirEnable());
-    EXPECT_FALSE(std::dynamic_pointer_cast<ubuntu::app_launch::app_info::Desktop>(
-                     getApp(apps, "unity8-package_qmlapp_x123")->info())
+    EXPECT_FALSE(std::dynamic_pointer_cast<lomiri::app_launch::app_info::Desktop>(
+                     getApp(apps, "lomiri-package_qmlapp_x123")->info())
                      ->xMirEnable());
 }
 
 TEST_F(ListApps, ListAll)
 {
     SnapdMock mock{SNAPD_LIST_APPS_SOCKET,
-                   {interfaces, u8Package,                                             /* unity8 check */
+                   {interfaces, u8Package,                                             /* lomiri check */
                     interfaces, u8Package, u8Package,                                  /* mir check */
-                    interfaces, u8Package, u7Package, u7Package, u7Package, u8Package, /* unity7 check */
+                    interfaces, u8Package, u7Package, u7Package, u7Package, u8Package, /* lomiri7 check */
                     interfaces, x11Package, x11Package, x11Package}};                  /* x11 check */
 
-    auto registry = std::make_shared<ubuntu::app_launch::Registry>();
+    auto registry = std::make_shared<lomiri::app_launch::Registry>();
 
     /* Get all the apps */
-    auto apps = ubuntu::app_launch::Registry::installedApps(registry);
+    auto apps = lomiri::app_launch::Registry::installedApps(registry);
 
     printApps(apps);
 

@@ -5,4 +5,4 @@ Exec=foo %U
 NoDisplay=false
 Hidden=false
 Terminal=false
-Icon=/snap/unity8-package/current/foo.png
+Icon=/snap/lomiri-package/current/foo.png

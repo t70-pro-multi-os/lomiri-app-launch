@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 #
-# Ubuntu App Launch documentation build configuration file, created by
+# Lomiri App Launch documentation build configuration file, created by
 # sphinx-quickstart on Thu Apr  7 09:22:13 2016.
 #
 # This file is execfile()d with the current directory set to its
@@ -43,8 +43,8 @@ extensions = [
 ]
 
 # Breathe projects
-breathe_projects = { 'libubuntu-app-launch': '../xml/' }
-breathe_default_project = 'libubuntu-app-launch'
+breathe_projects = { 'liblomiri-app-launch': '../xml/' }
+breathe_default_project = 'liblomiri-app-launch'
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
@@ -61,7 +61,7 @@ source_suffix = '.rst'
 master_doc = 'index'
 
 # General information about the project.
-project = 'Ubuntu App Launch'
+project = 'Lomiri App Launch'
 copyright = '2016, Canonical'
 author = 'Ted Gould'
 
@@ -215,7 +215,7 @@ html_static_path = ['_static']
 #html_search_scorer = 'scorer.js'
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = 'UbuntuAppLaunchdoc'
+htmlhelp_basename = 'LomiriAppLaunchdoc'
 
 # -- Options for LaTeX output ---------------------------------------------
 
@@ -237,7 +237,7 @@ latex_elements = {
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-    (master_doc, 'UbuntuAppLaunch.tex', 'Ubuntu App Launch Documentation',
+    (master_doc, 'LomiriAppLaunch.tex', 'Lomiri App Launch Documentation',
      'Ted Gould', 'manual'),
 ]
 
@@ -267,7 +267,7 @@ latex_documents = [
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    (master_doc, 'ubuntuapplaunch', 'Ubuntu App Launch Documentation',
+    (master_doc, 'lomiriapplaunch', 'Lomiri App Launch Documentation',
      [author], 1)
 ]
 
@@ -281,8 +281,8 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-    (master_doc, 'UbuntuAppLaunch', 'Ubuntu App Launch Documentation',
-     author, 'UbuntuAppLaunch', 'One line description of project.',
+    (master_doc, 'LomiriAppLaunch', 'Lomiri App Launch Documentation',
+     author, 'LomiriAppLaunch', 'One line description of project.',
      'Miscellaneous'),
 ]
 

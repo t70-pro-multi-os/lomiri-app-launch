@@ -58,11 +58,11 @@ protected:
         return keyfile;
     }
 
-    ubuntu::app_launch::AppID simpleAppID()
+    lomiri::app_launch::AppID simpleAppID()
     {
-        return {ubuntu::app_launch::AppID::Package::from_raw("package"),
-                ubuntu::app_launch::AppID::AppName::from_raw("appname"),
-                ubuntu::app_launch::AppID::Version::from_raw("version")};
+        return {lomiri::app_launch::AppID::Package::from_raw("package"),
+                lomiri::app_launch::AppID::AppName::from_raw("appname"),
+                lomiri::app_launch::AppID::Version::from_raw("version")};
     }
 
     const std::string test_desktop_env;
@@ -70,7 +70,7 @@ protected:
     std::shared_ptr<RegistryMock> registry_;
     std::shared_ptr<DbusTestService> service_;
 
-    std::shared_ptr<ubuntu::app_launch::Registry> registry()
+    std::shared_ptr<lomiri::app_launch::Registry> registry()
     {
         if (!registry_)
         {
@@ -94,8 +94,8 @@ protected:
 
 TEST_F(ApplicationInfoDesktop, DefaultState)
 {
-    auto appinfo = ubuntu::app_launch::app_info::Desktop(simpleAppID(), defaultKeyfile(), "/", {},
-                                                         ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr);
+    auto appinfo = lomiri::app_launch::app_info::Desktop(simpleAppID(), defaultKeyfile(), "/", {},
+                                                         lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr);
 
     EXPECT_EQ("Foo App", appinfo.name().value());
     EXPECT_EQ("", appinfo.description().value());
@@ -117,58 +117,58 @@ TEST_F(ApplicationInfoDesktop, DefaultState)
 
     EXPECT_FALSE(appinfo.rotatesWindowContents().value());
 
-    EXPECT_FALSE(appinfo.supportsUbuntuLifecycle().value());
+    EXPECT_FALSE(appinfo.supportsLomiriLifecycle().value());
 }
 
 TEST_F(ApplicationInfoDesktop, KeyfileErrors)
 {
     // empty
-    EXPECT_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), {}, "/", {},
-                                                       ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr),
+    EXPECT_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), {}, "/", {},
+                                                       lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr),
                  std::runtime_error);
 
     // empty name
     auto noname = defaultKeyfile();
     g_key_file_remove_key(noname.get(), DESKTOP, "Name", nullptr);
-    EXPECT_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), noname, "/", {},
-                                                       ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr),
+    EXPECT_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), noname, "/", {},
+                                                       lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr),
                  std::runtime_error);
 
     // wrong type
     auto wrongtype = defaultKeyfile();
     g_key_file_set_string(wrongtype.get(), DESKTOP, "Type", "MimeType");
-    EXPECT_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), wrongtype, "/", {},
-                                                       ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr),
+    EXPECT_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), wrongtype, "/", {},
+                                                       lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr),
                  std::runtime_error);
 
     // not displayable
     auto nodisplay = defaultKeyfile();
     g_key_file_set_boolean(nodisplay.get(), DESKTOP, "NoDisplay", TRUE);
-    EXPECT_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), nodisplay, "/", {},
-                                                       ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr),
+    EXPECT_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), nodisplay, "/", {},
+                                                       lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr),
                  std::runtime_error);
-    EXPECT_NO_THROW(ubuntu::app_launch::app_info::Desktop(
-        simpleAppID(), nodisplay, "/", {}, ubuntu::app_launch::app_info::DesktopFlags::ALLOW_NO_DISPLAY, nullptr));
+    EXPECT_NO_THROW(lomiri::app_launch::app_info::Desktop(
+        simpleAppID(), nodisplay, "/", {}, lomiri::app_launch::app_info::DesktopFlags::ALLOW_NO_DISPLAY, nullptr));
 
     // hidden
     auto hidden = defaultKeyfile();
     g_key_file_set_string(hidden.get(), DESKTOP, "Hidden", "true");
-    EXPECT_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), hidden, "/", {},
-                                                       ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr),
+    EXPECT_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), hidden, "/", {},
+                                                       lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr),
                  std::runtime_error);
 
-    // not shown in Unity
+    // not shown in Lomiri
     auto notshowin = defaultKeyfile();
     g_key_file_set_string(notshowin.get(), DESKTOP, "NotShowIn", ("Gnome;" + test_desktop_env + ";").c_str());
-    EXPECT_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), notshowin, "/", {},
-                                                       ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr),
+    EXPECT_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), notshowin, "/", {},
+                                                       lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr),
                  std::runtime_error);
 
-    // only show in not Unity
+    // only show in not Lomiri
     auto onlyshowin = defaultKeyfile();
     g_key_file_set_string(onlyshowin.get(), DESKTOP, "OnlyShowIn", "KDE;Gnome;");
-    EXPECT_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), onlyshowin, "/", {},
-                                                       ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr),
+    EXPECT_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), onlyshowin, "/", {},
+                                                       lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr),
                  std::runtime_error);
 }
 
@@ -178,23 +178,23 @@ TEST_F(ApplicationInfoDesktop, KeyfileIconPatterns)
     std::string datadir = "/foo/usr/share";
     std::string basedir = "/foo";
 
-    auto defappinfo = ubuntu::app_launch::app_info::Desktop(simpleAppID(), defkeyfile, datadir, basedir,
-                                                            ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr);
+    auto defappinfo = lomiri::app_launch::app_info::Desktop(simpleAppID(), defkeyfile, datadir, basedir,
+                                                            lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr);
     EXPECT_EQ("/foo/usr/share/foo.png", defappinfo.iconPath().value());
 
     auto rootkeyfile = defaultKeyfile();
     g_key_file_set_string(rootkeyfile.get(), DESKTOP, "Icon", "/bar/foo.png");
-    auto rootappinfo = ubuntu::app_launch::app_info::Desktop(simpleAppID(), rootkeyfile, datadir, basedir,
-                                                             ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr);
+    auto rootappinfo = lomiri::app_launch::app_info::Desktop(simpleAppID(), rootkeyfile, datadir, basedir,
+                                                             lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr);
     EXPECT_EQ("/foo/bar/foo.png", rootappinfo.iconPath().value());
 }
 
 TEST_F(ApplicationInfoDesktop, KeyfileDefaultDepartment)
 {
     auto keyfile = defaultKeyfile();
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Default-Department-ID", "foo");
-    EXPECT_NO_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                          ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr));
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Default-Department-ID", "foo");
+    EXPECT_NO_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                          lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr));
 }
 
 TEST_F(ApplicationInfoDesktop, KeyfileScreenshotPath)
@@ -202,8 +202,8 @@ TEST_F(ApplicationInfoDesktop, KeyfileScreenshotPath)
     auto keyfile = defaultKeyfile();
     g_key_file_set_string(keyfile.get(), DESKTOP, "X-Screenshot", "foo.png");
     EXPECT_EQ("/foo.png",
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .screenshotPath()
                   .value());
 }
@@ -215,8 +215,8 @@ TEST_F(ApplicationInfoDesktop, KeyfileKeywords)
     auto keyfile = defaultKeyfile();
     g_key_file_set_string(keyfile.get(), DESKTOP, "Keywords", "foo;bar;baz;");
     EXPECT_EQ(expectedKeywords,
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .keywords()
                   .value());
 }
@@ -226,155 +226,155 @@ TEST_F(ApplicationInfoDesktop, KeyfileShowListEdgeCases)
     // Not appearing in not show list
     auto notshowin = defaultKeyfile();
     g_key_file_set_string(notshowin.get(), DESKTOP, "NotShowIn", "Gnome;KDE;");
-    EXPECT_NO_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), notshowin, "/", {},
-                                                          ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr));
+    EXPECT_NO_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), notshowin, "/", {},
+                                                          lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr));
 
     // Appearing explicitly in only show list
     auto onlyshowin = defaultKeyfile();
     g_key_file_set_string(onlyshowin.get(), DESKTOP, "OnlyShowIn", (test_desktop_env + ";Gnome;").c_str());
-    EXPECT_NO_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), onlyshowin, "/", {},
-                                                          ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr));
+    EXPECT_NO_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), onlyshowin, "/", {},
+                                                          lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr));
 
     // Appearing explicitly in only show list not first
     auto onlyshowinmiddle = defaultKeyfile();
     g_key_file_set_string(onlyshowinmiddle.get(), DESKTOP, "OnlyShowIn",
                           ("Gnome;" + test_desktop_env + ";KDE;").c_str());
-    EXPECT_NO_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), onlyshowinmiddle, "/", {},
-                                                          ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr));
+    EXPECT_NO_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), onlyshowinmiddle, "/", {},
+                                                          lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr));
 
     // Chance current to be a list
     setenv("XDG_CURRENT_DESKTOP", ("notafreedesktop:" + test_desktop_env + "::someotherdesktop").c_str(), true);
 
     // Make sure we can parse it and just not blow up
     auto base = defaultKeyfile();
-    EXPECT_NO_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), base, "/", {},
-                                                          ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr));
+    EXPECT_NO_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), base, "/", {},
+                                                          lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr));
 
     // Put in both, make sure we reject
     auto everything = defaultKeyfile();
     g_key_file_set_string(everything.get(), DESKTOP, "OnlyShowIn", ("Gnome;" + test_desktop_env + ";KDE;").c_str());
     g_key_file_set_string(everything.get(), DESKTOP, "NotShowIn", ("Gnome;" + test_desktop_env + ";").c_str());
-    EXPECT_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), everything, "/", {},
-                                                       ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr),
+    EXPECT_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), everything, "/", {},
+                                                       lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr),
                  std::runtime_error);
 
     // Reject us
     auto notlist = defaultKeyfile();
     g_key_file_set_string(notlist.get(), DESKTOP, "NotShowIn", ("Gnome;Foo;" + test_desktop_env + ";KDE;").c_str());
-    EXPECT_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), notlist, "/", {},
-                                                       ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr),
+    EXPECT_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), notlist, "/", {},
+                                                       lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr),
                  std::runtime_error);
 
     // Only Show us
     g_key_file_set_string(onlyshowin.get(), DESKTOP, "OnlyShowIn", (test_desktop_env + ";Gnome;").c_str());
-    EXPECT_NO_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), onlyshowin, "/", {},
-                                                          ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr));
+    EXPECT_NO_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), onlyshowin, "/", {},
+                                                          lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr));
 
     // Make sure we can still go with nothing set
     auto notset = defaultKeyfile();
-    EXPECT_NO_THROW(ubuntu::app_launch::app_info::Desktop(simpleAppID(), notset, "/", {},
-                                                          ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr));
+    EXPECT_NO_THROW(lomiri::app_launch::app_info::Desktop(simpleAppID(), notset, "/", {},
+                                                          lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr));
 }
 
 TEST_F(ApplicationInfoDesktop, Orientations)
 {
-    ubuntu::app_launch::Application::Info::Orientations defaultOrientations =
+    lomiri::app_launch::Application::Info::Orientations defaultOrientations =
         {portrait : true, landscape : true, invertedPortrait : true, invertedLandscape : true};
 
     auto keyfile = defaultKeyfile();
 
     EXPECT_EQ(defaultOrientations,
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations", "this should not parse");
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations", "this should not parse");
     EXPECT_EQ(defaultOrientations,
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations", "this;should;not;parse;");
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations", "this;should;not;parse;");
     EXPECT_EQ(defaultOrientations,
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations", "portrait;");
-    EXPECT_EQ((ubuntu::app_launch::Application::Info::
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations", "portrait;");
+    EXPECT_EQ((lomiri::app_launch::Application::Info::
                Orientations{portrait : true, landscape : false, invertedPortrait : false, invertedLandscape : false}),
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations", "landscape;portrait;");
-    EXPECT_EQ((ubuntu::app_launch::Application::Info::
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations", "landscape;portrait;");
+    EXPECT_EQ((lomiri::app_launch::Application::Info::
                Orientations{portrait : true, landscape : true, invertedPortrait : false, invertedLandscape : false}),
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations",
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations",
                           "landscape  ;  portrait;    invertedPortrait");
-    EXPECT_EQ((ubuntu::app_launch::Application::Info::
+    EXPECT_EQ((lomiri::app_launch::Application::Info::
                Orientations{portrait : true, landscape : true, invertedPortrait : true, invertedLandscape : false}),
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations", "portrait;landscape;");
-    EXPECT_EQ((ubuntu::app_launch::Application::Info::
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations", "portrait;landscape;");
+    EXPECT_EQ((lomiri::app_launch::Application::Info::
                Orientations{portrait : true, landscape : true, invertedPortrait : false, invertedLandscape : false}),
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations",
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations",
                           "portrait;landscape;invertedportrait;invertedlandscape;");
-    EXPECT_EQ((ubuntu::app_launch::Application::Info::
+    EXPECT_EQ((lomiri::app_launch::Application::Info::
                Orientations{portrait : true, landscape : true, invertedPortrait : true, invertedLandscape : true}),
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations", "PORTRAIT;");
-    EXPECT_EQ((ubuntu::app_launch::Application::Info::
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations", "PORTRAIT;");
+    EXPECT_EQ((lomiri::app_launch::Application::Info::
                Orientations{portrait : true, landscape : false, invertedPortrait : false, invertedLandscape : false}),
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations",
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations",
                           "pOrTraIt;lANDscApE;inVErtEDpORtrAit;iNVErtEDLAnDsCapE;");
-    EXPECT_EQ((ubuntu::app_launch::Application::Info::
+    EXPECT_EQ((lomiri::app_launch::Application::Info::
                Orientations{portrait : true, landscape : true, invertedPortrait : true, invertedLandscape : true}),
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations", "primary;");
-    EXPECT_EQ((ubuntu::app_launch::Application::Info::
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations", "primary;");
+    EXPECT_EQ((lomiri::app_launch::Application::Info::
                Orientations{portrait : false, landscape : false, invertedPortrait : false, invertedLandscape : false}),
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 
-    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Ubuntu-Supported-Orientations", "foobar;primary;");
+    g_key_file_set_string(keyfile.get(), DESKTOP, "X-Lomiri-Supported-Orientations", "foobar;primary;");
     EXPECT_EQ(defaultOrientations,
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, nullptr)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, nullptr)
                   .supportedOrientations());
 }
 
 TEST_F(ApplicationInfoDesktop, Popularity)
 {
     EXPECT_CALL(*zgWatcher(), lookupAppPopularity(simpleAppID()))
-        .WillOnce(testing::Return(ubuntu::app_launch::Application::Info::Popularity::from_raw(5u)));
+        .WillOnce(testing::Return(lomiri::app_launch::Application::Info::Popularity::from_raw(5u)));
 
     auto keyfile = defaultKeyfile();
     EXPECT_EQ(5u,
-              ubuntu::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
-                                                    ubuntu::app_launch::app_info::DesktopFlags::NONE, registry()->impl)
+              lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                    lomiri::app_launch::app_info::DesktopFlags::NONE, registry()->impl)
                   .popularity()
                   .value());
 }

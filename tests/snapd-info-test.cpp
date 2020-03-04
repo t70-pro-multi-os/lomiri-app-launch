@@ -30,7 +30,7 @@ class SnapdInfo : public ::testing::Test
 protected:
     virtual void SetUp()
     {
-        g_setenv("UBUNTU_APP_LAUNCH_SNAPD_SOCKET", LOCAL_SNAPD_TEST_SOCKET, TRUE);
+        g_setenv("LOMIRI_APP_LAUNCH_SNAPD_SOCKET", LOCAL_SNAPD_TEST_SOCKET, TRUE);
     }
 
     virtual void TearDown()
@@ -41,7 +41,7 @@ protected:
 
 TEST_F(SnapdInfo, Init)
 {
-    auto info = std::make_shared<ubuntu::app_launch::snapd::Info>();
+    auto info = std::make_shared<lomiri::app_launch::snapd::Info>();
 
     info.reset();
 }
@@ -52,9 +52,9 @@ TEST_F(SnapdInfo, PackageInfo)
                    {{"GET /v2/snaps/test-package HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
                      SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(SnapdMock::packageJson(
                          "test-package", "active", "app", "1.2.3.4", "x123", {"foo", "bar"})))}}};
-    auto info = std::make_shared<ubuntu::app_launch::snapd::Info>();
+    auto info = std::make_shared<lomiri::app_launch::snapd::Info>();
 
-    auto pkginfo = info->pkgInfo(ubuntu::app_launch::AppID::Package::from_raw("test-package"));
+    auto pkginfo = info->pkgInfo(lomiri::app_launch::AppID::Package::from_raw("test-package"));
 
     mock.result();
 
@@ -72,20 +72,20 @@ TEST_F(SnapdInfo, AppsForInterface)
     SnapdMock mock{LOCAL_SNAPD_TEST_SOCKET,
                    {{"GET /v2/interfaces HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
                      SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(
-                         SnapdMock::interfacesJson({{"unity8", "test-package", {"foo", "bar"}}})))},
+                         SnapdMock::interfacesJson({{"lomiri", "test-package", {"foo", "bar"}}})))},
                     {"GET /v2/snaps/test-package HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
                      SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(SnapdMock::packageJson(
                          "test-package", "active", "app", "1.2.3.4", "x123", {"foo", "bar"})))}}};
 
-    auto info = std::make_shared<ubuntu::app_launch::snapd::Info>();
+    auto info = std::make_shared<lomiri::app_launch::snapd::Info>();
 
-    auto apps = info->appsForInterface("unity8");
+    auto apps = info->appsForInterface("lomiri");
 
     mock.result();
 
     EXPECT_EQ(2, int(apps.size()));
-    EXPECT_NE(apps.end(), apps.find(ubuntu::app_launch::AppID::parse("test-package_foo_x123")));
-    EXPECT_NE(apps.end(), apps.find(ubuntu::app_launch::AppID::parse("test-package_bar_x123")));
+    EXPECT_NE(apps.end(), apps.find(lomiri::app_launch::AppID::parse("test-package_foo_x123")));
+    EXPECT_NE(apps.end(), apps.find(lomiri::app_launch::AppID::parse("test-package_bar_x123")));
 }
 
 TEST_F(SnapdInfo, InterfacesForAppID)
@@ -93,22 +93,22 @@ TEST_F(SnapdInfo, InterfacesForAppID)
     SnapdMock mock{LOCAL_SNAPD_TEST_SOCKET,
                    {{"GET /v2/interfaces HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
                      SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(
-                         SnapdMock::interfacesJson({{"unity8", "test-package", {"foo"}},
+                         SnapdMock::interfacesJson({{"lomiri", "test-package", {"foo"}},
                                                     {"noniface", "test-package", {"bar", "bamf", "bunny"}},
-                                                    {"unity7", "test-package", {"bar", "foo"}}})))}
+                                                    {"lomiri7", "test-package", {"bar", "foo"}}})))}
 
                    }};
 
-    auto info = std::make_shared<ubuntu::app_launch::snapd::Info>();
-    auto appid = ubuntu::app_launch::AppID::parse("test-package_foo_x123");
+    auto info = std::make_shared<lomiri::app_launch::snapd::Info>();
+    auto appid = lomiri::app_launch::AppID::parse("test-package_foo_x123");
 
     auto ifaces = info->interfacesForAppId(appid);
 
     mock.result();
 
     EXPECT_EQ(2, int(ifaces.size()));
-    EXPECT_NE(ifaces.end(), ifaces.find("unity7"));
-    EXPECT_NE(ifaces.end(), ifaces.find("unity8"));
+    EXPECT_NE(ifaces.end(), ifaces.find("lomiri7"));
+    EXPECT_NE(ifaces.end(), ifaces.find("lomiri"));
 }
 
 TEST_F(SnapdInfo, BadJson)
@@ -124,17 +124,17 @@ TEST_F(SnapdInfo, BadJson)
              SnapdMock::httpJsonResponse(SnapdMock::snapdOkay("'«This is not an object»'"))},
 
         }};
-    auto info = std::make_shared<ubuntu::app_launch::snapd::Info>();
+    auto info = std::make_shared<lomiri::app_launch::snapd::Info>();
 
-    auto badjson = info->pkgInfo(ubuntu::app_launch::AppID::Package::from_raw("test-package"));
+    auto badjson = info->pkgInfo(lomiri::app_launch::AppID::Package::from_raw("test-package"));
 
     EXPECT_EQ(nullptr, badjson);
 
-    auto err404 = info->pkgInfo(ubuntu::app_launch::AppID::Package::from_raw("test-package"));
+    auto err404 = info->pkgInfo(lomiri::app_launch::AppID::Package::from_raw("test-package"));
 
     EXPECT_EQ(nullptr, err404);
 
-    auto noobj = info->pkgInfo(ubuntu::app_launch::AppID::Package::from_raw("test-package"));
+    auto noobj = info->pkgInfo(lomiri::app_launch::AppID::Package::from_raw("test-package"));
 
     EXPECT_EQ(nullptr, noobj);
 
@@ -144,9 +144,9 @@ TEST_F(SnapdInfo, BadJson)
 
 TEST_F(SnapdInfo, NoSocket)
 {
-    auto info = std::make_shared<ubuntu::app_launch::snapd::Info>();
+    auto info = std::make_shared<lomiri::app_launch::snapd::Info>();
 
-    auto nosocket = info->pkgInfo(ubuntu::app_launch::AppID::Package::from_raw("test-package"));
+    auto nosocket = info->pkgInfo(lomiri::app_launch::AppID::Package::from_raw("test-package"));
 
     EXPECT_EQ(nullptr, nosocket);
 }

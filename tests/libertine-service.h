@@ -70,7 +70,7 @@ public:
     {
         std::call_once(uniqueflag, [this]() {
             namewatcher = g_bus_watch_name(
-                G_BUS_TYPE_SESSION, "com.canonical.libertine.Service", G_BUS_NAME_WATCHER_FLAGS_NONE,
+                G_BUS_TYPE_SESSION, "com.lomiri.libertine.Service", G_BUS_NAME_WATCHER_FLAGS_NONE,
                 [](GDBusConnection *con, const gchar *name, const gchar *name_owner, gpointer user_data) {
                     auto pthis = static_cast<LibertineService *>(user_data);
                     pthis->uniquename = name_owner;

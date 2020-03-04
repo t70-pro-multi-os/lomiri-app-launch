@@ -5,5 +5,5 @@ Exec=xfoo
 NoDisplay=false
 Hidden=false
 Terminal=false
-X-Ubuntu-XMir-Enable=true
+X-Lomiri-XMir-Enable=true
 Icon=xmir.png

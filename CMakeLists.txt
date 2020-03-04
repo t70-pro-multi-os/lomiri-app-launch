@@ -1,4 +1,4 @@
-project(ubuntu-app-launch C CXX)
+project(lomiri-app-launch C CXX)
 cmake_minimum_required(VERSION 2.8.9)
 
 ##########################
@@ -44,10 +44,10 @@ set(CMAKE_INSTALL_FULL_PKGLIBEXECDIR "${CMAKE_INSTALL_FULL_LIBEXECDIR}/${CMAKE_P
 set(CMAKE_INSTALL_FULL_PKGDATADIR "${CMAKE_INSTALL_FULL_DATADIR}/${CMAKE_PROJECT_NAME}")
 
 execute_process(COMMAND dpkg-architecture -qDEB_BUILD_MULTIARCH
-	OUTPUT_VARIABLE UBUNTU_APP_LAUNCH_ARCH
+	OUTPUT_VARIABLE LOMIRI_APP_LAUNCH_ARCH
 	OUTPUT_STRIP_TRAILING_WHITESPACE
 )
-set(ubuntu_app_launch_arch "${UBUNTU_APP_LAUNCH_ARCH}")
+set(lomiri_app_launch_arch "${LOMIRI_APP_LAUNCH_ARCH}")
 
 add_compile_options(
 # Because we believe in quality
@@ -97,16 +97,16 @@ endif(${LIBERTINE_FOUND})
 pkg_check_modules(CURL libcurl>=7.47)
 include_directories(${CURL_INCLUDE_DIRS})
 
-pkg_check_modules(UNITY_API REQUIRED libunity-api)
-include_directories(${UNITY_API_INCLUDE_DIRS})
+pkg_check_modules(LOMIRI_API REQUIRED liblomiri-api>=0.1.0)
+include_directories(${LOMIRI_API_INCLUDE_DIRS})
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC")
 
-add_subdirectory(libubuntu-app-launch)
+add_subdirectory(liblomiri-app-launch)
 add_subdirectory(tools)
-add_subdirectory(ubuntu-app-test)
+add_subdirectory(lomiri-app-test)
 add_subdirectory(utils)
 
 # testing & coverage
@@ -124,7 +124,7 @@ if (NOT ${CMAKE_BINARY_DIR} STREQUAL ${CMAKE_SOURCE_DIR})
 endif()
 ENABLE_COVERAGE_REPORT(
   TARGETS
-	ubuntu-launcher
+	lomiri-launcher
 	launcher-static
   TESTS
 	app-store-legacy

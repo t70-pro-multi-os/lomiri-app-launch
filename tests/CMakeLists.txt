@@ -22,7 +22,7 @@ add_test (helper-handshake-test helper-handshake-test)
 
 # libUAL Test
 
-include_directories("${CMAKE_SOURCE_DIR}/libubuntu-app-launch")
+include_directories("${CMAKE_SOURCE_DIR}/liblomiri-app-launch")
 add_definitions ( -DSPEW_UTILITY="${CMAKE_CURRENT_BINARY_DIR}/data-spew" )
 add_definitions ( -DSESSION_TEMP_FILE="${CMAKE_CURRENT_BINARY_DIR}/libual-test-session-start-temp" )
 add_definitions ( -DSOCKET_DEMANGLER="${CMAKE_BINARY_DIR}/utils/socket-demangler" )
@@ -116,8 +116,8 @@ add_executable (application-icon-finder-test
   application-icon-finder.cpp
 
   #sources
-  ${CMAKE_SOURCE_DIR}/libubuntu-app-launch/application-icon-finder.cpp)
-target_link_libraries (application-icon-finder-test gtest_main ${GTEST_MAIN_LIBRARIES} ubuntu-launcher)
+  ${CMAKE_SOURCE_DIR}/liblomiri-app-launch/application-icon-finder.cpp)
+target_link_libraries (application-icon-finder-test gtest_main ${GTEST_MAIN_LIBRARIES} lomiri-launcher)
 
 add_test (NAME application-icon-finder-test COMMAND application-icon-finder-test)
 

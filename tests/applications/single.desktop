@@ -8,4 +8,4 @@ NoDisplay=false
 Hidden=false
 Terminal=false
 Icon=${SNAP}/single.png
-X-Ubuntu-Single-Instance=true
+X-Lomiri-Single-Instance=true

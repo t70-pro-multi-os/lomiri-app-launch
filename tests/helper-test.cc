@@ -41,7 +41,7 @@ class HelperTest : public ::testing::Test
 
 TEST_F(HelperTest, AppIdTest)
 {
-	ASSERT_TRUE(app_id_to_triplet("com.ubuntu.test_test_123", NULL, NULL, NULL));
+	ASSERT_TRUE(app_id_to_triplet("com.lomiri.test_test_123", NULL, NULL, NULL));
 	ASSERT_FALSE(app_id_to_triplet("inkscape", NULL, NULL, NULL));
 	ASSERT_FALSE(app_id_to_triplet("music-app", NULL, NULL, NULL));
 
@@ -49,8 +49,8 @@ TEST_F(HelperTest, AppIdTest)
 	gchar * app;
 	gchar * version;
 
-	ASSERT_TRUE(app_id_to_triplet("com.ubuntu.test_test_123", &pkg, &app, &version));
-	ASSERT_STREQ(pkg, "com.ubuntu.test");
+	ASSERT_TRUE(app_id_to_triplet("com.lomiri.test_test_123", &pkg, &app, &version));
+	ASSERT_STREQ(pkg, "com.lomiri.test");
 	ASSERT_STREQ(app, "test");
 	ASSERT_STREQ(version, "123");
 
@@ -72,16 +72,16 @@ TEST_F(HelperTest, DesktopExecParse)
 	g_array_free(output, TRUE);
 
 	/* URL without any % items */
-	output = desktop_exec_parse("foo", "http://ubuntu.com");
+	output = desktop_exec_parse("foo", "http://lomiri.com");
 	ASSERT_EQ(guint(1), output->len);
 	ASSERT_STREQ(g_array_index(output, gchar *, 0), "foo");
 	g_array_free(output, TRUE);
 
 	/* Little u with a single URL */
-	output = desktop_exec_parse("foo %U", "http://ubuntu.com");
+	output = desktop_exec_parse("foo %U", "http://lomiri.com");
 	ASSERT_EQ(guint(2), output->len);
 	ASSERT_STREQ(g_array_index(output, gchar *, 0), "foo");
-	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://ubuntu.com");
+	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://lomiri.com");
 	g_array_free(output, TRUE);
 
 	/* Little u with a NULL string */
@@ -91,33 +91,33 @@ TEST_F(HelperTest, DesktopExecParse)
 	g_array_free(output, TRUE);
 
 	/* Big %U with a single URL */
-	output = desktop_exec_parse("foo %U", "http://ubuntu.com");
+	output = desktop_exec_parse("foo %U", "http://lomiri.com");
 	ASSERT_EQ(guint(2), output->len);
 	ASSERT_STREQ(g_array_index(output, gchar *, 0), "foo");
-	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://ubuntu.com");
+	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://lomiri.com");
 	g_array_free(output, TRUE);
 
 	/* Little %u by itself */
-	output = desktop_exec_parse("foo %u", "http://ubuntu.com http://slashdot.org");
+	output = desktop_exec_parse("foo %u", "http://lomiri.com http://slashdot.org");
 	ASSERT_EQ(guint(2), output->len);
 	ASSERT_STREQ(g_array_index(output, gchar *, 0), "foo");
-	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://ubuntu.com");
+	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://lomiri.com");
 	g_array_free(output, TRUE);
 
 	/* Little %u in quotes */
-	output = desktop_exec_parse("foo %u \"%u\" %u%u", "http://ubuntu.com");
+	output = desktop_exec_parse("foo %u \"%u\" %u%u", "http://lomiri.com");
 	ASSERT_EQ(guint(4), output->len);
 	ASSERT_STREQ(g_array_index(output, gchar *, 0), "foo");
-	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://ubuntu.com");
-	ASSERT_STREQ(g_array_index(output, gchar *, 2), "http://ubuntu.com");
-	ASSERT_STREQ(g_array_index(output, gchar *, 3), "http://ubuntu.comhttp://ubuntu.com");
+	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://lomiri.com");
+	ASSERT_STREQ(g_array_index(output, gchar *, 2), "http://lomiri.com");
+	ASSERT_STREQ(g_array_index(output, gchar *, 3), "http://lomiri.comhttp://lomiri.com");
 	g_array_free(output, TRUE);
 
 	/* Single escaped " before the URL as a second param */
-	output = desktop_exec_parse("foo \\\"%u", "http://ubuntu.com");
+	output = desktop_exec_parse("foo \\\"%u", "http://lomiri.com");
 	ASSERT_EQ(guint(2), output->len);
 	ASSERT_STREQ(g_array_index(output, gchar *, 0), "foo");
-	ASSERT_STREQ(g_array_index(output, gchar *, 1), "\"http://ubuntu.com");
+	ASSERT_STREQ(g_array_index(output, gchar *, 1), "\"http://lomiri.com");
 	g_array_free(output, TRUE);
 
 	/* URL is a quote, make sure we handle the error */
@@ -140,10 +140,10 @@ TEST_F(HelperTest, DesktopExecParse)
 	g_array_free(output, TRUE);
 
 	/* Big U with two URLs */
-	output = desktop_exec_parse("foo %U", "http://ubuntu.com http://slashdot.org");
+	output = desktop_exec_parse("foo %U", "http://lomiri.com http://slashdot.org");
 	ASSERT_EQ(guint(3), output->len);
 	ASSERT_STREQ(g_array_index(output, gchar *, 0), "foo");
-	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://ubuntu.com");
+	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://lomiri.com");
 	ASSERT_STREQ(g_array_index(output, gchar *, 2), "http://slashdot.org");
 	g_array_free(output, TRUE);
 
@@ -154,10 +154,10 @@ TEST_F(HelperTest, DesktopExecParse)
 	g_array_free(output, TRUE);
 
 	/* Big U with quoted URL */
-	output = desktop_exec_parse("foo %U", "'http://ubuntu.com'");
+	output = desktop_exec_parse("foo %U", "'http://lomiri.com'");
 	ASSERT_EQ(guint(2), output->len);
 	ASSERT_STREQ(g_array_index(output, gchar *, 0), "foo");
-	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://ubuntu.com");
+	ASSERT_STREQ(g_array_index(output, gchar *, 1), "http://lomiri.com");
 	g_array_free(output, TRUE);
 
 	/* Big U with URLs that have spaces */

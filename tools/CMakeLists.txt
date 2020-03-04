@@ -1,120 +1,120 @@
 
 ########################
-# ubuntu-app-list
+# lomiri-app-list
 ########################
 
-add_executable(ubuntu-app-list ubuntu-app-list.cpp)
-set_target_properties(ubuntu-app-list PROPERTIES OUTPUT_NAME "ubuntu-app-list")
-target_link_libraries(ubuntu-app-list ubuntu-launcher)
-install(TARGETS ubuntu-app-list RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-list lomiri-app-list.cpp)
+set_target_properties(lomiri-app-list PROPERTIES OUTPUT_NAME "lomiri-app-list")
+target_link_libraries(lomiri-app-list lomiri-launcher)
+install(TARGETS lomiri-app-list RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-app-list-pids
+# lomiri-app-list-pids
 ########################
 
-add_executable(ubuntu-app-list-pids ubuntu-app-list-pids.cpp)
-set_target_properties(ubuntu-app-list-pids PROPERTIES OUTPUT_NAME "ubuntu-app-list-pids")
-target_link_libraries(ubuntu-app-list-pids ubuntu-launcher)
-install(TARGETS ubuntu-app-list-pids RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-list-pids lomiri-app-list-pids.cpp)
+set_target_properties(lomiri-app-list-pids PROPERTIES OUTPUT_NAME "lomiri-app-list-pids")
+target_link_libraries(lomiri-app-list-pids lomiri-launcher)
+install(TARGETS lomiri-app-list-pids RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-app-info
+# lomiri-app-info
 ########################
 
-add_executable(ubuntu-app-info ubuntu-app-info.cpp)
-set_target_properties(ubuntu-app-info PROPERTIES OUTPUT_NAME "ubuntu-app-info")
-target_link_libraries(ubuntu-app-info ubuntu-launcher)
-install(TARGETS ubuntu-app-info RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-info lomiri-app-info.cpp)
+set_target_properties(lomiri-app-info PROPERTIES OUTPUT_NAME "lomiri-app-info")
+target_link_libraries(lomiri-app-info lomiri-launcher)
+install(TARGETS lomiri-app-info RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ###########################
-# ubuntu-app-launch-appids
+# lomiri-app-launch-appids
 ###########################
 
-add_executable(ubuntu-app-launch-appids ubuntu-app-launch-appids.cpp)
-set_target_properties(ubuntu-app-launch-appids PROPERTIES OUTPUT_NAME "ubuntu-app-launch-appids")
-target_link_libraries(ubuntu-app-launch-appids ubuntu-launcher)
-install(TARGETS ubuntu-app-launch-appids RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-launch-appids lomiri-app-launch-appids.cpp)
+set_target_properties(lomiri-app-launch-appids PROPERTIES OUTPUT_NAME "lomiri-app-launch-appids")
+target_link_libraries(lomiri-app-launch-appids lomiri-launcher)
+install(TARGETS lomiri-app-launch-appids RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-app-launch
+# lomiri-app-launch
 ########################
 
-add_executable(ubuntu-app-launch ubuntu-app-launch.cpp)
-set_target_properties(ubuntu-app-launch PROPERTIES OUTPUT_NAME "ubuntu-app-launch")
-target_link_libraries(ubuntu-app-launch ubuntu-launcher)
-install(TARGETS ubuntu-app-launch RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-launch lomiri-app-launch.cpp)
+set_target_properties(lomiri-app-launch PROPERTIES OUTPUT_NAME "lomiri-app-launch")
+target_link_libraries(lomiri-app-launch lomiri-launcher)
+install(TARGETS lomiri-app-launch RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-app-watch
+# lomiri-app-watch
 ########################
 
-add_executable(ubuntu-app-watch ubuntu-app-watch.cpp)
-set_target_properties(ubuntu-app-watch PROPERTIES OUTPUT_NAME "ubuntu-app-watch")
-target_link_libraries(ubuntu-app-watch ubuntu-launcher)
-install(TARGETS ubuntu-app-watch RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-watch lomiri-app-watch.cpp)
+set_target_properties(lomiri-app-watch PROPERTIES OUTPUT_NAME "lomiri-app-watch")
+target_link_libraries(lomiri-app-watch lomiri-launcher)
+install(TARGETS lomiri-app-watch RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-app-pid
+# lomiri-app-pid
 ########################
 
-add_executable(ubuntu-app-pid ubuntu-app-pid.cpp)
-set_target_properties(ubuntu-app-pid PROPERTIES OUTPUT_NAME "ubuntu-app-pid")
-target_link_libraries(ubuntu-app-pid ubuntu-launcher)
-install(TARGETS ubuntu-app-pid RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-pid lomiri-app-pid.cpp)
+set_target_properties(lomiri-app-pid PROPERTIES OUTPUT_NAME "lomiri-app-pid")
+target_link_libraries(lomiri-app-pid lomiri-launcher)
+install(TARGETS lomiri-app-pid RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-app-stop
+# lomiri-app-stop
 ########################
 
-add_executable(ubuntu-app-stop ubuntu-app-stop.cpp)
-set_target_properties(ubuntu-app-stop PROPERTIES OUTPUT_NAME "ubuntu-app-stop")
-target_link_libraries(ubuntu-app-stop ubuntu-launcher)
-install(TARGETS ubuntu-app-stop RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-stop lomiri-app-stop.cpp)
+set_target_properties(lomiri-app-stop PROPERTIES OUTPUT_NAME "lomiri-app-stop")
+target_link_libraries(lomiri-app-stop lomiri-launcher)
+install(TARGETS lomiri-app-stop RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-app-triplet
+# lomiri-app-triplet
 ########################
 
-add_executable(ubuntu-app-triplet ubuntu-app-triplet.cpp)
-set_target_properties(ubuntu-app-triplet PROPERTIES OUTPUT_NAME "ubuntu-app-triplet")
-target_link_libraries(ubuntu-app-triplet ubuntu-launcher)
-install(TARGETS ubuntu-app-triplet RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-triplet lomiri-app-triplet.cpp)
+set_target_properties(lomiri-app-triplet PROPERTIES OUTPUT_NAME "lomiri-app-triplet")
+target_link_libraries(lomiri-app-triplet lomiri-launcher)
+install(TARGETS lomiri-app-triplet RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-helper-start
+# lomiri-helper-start
 ########################
 
-add_executable(ubuntu-helper-start ubuntu-helper-start.cpp)
-set_target_properties(ubuntu-helper-start PROPERTIES OUTPUT_NAME "ubuntu-helper-start")
-target_link_libraries(ubuntu-helper-start ubuntu-launcher)
-install(TARGETS ubuntu-helper-start RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-helper-start lomiri-helper-start.cpp)
+set_target_properties(lomiri-helper-start PROPERTIES OUTPUT_NAME "lomiri-helper-start")
+target_link_libraries(lomiri-helper-start lomiri-launcher)
+install(TARGETS lomiri-helper-start RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-helper-stop
+# lomiri-helper-stop
 ########################
 
-add_executable(ubuntu-helper-stop ubuntu-helper-stop.cpp)
-set_target_properties(ubuntu-helper-stop PROPERTIES OUTPUT_NAME "ubuntu-helper-stop")
-target_link_libraries(ubuntu-helper-stop ubuntu-launcher)
-install(TARGETS ubuntu-helper-stop RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-helper-stop lomiri-helper-stop.cpp)
+set_target_properties(lomiri-helper-stop PROPERTIES OUTPUT_NAME "lomiri-helper-stop")
+target_link_libraries(lomiri-helper-stop lomiri-launcher)
+install(TARGETS lomiri-helper-stop RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-helper-list
+# lomiri-helper-list
 ########################
 
-add_executable(ubuntu-helper-list ubuntu-helper-list.cpp)
-set_target_properties(ubuntu-helper-list PROPERTIES OUTPUT_NAME "ubuntu-helper-list")
-target_link_libraries(ubuntu-helper-list ubuntu-launcher)
-install(TARGETS ubuntu-helper-list RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-helper-list lomiri-helper-list.cpp)
+set_target_properties(lomiri-helper-list PROPERTIES OUTPUT_NAME "lomiri-helper-list")
+target_link_libraries(lomiri-helper-list lomiri-launcher)
+install(TARGETS lomiri-helper-list RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
-# ubuntu-app-usage
+# lomiri-app-usage
 ########################
 
-add_executable(ubuntu-app-usage ubuntu-app-usage.c)
-set_target_properties(ubuntu-app-usage PROPERTIES OUTPUT_NAME "ubuntu-app-usage")
-target_link_libraries(ubuntu-app-usage ubuntu-launcher)
-install(TARGETS ubuntu-app-usage RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
+add_executable(lomiri-app-usage lomiri-app-usage.c)
+set_target_properties(lomiri-app-usage PROPERTIES OUTPUT_NAME "lomiri-app-usage")
+target_link_libraries(lomiri-app-usage lomiri-launcher)
+install(TARGETS lomiri-app-usage RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}")
 
 ########################
 # Formatting
@@ -122,16 +122,16 @@ install(TARGETS ubuntu-app-usage RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDI
 
 add_custom_target(format-tools
 	COMMAND clang-format -i -style=file
-    ubuntu-app-info.cpp
-    ubuntu-app-launch-appids.cpp
-    ubuntu-app-launch.cpp
-    ubuntu-app-list.cpp
-    ubuntu-app-list-pids.cpp
-    ubuntu-app-pid.cpp
-    ubuntu-app-stop.cpp
-    ubuntu-app-triplet.cpp
-    ubuntu-app-watch.cpp
-    ubuntu-helper-list.cpp
-    ubuntu-helper-start.cpp
-    ubuntu-helper-stop.cpp
+    lomiri-app-info.cpp
+    lomiri-app-launch-appids.cpp
+    lomiri-app-launch.cpp
+    lomiri-app-list.cpp
+    lomiri-app-list-pids.cpp
+    lomiri-app-pid.cpp
+    lomiri-app-stop.cpp
+    lomiri-app-triplet.cpp
+    lomiri-app-watch.cpp
+    lomiri-helper-list.cpp
+    lomiri-helper-start.cpp
+    lomiri-helper-stop.cpp
 )

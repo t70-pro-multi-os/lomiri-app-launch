@@ -106,13 +106,13 @@ get_params (char * readbuf, char ** exectool)
 		/* Exec tool start here */
 
 		/* NOTE: We might need a different environment when the
-		 * exec tool is existing in the unity8-session snap, but
+		 * exec tool is existing in the lomiri-session snap, but
 		 * we'll need to get integration hooks setup and start
 		 * playing with them to see what makes sense there. Probably
-		 * something like legacy-exec in the unity8-session snap. */
+		 * something like legacy-exec in the lomiri-session snap. */
 
 		/* GOAL: ${argv[2]} */
-		setenv("UBUNTU_APP_LAUNCH_HELPER_EXECTOOL_SETEXEC_SOCKET", socketname, 1);
+		setenv("LOMIRI_APP_LAUNCH_HELPER_EXECTOOL_SETEXEC_SOCKET", socketname, 1);
 
 		printf("Executing exec-tool on PID: %d\n", getpid());
 
@@ -177,9 +177,9 @@ main (int argc, char * argv[])
 	int currentparam = 0;
 	int currentargc = 2;
 
-	if (getenv("UBUNTU_APP_LAUNCH_DEMANGLE_PATH") != NULL &&
-			getenv("UBUNTU_APP_LAUNCH_DEMANGLE_NAME") != NULL) {
-		apparray[currentparam] = getenv("UBUNTU_APP_LAUNCH_DEMANGLER");
+	if (getenv("LOMIRI_APP_LAUNCH_DEMANGLE_PATH") != NULL &&
+			getenv("LOMIRI_APP_LAUNCH_DEMANGLE_NAME") != NULL) {
+		apparray[currentparam] = getenv("LOMIRI_APP_LAUNCH_DEMANGLER");
 		if (apparray[currentparam] == NULL) {
 			apparray[currentparam] = DEMANGLER_PATH;
 		}

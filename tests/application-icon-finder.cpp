@@ -20,7 +20,7 @@
 #include "application-icon-finder.h"
 #include <gtest/gtest.h>
 
-using namespace ubuntu::app_launch;
+using namespace lomiri::app_launch;
 
 TEST(ApplicationIconFinder, ReturnsEmptyWhenNoThemeFileAvailable)
 {

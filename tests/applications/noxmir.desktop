@@ -5,5 +5,5 @@ Exec=noxmir
 NoDisplay=false
 Hidden=false
 Terminal=false
-X-Ubuntu-XMir-Enable=false
+X-Lomiri-XMir-Enable=false
 Icon=no-xmir.png

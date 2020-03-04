@@ -30,8 +30,8 @@
 int
 main (int argc, char * argv[])
 {
-	const gchar * mir_name =   g_getenv("UBUNTU_APP_LAUNCH_DEMANGLE_NAME");
-	const gchar * mir_socket = g_getenv("UBUNTU_APP_LAUNCH_DEMANGLE_PATH");
+	const gchar * mir_name =   g_getenv("LOMIRI_APP_LAUNCH_DEMANGLE_NAME");
+	const gchar * mir_socket = g_getenv("LOMIRI_APP_LAUNCH_DEMANGLE_PATH");
 	if (mir_socket == NULL || mir_socket[0] == '\0') {
 		g_error("Unable to find Mir path for service");
 		return -1;
@@ -59,7 +59,7 @@ main (int argc, char * argv[])
 		bus,
 		mir_name,
 		mir_socket,
-		"com.canonical.UbuntuAppLaunch.SocketDemangler",
+		"com.lomiri.LomiriAppLaunch.SocketDemangler",
 		"GetMirSocket",
 		NULL,
 		G_VARIANT_TYPE("(h)"),
@@ -121,8 +121,8 @@ main (int argc, char * argv[])
 	g_free(mirsocketbuf);
 
 	/* Don't let people guess about these */
-	g_unsetenv("UBUNTU_APP_LAUNCH_DEMANGLE_NAME");
-	g_unsetenv("UBUNTU_APP_LAUNCH_DEMANGLE_PATH");
+	g_unsetenv("LOMIRI_APP_LAUNCH_DEMANGLE_NAME");
+	g_unsetenv("LOMIRI_APP_LAUNCH_DEMANGLE_PATH");
 
 	return execvp(argv[1], argv + 1);
 }

@@ -49,7 +49,7 @@ class HelperHandshakeTest : public ::testing::Test
 
 	public:
 		GDBusMessage * FilterFunc (GDBusConnection * conn, GDBusMessage * message, gboolean incomming) {
-			if (g_strcmp0(g_dbus_message_get_member(message), "UnityStartingBroadcast") == 0) {
+			if (g_strcmp0(g_dbus_message_get_member(message), "LomiriStartingBroadcast") == 0) {
 				GVariant * body = g_dbus_message_get_body(message);
 				GVariant * correct_body = g_variant_new("(ss)", "fooapp", "instance");
 				g_variant_ref_sink(correct_body);
@@ -86,8 +86,8 @@ TEST_F(HelperHandshakeTest, BaseHandshake)
 	g_dbus_connection_emit_signal(con,
 		g_dbus_connection_get_unique_name(con), /* destination */
 		"/", /* path */
-		"com.canonical.UbuntuAppLaunch", /* interface */
-		"UnityStartingSignal", /* signal */
+		"com.lomiri.LomiriAppLaunch", /* interface */
+		"LomiriStartingSignal", /* signal */
 		g_variant_new("(ss)", "fooapp", "instance"), /* params, the same */
 		NULL);
 

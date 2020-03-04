@@ -40,10 +40,10 @@ protected:
         g_setenv("XDG_DATA_DIRS", CMAKE_SOURCE_DIR, TRUE);
 
         /* Setting the cgroup temp directory */
-        g_setenv("UBUNTU_APP_LAUNCH_SYSTEMD_CGROUP_ROOT", CGROUP_DIR, TRUE);
+        g_setenv("LOMIRI_APP_LAUNCH_SYSTEMD_CGROUP_ROOT", CGROUP_DIR, TRUE);
 
         /* Force over to session bus */
-        g_setenv("UBUNTU_APP_LAUNCH_SYSTEMD_PATH", "/this/should/not/exist", TRUE);
+        g_setenv("LOMIRI_APP_LAUNCH_SYSTEMD_PATH", "/this/should/not/exist", TRUE);
 
         service = std::shared_ptr<DbusTestService>(dbus_test_service_new(nullptr),
                                                    [](DbusTestService *service) { g_clear_object(&service); });
@@ -58,7 +58,7 @@ protected:
 
         dbus_test_service_start_tasks(service.get());
         registry = std::make_shared<RegistryMock>();
-        registry->impl->setAppStores({std::make_shared<ubuntu::app_launch::app_store::Legacy>(registry->impl)});
+        registry->impl->setAppStores({std::make_shared<lomiri::app_launch::app_store::Legacy>(registry->impl)});
 
         bus = g_bus_get_sync(G_BUS_TYPE_SESSION, nullptr, nullptr);
         g_dbus_connection_set_exit_on_close(bus, FALSE);
@@ -80,31 +80,31 @@ protected:
         return "application-legacy";
     }
 
-    ubuntu::app_launch::AppID singleAppID()
+    lomiri::app_launch::AppID singleAppID()
     {
-        return {ubuntu::app_launch::AppID::Package::from_raw({}),
-                ubuntu::app_launch::AppID::AppName::from_raw("single"),
-                ubuntu::app_launch::AppID::Version::from_raw({})};
+        return {lomiri::app_launch::AppID::Package::from_raw({}),
+                lomiri::app_launch::AppID::AppName::from_raw("single"),
+                lomiri::app_launch::AppID::Version::from_raw({})};
     }
 
-    ubuntu::app_launch::AppID multipleAppID()
+    lomiri::app_launch::AppID multipleAppID()
     {
-        return {ubuntu::app_launch::AppID::Package::from_raw({}),
-                ubuntu::app_launch::AppID::AppName::from_raw("multiple"),
-                ubuntu::app_launch::AppID::Version::from_raw({})};
+        return {lomiri::app_launch::AppID::Package::from_raw({}),
+                lomiri::app_launch::AppID::AppName::from_raw("multiple"),
+                lomiri::app_launch::AppID::Version::from_raw({})};
     }
 };
 
 /* Make sure we can build an object and destroy it */
 TEST_F(JobsSystemd, Init)
 {
-    registry->impl->setJobs(std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl));
+    registry->impl->setJobs(std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl));
 }
 
 /* Make sure we make the initial call to get signals and an initial list */
 TEST_F(JobsSystemd, Startup)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
     manager->runningApps();
 
@@ -112,16 +112,16 @@ TEST_F(JobsSystemd, Startup)
     EXPECT_EVENTUALLY_FUNC_EQ(true, std::function<bool()>([this]() -> bool { return systemd->listCallsCnt() > 0; }));
 }
 
-std::function<bool(const std::shared_ptr<ubuntu::app_launch::Application> &app)> findAppID(
-    const ubuntu::app_launch::AppID &appid)
+std::function<bool(const std::shared_ptr<lomiri::app_launch::Application> &app)> findAppID(
+    const lomiri::app_launch::AppID &appid)
 {
-    return [appid](const std::shared_ptr<ubuntu::app_launch::Application> &app) { return appid == app->appId(); };
+    return [appid](const std::shared_ptr<lomiri::app_launch::Application> &app) { return appid == app->appId(); };
 }
 
 /* Get the running apps and check out their instances */
 TEST_F(JobsSystemd, RunningApps)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
     auto apps = manager->runningApps();
@@ -148,19 +148,19 @@ TEST_F(JobsSystemd, RunningApps)
 /* Check to make sure we're getting the user bus path correctly */
 TEST_F(JobsSystemd, UserBusPath)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
     EXPECT_EQ(std::string{"/this/should/not/exist"}, manager->userBusPath());
 
-    unsetenv("UBUNTU_APP_LAUNCH_SYSTEMD_PATH");
+    unsetenv("LOMIRI_APP_LAUNCH_SYSTEMD_PATH");
     EXPECT_EQ(std::string{"/run/user/"} + std::to_string(getuid()) + std::string{"/bus"}, manager->userBusPath());
 }
 
 /* PID Tools */
 TEST_F(JobsSystemd, PidTools)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
     EXPECT_EQ(5, manager->unitPrimaryPid(singleAppID(), defaultJobName(), {}));
@@ -171,7 +171,7 @@ TEST_F(JobsSystemd, PidTools)
 /* PID Instance */
 TEST_F(JobsSystemd, PidInstance)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
     auto inst = manager->existing(singleAppID(), defaultJobName(), {}, {});
@@ -185,7 +185,7 @@ TEST_F(JobsSystemd, PidInstance)
 /* Stopping a Job */
 TEST_F(JobsSystemd, StopUnit)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
     manager->stopUnit(singleAppID(), defaultJobName(), {});
@@ -215,7 +215,7 @@ TEST_F(JobsSystemd, StopUnit)
 /* Stop Instance */
 TEST_F(JobsSystemd, StopInstance)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
     auto inst = manager->existing(singleAppID(), defaultJobName(), {}, {});
@@ -235,7 +235,7 @@ TEST_F(JobsSystemd, StopInstance)
 /* Starting a new job */
 TEST_F(JobsSystemd, LaunchJob)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
     bool gotenv{false};
@@ -246,7 +246,7 @@ TEST_F(JobsSystemd, LaunchJob)
     };
 
     auto inst = manager->launch(multipleAppID(), defaultJobName(), "123", {},
-                                ubuntu::app_launch::jobs::manager::launchMode::STANDARD, getenvfunc);
+                                lomiri::app_launch::jobs::manager::launchMode::STANDARD, getenvfunc);
 
     EXPECT_TRUE(bool(inst));
     EXPECT_TRUE(gotenv);
@@ -282,7 +282,7 @@ TEST_F(JobsSystemd, LaunchJob)
     };
 
     manager->launch(multipleAppID(), defaultJobName(), "123", {},
-                    ubuntu::app_launch::jobs::manager::launchMode::STANDARD, arbitraryenvfunc);
+                    lomiri::app_launch::jobs::manager::launchMode::STANDARD, arbitraryenvfunc);
 
     EXPECT_EVENTUALLY_FUNC_LT(0u, std::function<unsigned int()>([&]() {
                                   units = systemd->unitCalls();
@@ -295,12 +295,12 @@ TEST_F(JobsSystemd, LaunchJob)
 
 TEST_F(JobsSystemd, SignalNew)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
-    std::promise<ubuntu::app_launch::AppID> newunit;
-    manager->appStarted().connect([&](const std::shared_ptr<ubuntu::app_launch::Application> &app,
-                                      const std::shared_ptr<ubuntu::app_launch::Application::Instance> &inst) {
+    std::promise<lomiri::app_launch::AppID> newunit;
+    manager->appStarted().connect([&](const std::shared_ptr<lomiri::app_launch::Application> &app,
+                                      const std::shared_ptr<lomiri::app_launch::Application::Instance> &inst) {
         try
         {
             if (!app)
@@ -331,12 +331,12 @@ TEST_F(JobsSystemd, SignalNew)
 
 TEST_F(JobsSystemd, SignalRemove)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
-    std::promise<ubuntu::app_launch::AppID> removeunit;
-    manager->appStopped().connect([&](const std::shared_ptr<ubuntu::app_launch::Application> &app,
-                                      const std::shared_ptr<ubuntu::app_launch::Application::Instance> &inst) {
+    std::promise<lomiri::app_launch::AppID> removeunit;
+    manager->appStopped().connect([&](const std::shared_ptr<lomiri::app_launch::Application> &app,
+                                      const std::shared_ptr<lomiri::app_launch::Application::Instance> &inst) {
         try
         {
             if (!app)
@@ -367,13 +367,13 @@ TEST_F(JobsSystemd, SignalRemove)
 
 TEST_F(JobsSystemd, UnitFailure)
 {
-    auto manager = std::make_shared<ubuntu::app_launch::jobs::manager::SystemD>(registry->impl);
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
     registry->impl->setJobs(manager);
 
-    ubuntu::app_launch::AppID failedappid;
-    manager->appFailed().connect([&](const std::shared_ptr<ubuntu::app_launch::Application> &app,
-                                     const std::shared_ptr<ubuntu::app_launch::Application::Instance> &inst,
-                                     ubuntu::app_launch::Registry::FailureType type) { failedappid = app->appId(); });
+    lomiri::app_launch::AppID failedappid;
+    manager->appFailed().connect([&](const std::shared_ptr<lomiri::app_launch::Application> &app,
+                                     const std::shared_ptr<lomiri::app_launch::Application::Instance> &inst,
+                                     lomiri::app_launch::Registry::FailureType type) { failedappid = app->appId(); });
 
     systemd->managerEmitFailed({defaultJobName(), std::string{multipleAppID()}, "1234567890", 1, {}});
 
