@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <node>
-	<interface name="com.lomiri.UpstartAppLaunch">
+	<interface name="com.lomiri.LomiriAppLaunch">
 		<signal name="LomiriResumeRequest">
 			<arg type="s" name="appid" />
 			<arg type="s" name="instance" />
