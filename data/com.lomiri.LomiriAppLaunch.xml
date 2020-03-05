@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <node>
 	<interface name="com.lomiri.UpstartAppLaunch">
-		<signal name="UnityResumeRequest">
+		<signal name="LomiriResumeRequest">
 			<arg type="s" name="appid" />
 			<arg type="s" name="instance" />
 		</signal>
-		<signal name="UnityResumeResponse">
+		<signal name="LomiriResumeResponse">
 			<arg type="s" name="appid" />
 			<arg type="s" name="instance" />
 		</signal>
-		<signal name="UnityFocusRequest">
+		<signal name="LomiriFocusRequest">
 			<arg type="s" name="appid" />
 			<arg type="s" name="instance" />
 		</signal>
-		<signal name="UnityStartingBroadcast">
+		<signal name="LomiriStartingBroadcast">
 			<arg type="s" name="appid" />
 			<arg type="s" name="instance" />
 		</signal>
-		<signal name="UnityStartingSignal">
+		<signal name="LomiriStartingSignal">
 			<arg type="s" name="appid" />
 			<arg type="s" name="instance" />
 		</signal>
