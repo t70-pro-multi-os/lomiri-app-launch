@@ -5,8 +5,8 @@ cmake_minimum_required(VERSION 2.8.9)
 # Version Info
 ##########################
 
-set(API_VERSION 3)
-set(ABI_VERSION 4)
+set(API_VERSION 0)
+set(ABI_VERSION 0)
 
 ##########################
 # Options
