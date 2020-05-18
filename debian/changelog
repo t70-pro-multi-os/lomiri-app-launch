@@ -1,10 +1,11 @@
-lomiri-app-launch (0.1.0+0) focal; urgency=medium
+lomiri-app-launch (0.1.0-0) unstable; urgency=medium
 
-  * PPA
+  * Upstream-provided Debian package for lomiri-app-launch.
+    See upstream ChangeLog for recent changes.
 
- -- Marius Gripsgard <marius@ubports.com>  Wed, 04 Mar 2020 16:27:17 +0100
+ -- Mike Gabriel <mike.gabriel@das-netzwerkteam.de>  Mon, 18 May 2020 22:55:25 +0200
 
-lomiri-app-launch (0.13+ubports) bionic; urgency=medium
+ubuntu-app-launch (0.13+ubports) bionic; urgency=medium
 
   [ Michael Terry ]
   * Bump version for new AppID methods
@@ -20,13 +21,13 @@ lomiri-app-launch (0.13+ubports) bionic; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Tue, 04 Apr 2017 21:48:48 +0000
 
-lomiri-app-launch (0.11+17.04.20170328-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.11+17.04.20170328-0ubuntu1) zesty; urgency=medium
 
   * Explicitly depend on libertine-xmir-tools (#1671938).
 
  -- Larry Price <larry.price@canonical.com>  Tue, 28 Mar 2017 14:16:27 +0000
 
-lomiri-app-launch (0.11+17.04.20170321-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.11+17.04.20170321-0ubuntu1) zesty; urgency=medium
 
   [ Ted Gould ]
   * Migrate untrusted helpers to C++ interfaces and jobs backend
@@ -41,7 +42,7 @@ lomiri-app-launch (0.11+17.04.20170321-0lomiri1) zesty; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Tue, 21 Mar 2017 03:29:09 +0000
 
-lomiri-app-launch (0.10+17.04.20170310-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.10+17.04.20170310-0ubuntu1) zesty; urgency=medium
 
   [ Ken VanDine ]
   * Removed click related manual tests and correct-job-type tests which
@@ -57,13 +58,13 @@ lomiri-app-launch (0.10+17.04.20170310-0lomiri1) zesty; urgency=medium
 
  -- Rodney Dawes <rodney.dawes@canonical.com>  Fri, 10 Mar 2017 15:17:03 +0000
 
-lomiri-app-launch (0.10+17.04.20170307.1-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.10+17.04.20170307.1-0ubuntu1) zesty; urgency=medium
 
   * XMir by default for Legacy apps (LP: #1668429)
 
  -- Ted Gould <ted@gould.cx>  Tue, 07 Mar 2017 19:07:32 +0000
 
-lomiri-app-launch (0.10+17.04.20170215.1-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.10+17.04.20170215.1-0ubuntu1) zesty; urgency=medium
 
   [ Ken VanDine ]
   * New upstream version
@@ -78,13 +79,13 @@ lomiri-app-launch (0.10+17.04.20170215.1-0lomiri1) zesty; urgency=medium
 
  -- Ken VanDine <ken.vandine@canonical.com>  Wed, 15 Feb 2017 15:10:49 +0000
 
-lomiri-app-launch (0.9+17.04.20170206-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.9+17.04.20170206-0ubuntu1) zesty; urgency=medium
 
   * Reset failed units so they can be tried again (LP: #1655754)
 
  -- Ted Gould <ted@gould.cx>  Mon, 06 Feb 2017 16:00:40 +0000
 
-lomiri-app-launch (0.9+17.04.20170202.2-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.9+17.04.20170202.2-0ubuntu1) zesty; urgency=medium
 
   * SystemD backend added
   * Make UAL relocatable for Snappy installs (LP: #1623694)
@@ -93,7 +94,7 @@ lomiri-app-launch (0.9+17.04.20170202.2-0lomiri1) zesty; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Thu, 02 Feb 2017 15:10:39 +0000
 
-lomiri-app-launch (0.9+17.04.20170124-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.9+17.04.20170124-0ubuntu1) zesty; urgency=medium
 
   * Change signals into C++ core::signal objects (LP: #1590442)
   * Abstract out jobs backends and make Upstart one
@@ -104,7 +105,7 @@ lomiri-app-launch (0.9+17.04.20170124-0lomiri1) zesty; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Tue, 24 Jan 2017 14:15:17 +0000
 
-lomiri-app-launch (0.9+17.04.20170113.1-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.9+17.04.20170113.1-0ubuntu1) zesty; urgency=medium
 
   [ Pete Woods ]
   * Compatibility with unversioned cmake-extras modules (LP: #1563573)
@@ -120,7 +121,7 @@ lomiri-app-launch (0.9+17.04.20170113.1-0lomiri1) zesty; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Fri, 13 Jan 2017 22:16:18 +0000
 
-lomiri-app-launch (0.9+17.04.20161110.1-0lomiri1) zesty; urgency=medium
+ubuntu-app-launch (0.9+17.04.20161110.1-0ubuntu1) zesty; urgency=medium
 
   * Make pause/resume non-blocking
   * Removing JSON-GLib version cruft
@@ -128,7 +129,7 @@ lomiri-app-launch (0.9+17.04.20161110.1-0lomiri1) zesty; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Thu, 10 Nov 2016 15:39:43 +0000
 
-lomiri-app-launch (0.9+16.10.20161003.1-0lomiri1) yakkety; urgency=medium
+ubuntu-app-launch (0.9+16.10.20161003.1-0ubuntu1) yakkety; urgency=medium
 
   * Set a base directory for icons that have a full path specified in
     their desktop file (LP: #1623636)
@@ -145,13 +146,13 @@ lomiri-app-launch (0.9+16.10.20161003.1-0lomiri1) yakkety; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Mon, 03 Oct 2016 23:55:25 +0000
 
-lomiri-app-launch (0.9+16.10.20160928-0lomiri1) yakkety; urgency=medium
+ubuntu-app-launch (0.9+16.10.20160928-0ubuntu1) yakkety; urgency=medium
 
   * Add a try/catch inside the for loop in ::list(). (LP: #1627594)
 
  -- Rodney Dawes <rodney.dawes@canonical.com>  Wed, 28 Sep 2016 17:43:54 +0000
 
-lomiri-app-launch (0.9+16.10.20160913.1-0lomiri1) yakkety; urgency=medium
+ubuntu-app-launch (0.9+16.10.20160913.1-0ubuntu1) yakkety; urgency=medium
 
   [ Larry Price ]
   * Recursively sweep for desktop files for libertine applications.
@@ -164,20 +165,20 @@ lomiri-app-launch (0.9+16.10.20160913.1-0lomiri1) yakkety; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Tue, 13 Sep 2016 17:43:33 +0000
 
-lomiri-app-launch (0.9+16.10.20160902-0lomiri1) yakkety; urgency=medium
+ubuntu-app-launch (0.9+16.10.20160902-0ubuntu1) yakkety; urgency=medium
 
   * Disable handshake wait with clients doing handshaking (LP: #1618540)
 
  -- Ted Gould <ted@gould.cx>  Fri, 02 Sep 2016 14:51:45 +0000
 
-lomiri-app-launch (0.9+16.10.20160825-0lomiri1) yakkety; urgency=medium
+ubuntu-app-launch (0.9+16.10.20160825-0ubuntu1) yakkety; urgency=medium
 
   * Use at() instead of operator[]() so that we get an exception on
     bounds checking
 
  -- Ted Gould <ted@gould.cx>  Thu, 25 Aug 2016 14:43:00 +0000
 
-lomiri-app-launch (0.9+16.10.20160817.1-0lomiri1) yakkety; urgency=medium
+ubuntu-app-launch (0.9+16.10.20160817.1-0ubuntu1) yakkety; urgency=medium
 
   [ Charles Kerr ]
   * Fix memory leak in Click::launch()
@@ -197,7 +198,7 @@ lomiri-app-launch (0.9+16.10.20160817.1-0lomiri1) yakkety; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Wed, 17 Aug 2016 15:25:23 +0000
 
-lomiri-app-launch (0.9+16.10.20160803-0lomiri1) yakkety; urgency=medium
+ubuntu-app-launch (0.9+16.10.20160803-0ubuntu1) yakkety; urgency=medium
 
   [ Ken VanDine ]
   * Added dev depends on libproperties-cpp-dev
@@ -214,13 +215,13 @@ lomiri-app-launch (0.9+16.10.20160803-0lomiri1) yakkety; urgency=medium
 
  -- Rodney Dawes <rodney.dawes@canonical.com>  Wed, 03 Aug 2016 14:10:45 +0000
 
-lomiri-app-launch (0.9+16.04.20160510.2-0lomiri1) xenial; urgency=medium
+ubuntu-app-launch (0.9+16.04.20160510.2-0ubuntu1) xenial; urgency=medium
 
   * Allow invalid desktop files for OTA11 quick fix (LP: #1580092)
 
  -- Ted Gould <ted@gould.cx>  Tue, 10 May 2016 19:11:21 +0000
 
-lomiri-app-launch (0.9+16.04.20160504.1-0lomiri1) xenial; urgency=medium
+ubuntu-app-launch (0.9+16.04.20160504.1-0ubuntu1) xenial; urgency=medium
 
   [ CI Train Bot ]
   * Add a depends for cgmanager for the desktop
@@ -242,7 +243,7 @@ lomiri-app-launch (0.9+16.04.20160504.1-0lomiri1) xenial; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Wed, 04 May 2016 20:12:55 +0000
 
-lomiri-app-launch (0.9+16.04.20160427-0lomiri1) xenial; urgency=medium
+ubuntu-app-launch (0.9+16.04.20160427-0ubuntu1) xenial; urgency=medium
 
   [ Ted Gould ]
   * Adjust version regular expression to handle single character version
@@ -250,7 +251,7 @@ lomiri-app-launch (0.9+16.04.20160427-0lomiri1) xenial; urgency=medium
 
  -- Michael Terry <michael.terry@canonical.com>  Wed, 27 Apr 2016 14:52:33 +0000
 
-lomiri-app-launch (0.9+16.04.20160421.3-0lomiri1) xenial; urgency=medium
+ubuntu-app-launch (0.9+16.04.20160421.3-0ubuntu1) xenial; urgency=medium
 
   [ Ted Gould ]
   * Add new C++ API that has a retained object for maintaining
@@ -276,10 +277,10 @@ lomiri-app-launch (0.9+16.04.20160421.3-0lomiri1) xenial; urgency=medium
 
  -- Ted Gould <ted@gould.cx>  Thu, 21 Apr 2016 19:47:16 +0000
 
-lomiri-app-launch (0.5+15.10.20150817-0lomiri1) wily; urgency=medium
+ubuntu-app-launch (0.5+15.10.20150817-0ubuntu1) wily; urgency=medium
 
   [ CI Train Bot ]
-  * debian/liblomiri-app-launch2.symbols: update to released version.
+  * debian/libubuntu-app-launch2.symbols: update to released version.
 
   [ Robert Ancell ]
   * Depend on upstart instead of upstart-bin which is a dummy
@@ -294,14 +295,14 @@ lomiri-app-launch (0.5+15.10.20150817-0lomiri1) wily; urgency=medium
 
  -- CI Train Bot <ci-train-bot@canonical.com>  Mon, 17 Aug 2015 21:38:33 +0000
 
-lomiri-app-launch (0.5+15.10.20150629-0lomiri1) wily; urgency=medium
+ubuntu-app-launch (0.5+15.10.20150629-0ubuntu1) wily; urgency=medium
 
   [ Andreas Pokorny ]
   * mir release 0.14.0
 
  -- CI Train Bot <ci-train-bot@canonical.com>  Mon, 29 Jun 2015 06:10:46 +0000
 
-lomiri-app-launch (0.5+15.10.20150605-0lomiri1) wily; urgency=medium
+ubuntu-app-launch (0.5+15.10.20150605-0ubuntu1) wily; urgency=medium
 
   [ Ted Gould ]
   * Don't error on ZG failure (LP: #1452178)
@@ -310,31 +311,31 @@ lomiri-app-launch (0.5+15.10.20150605-0lomiri1) wily; urgency=medium
 
  -- CI Train Bot <ci-train-bot@canonical.com>  Fri, 05 Jun 2015 19:49:48 +0000
 
-lomiri-app-launch (0.5+15.10.20150604-0lomiri1) wily; urgency=medium
+ubuntu-app-launch (0.5+15.10.20150604-0ubuntu1) wily; urgency=medium
 
   [ Ted Gould ]
   * Add an untrusted helper that works with Mir trusted prompt sessions.
 
   [ CI Train Bot ]
-  * debian/liblomiri-app-launch2.symbols: update to released version.
+  * debian/libubuntu-app-launch2.symbols: update to released version.
 
  -- CI Train Bot <ci-train-bot@canonical.com>  Thu, 04 Jun 2015 20:35:57 +0000
 
-lomiri-app-launch (0.4+15.04.20150410-0lomiri1) vivid; urgency=medium
+ubuntu-app-launch (0.4+15.04.20150410-0ubuntu1) vivid; urgency=medium
 
   [ Ted Gould ]
   * Have desktop hook verify source file still exists (LP: #1437355)
 
  -- CI Train Bot <ci-train-bot@canonical.com>  Fri, 10 Apr 2015 16:58:30 +0000
 
-lomiri-app-launch (0.4+15.04.20150403-0lomiri1) vivid; urgency=medium
+ubuntu-app-launch (0.4+15.04.20150403-0ubuntu1) vivid; urgency=medium
 
   [ Ted Gould ]
   * When Mir isn't available just exec with X11
 
  -- CI Train Bot <ci-train-bot@canonical.com>  Fri, 03 Apr 2015 17:30:48 +0000
 
-lomiri-app-launch (0.4+15.04.20150313.2-0lomiri1) vivid; urgency=medium
+ubuntu-app-launch (0.4+15.04.20150313.2-0ubuntu1) vivid; urgency=medium
 
   [ CI Train Bot ]
   * New rebuild forced.
@@ -344,10 +345,10 @@ lomiri-app-launch (0.4+15.04.20150313.2-0lomiri1) vivid; urgency=medium
 
  -- CI Train Bot <ci-train-bot@canonical.com>  Fri, 13 Mar 2015 16:05:56 +0000
 
-lomiri-app-launch (0.4+15.04.20150305.1-0lomiri1) vivid; urgency=medium
+ubuntu-app-launch (0.4+15.04.20150305.1-0ubuntu1) vivid; urgency=medium
 
   [ CI Train Bot ]
-  * debian/liblomiri-app-launch2.symbols: auto-update to released
+  * debian/libubuntu-app-launch2.symbols: auto-update to released
     version
 
   [ Ted Gould ]
@@ -359,7 +360,7 @@ lomiri-app-launch (0.4+15.04.20150305.1-0lomiri1) vivid; urgency=medium
 
  -- CI Train Bot <ci-train-bot@canonical.com>  Thu, 05 Mar 2015 14:36:35 +0000
 
-lomiri-app-launch (0.4+15.04.20141121-0lomiri1) vivid; urgency=low
+ubuntu-app-launch (0.4+15.04.20141121-0ubuntu1) vivid; urgency=low
 
   [ Ted Gould ]
   * Remove reporting a recoverable problem on cgmanager (LP: #1394919)
@@ -369,7 +370,7 @@ lomiri-app-launch (0.4+15.04.20141121-0lomiri1) vivid; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Fri, 21 Nov 2014 21:17:30 +0000
 
-lomiri-app-launch (0.4+15.04.20141118-0lomiri1) vivid; urgency=low
+ubuntu-app-launch (0.4+15.04.20141118-0ubuntu1) vivid; urgency=low
 
   [ Ted Gould ]
   * Attenting to connect to cgmanager for 1 second and then failing and
@@ -377,7 +378,7 @@ lomiri-app-launch (0.4+15.04.20141118-0lomiri1) vivid; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Tue, 18 Nov 2014 21:10:45 +0000
 
-lomiri-app-launch (0.4+15.04.20141031-0lomiri1) vivid; urgency=low
+ubuntu-app-launch (0.4+15.04.20141031-0ubuntu1) vivid; urgency=low
 
   [ Chris Townsend ]
   * Change GetTasks to GetTasksRecursive so it searches all pids related
@@ -389,7 +390,7 @@ lomiri-app-launch (0.4+15.04.20141031-0lomiri1) vivid; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Fri, 31 Oct 2014 15:02:48 +0000
 
-lomiri-app-launch (0.4+14.10.20141006-0lomiri1) utopic; urgency=low
+ubuntu-app-launch (0.4+14.10.20141006-0ubuntu1) utopic; urgency=low
 
   [ Ted Gould ]
   * Set OOM adjustment without using temporary files. (LP: #1374177)
@@ -397,7 +398,7 @@ lomiri-app-launch (0.4+14.10.20141006-0lomiri1) utopic; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Mon, 06 Oct 2014 14:33:13 +0000
 
-lomiri-app-launch (0.4+14.10.20140925-0lomiri1) utopic; urgency=low
+ubuntu-app-launch (0.4+14.10.20140925-0ubuntu1) utopic; urgency=low
 
   [ Martin Pitt ]
   * Upstart dep updated to trunk
@@ -412,7 +413,7 @@ lomiri-app-launch (0.4+14.10.20140925-0lomiri1) utopic; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 25 Sep 2014 14:43:28 +0000
 
-lomiri-app-launch (0.4+14.10.20140915.3-0lomiri1) utopic; urgency=medium
+ubuntu-app-launch (0.4+14.10.20140915.3-0ubuntu1) utopic; urgency=medium
 
   [ Ted Gould ]
   * Unrevert cgroup support
@@ -429,47 +430,47 @@ lomiri-app-launch (0.4+14.10.20140915.3-0lomiri1) utopic; urgency=medium
   * Reshuffle the pre-start jobs to save precious milliseconds
 
   [ Lomiri daily release ]
-  * debian/liblomiri-app-launch2.symbols: auto-update to released
+  * debian/libubuntu-app-launch2.symbols: auto-update to released
     version
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Mon, 15 Sep 2014 19:40:21 +0000
 
-lomiri-app-launch (0.4+14.10.20140808.3.is.0.4+14.10.20140605.3-0lomiri1) utopic; urgency=medium
+ubuntu-app-launch (0.4+14.10.20140808.3.is.0.4+14.10.20140605.3-0ubuntu1) utopic; urgency=medium
 
   * Temporarily revert the cgroup support introduced in the last
     version, as it was causing regressions in our test infrastructure
 
  -- Lukasz 'sil2100' Zemczak <lukasz.zemczak@canonical.com>  Tue, 19 Aug 2014 09:52:33 +0200
 
-lomiri-app-launch (0.4+14.10.20140808.2-0lomiri1) utopic; urgency=low
+ubuntu-app-launch (0.4+14.10.20140808.2-0ubuntu1) utopic; urgency=low
 
   [ Ted Gould ]
   * Use Upstart cgroup support in 1.13 to properly track PIDs
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Fri, 08 Aug 2014 03:59:40 +0000
 
-lomiri-app-launch (0.4+14.10.20140605.3-0lomiri1) utopic; urgency=medium
+ubuntu-app-launch (0.4+14.10.20140605.3-0ubuntu1) utopic; urgency=medium
 
   [ Ted Gould ]
   * Fixing click hook for name change
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 05 Jun 2014 03:40:55 +0000
 
-lomiri-app-launch (0.4+14.10.20140601-0lomiri2) utopic; urgency=low
+ubuntu-app-launch (0.4+14.10.20140601-0ubuntu2) utopic; urgency=low
 
-  * add Conflicts/Replaces/Provides to lomiri-app-launch-tools since there are
+  * add Conflicts/Replaces/Provides to ubuntu-app-launch-tools since there are
     still packages depending on upstart-app-launch-tools
 
  -- Oliver Grawert <ogra@lomiri.com>  Wed, 04 Jun 2014 10:06:24 +0200
 
-lomiri-app-launch (0.4+14.10.20140601-0lomiri1) utopic; urgency=medium
+ubuntu-app-launch (0.4+14.10.20140601-0ubuntu1) utopic; urgency=medium
 
   [ Ted Gould ]
   * Rename to "Lomiri App Launch"
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Sun, 01 Jun 2014 21:10:43 +0000
 
-upstart-app-launch (0.3+14.10.20140521-0lomiri1) utopic; urgency=low
+upstart-app-launch (0.3+14.10.20140521-0ubuntu1) utopic; urgency=low
 
   [ Ted Gould ]
   * Drop Surface Flinger support
@@ -479,14 +480,14 @@ upstart-app-launch (0.3+14.10.20140521-0lomiri1) utopic; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Wed, 21 May 2014 17:41:20 +0000
 
-upstart-app-launch (0.3+14.04.20140411-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20140411-0ubuntu1) trusty; urgency=low
 
   [ Ted Gould ]
   * Kill all jobs in process group on exit
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Fri, 11 Apr 2014 22:14:55 +0000
 
-upstart-app-launch (0.3+14.04.20140321-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20140321-0ubuntu1) trusty; urgency=low
 
   [ Colin Watson ]
   * Use libclick to get the package directory, saving about 0.7 seconds
@@ -496,7 +497,7 @@ upstart-app-launch (0.3+14.04.20140321-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Fri, 21 Mar 2014 17:56:24 +0000
 
-upstart-app-launch (0.3+14.04.20140320-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20140320-0ubuntu1) trusty; urgency=low
 
   [ Thomi Richards ]
   * Export the correct environment variable to load apps with
@@ -507,7 +508,7 @@ upstart-app-launch (0.3+14.04.20140320-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 20 Mar 2014 23:22:49 +0000
 
-upstart-app-launch (0.3+14.04.20140220-0lomiri3) trusty; urgency=medium
+upstart-app-launch (0.3+14.04.20140220-0ubuntu3) trusty; urgency=medium
 
   * Change dependency on "zeitgeist" to "zeitgeist-core". The former is a
     metapackage which pulls in python2 and useless gtk/X data providers,
@@ -516,14 +517,14 @@ upstart-app-launch (0.3+14.04.20140220-0lomiri3) trusty; urgency=medium
 
  -- Dimitri John Ledkov <xnox@lomiri.com>  Sat, 22 Feb 2014 23:00:37 +0000
 
-upstart-app-launch (0.3+14.04.20140220-0lomiri2) trusty; urgency=medium
+upstart-app-launch (0.3+14.04.20140220-0ubuntu2) trusty; urgency=medium
 
   * Drop depends:click from a Multi-Arch:same library package, as click is
     neither M-A:allowed nor M-A:foreign. This unbreaks cross-compilation.
 
  -- Dimitri John Ledkov <xnox@lomiri.com>  Thu, 20 Feb 2014 23:51:29 +0000
 
-upstart-app-launch (0.3+14.04.20140220-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20140220-0ubuntu1) trusty; urgency=low
 
   [ Ted Gould ]
   * Support for Untrusted Helpers
@@ -534,7 +535,7 @@ upstart-app-launch (0.3+14.04.20140220-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 20 Feb 2014 12:04:30 +0000
 
-upstart-app-launch (0.3+14.04.20140213-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20140213-0ubuntu1) trusty; urgency=low
 
   [ Ted Gould ]
   * Unregister for Unity's Resume signal
@@ -547,13 +548,13 @@ upstart-app-launch (0.3+14.04.20140213-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 20 Feb 2014 12:04:27 +0000
 
-upstart-app-launch (0.3+14.04.20140210-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20140210-0ubuntu1) trusty; urgency=low
 
   * debian/*symbols: auto-update new symbols to released version
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 13 Feb 2014 13:14:48 +0000
 
-upstart-app-launch (0.3+14.04.20140206-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20140206-0ubuntu1) trusty; urgency=low
 
   [ Ted Gould ]
   * Basic merge and review requirements.
@@ -566,7 +567,7 @@ upstart-app-launch (0.3+14.04.20140206-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 06 Feb 2014 16:54:55 +0000
 
-upstart-app-launch (0.3+14.04.20140129.1-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20140129.1-0ubuntu1) trusty; urgency=low
 
   [ Ken VanDine ]
   * Added upstart_app_launch_triplet_to_app_id to construct an appid
@@ -587,7 +588,7 @@ upstart-app-launch (0.3+14.04.20140129.1-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Wed, 29 Jan 2014 20:08:11 +0000
 
-upstart-app-launch (0.3+14.04.20131218-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20131218-0ubuntu1) trusty; urgency=low
 
   [ Ken VanDine ]
   * Multi-Arch: same libraries must not depend on run-time application,.
@@ -614,7 +615,7 @@ upstart-app-launch (0.3+14.04.20131218-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Wed, 29 Jan 2014 20:08:07 +0000
 
-upstart-app-launch (0.3+14.04.20131209-0lomiri3) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20131209-0ubuntu3) trusty; urgency=low
 
   * Multi-Arch: same libraries must not depend on run-time application,
     since this breaks cross-compilation. Furthermore, circular
@@ -628,13 +629,13 @@ upstart-app-launch (0.3+14.04.20131209-0lomiri3) trusty; urgency=low
 
  -- Dimitri John Ledkov <xnox@lomiri.com>  Thu, 12 Dec 2013 22:32:34 +0000
 
-upstart-app-launch (0.3+14.04.20131209-0lomiri2) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20131209-0ubuntu2) trusty; urgency=low
 
   * Restrict on which arch we build url-dispatcher due to the ust build-dep
 
  -- Didier Roche <didrocks@lomiri.com>  Mon, 09 Dec 2013 13:47:51 +0100
 
-upstart-app-launch (0.3+14.04.20131209-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20131209-0ubuntu1) trusty; urgency=low
 
   [ Lomiri daily release ]
   * debian/*symbols: auto-update new symbols to released version
@@ -652,7 +653,7 @@ upstart-app-launch (0.3+14.04.20131209-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Mon, 09 Dec 2013 02:05:27 +0000
 
-upstart-app-launch (0.3+14.04.20131126-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.3+14.04.20131126-0ubuntu1) trusty; urgency=low
 
   [ Ted Gould ]
   * Bumping to 0.3 to reflect that we added a new env var to the library
@@ -666,7 +667,7 @@ upstart-app-launch (0.3+14.04.20131126-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Tue, 26 Nov 2013 02:07:13 +0000
 
-upstart-app-launch (0.2+14.04.20131119-0lomiri1) trusty; urgency=low
+upstart-app-launch (0.2+14.04.20131119-0ubuntu1) trusty; urgency=low
 
   [ Ted Gould ]
   * Unref the proxy after stopping an application.
@@ -679,7 +680,7 @@ upstart-app-launch (0.2+14.04.20131119-0lomiri1) trusty; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Tue, 19 Nov 2013 08:19:25 +0000
 
-upstart-app-launch (0.2+13.10.20131014-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.2+13.10.20131014-0ubuntu1) saucy; urgency=low
 
   [ Ricardo Mendoza ]
   * Currently we are signalling observers that app started on the
@@ -693,7 +694,7 @@ upstart-app-launch (0.2+13.10.20131014-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Mon, 14 Oct 2013 07:55:55 +0000
 
-upstart-app-launch (0.2+13.10.20131011-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.2+13.10.20131011-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Bumping to version 0.2
@@ -705,7 +706,7 @@ upstart-app-launch (0.2+13.10.20131011-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Fri, 11 Oct 2013 02:09:14 +0000
 
-upstart-app-launch (0.1+13.10.20131008.1-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20131008.1-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * On second activations send a message to the FD.o application
@@ -720,7 +721,7 @@ upstart-app-launch (0.1+13.10.20131008.1-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Tue, 08 Oct 2013 10:07:25 +0000
 
-upstart-app-launch (0.1+13.10.20130925.2-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130925.2-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Ensure a failed stop return doesn't block execution. (LP: #1229468)
@@ -730,7 +731,7 @@ upstart-app-launch (0.1+13.10.20130925.2-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Wed, 25 Sep 2013 18:03:51 +0000
 
-upstart-app-launch (0.1+13.10.20130925.1-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130925.1-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Tests for the functions in the core helpers library.
@@ -740,7 +741,7 @@ upstart-app-launch (0.1+13.10.20130925.1-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Wed, 25 Sep 2013 12:54:36 +0000
 
-upstart-app-launch (0.1+13.10.20130924.1-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130924.1-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Evil hack to allow "secondary activations" through killing the first
@@ -752,7 +753,7 @@ upstart-app-launch (0.1+13.10.20130924.1-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Tue, 24 Sep 2013 06:04:42 +0000
 
-upstart-app-launch (0.1+13.10.20130919.4-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130919.4-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Support a desktop file key so legacy applications can be single
@@ -763,7 +764,7 @@ upstart-app-launch (0.1+13.10.20130919.4-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 19 Sep 2013 22:04:58 +0000
 
-upstart-app-launch (0.1+13.10.20130919.3-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130919.3-0ubuntu1) saucy; urgency=low
 
   [ Loïc Minier ]
   * Fix LP #1227632 by directly joining the components of the Exec line
@@ -778,7 +779,7 @@ upstart-app-launch (0.1+13.10.20130919.3-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 19 Sep 2013 14:03:55 +0000
 
-upstart-app-launch (0.1+13.10.20130917.1-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130917.1-0ubuntu1) saucy; urgency=low
 
   [ Sebastien Bacher ]
   * typo fix in one of the warning strings.
@@ -788,7 +789,7 @@ upstart-app-launch (0.1+13.10.20130917.1-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Tue, 17 Sep 2013 22:03:45 +0000
 
-upstart-app-launch (0.1+13.10.20130912-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130912-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Don't automatically warn on a failed App ID.
@@ -804,7 +805,7 @@ upstart-app-launch (0.1+13.10.20130912-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 12 Sep 2013 20:33:42 +0000
 
-upstart-app-launch (0.1+13.10.20130905-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130905-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Making sure to look for the application directory. (LP: #1215478)
@@ -815,7 +816,7 @@ upstart-app-launch (0.1+13.10.20130905-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Thu, 05 Sep 2013 09:06:43 +0000
 
-upstart-app-launch (0.1+13.10.20130903-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130903-0ubuntu1) saucy; urgency=low
 
   [ Guenter Schwann ]
   * Make libupstart-app-launch usable by C++ programs.
@@ -825,7 +826,7 @@ upstart-app-launch (0.1+13.10.20130903-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Tue, 03 Sep 2013 18:05:38 +0000
 
-upstart-app-launch (0.1+13.10.20130827-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130827-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Completes the base functionality in the libupstart-app-launch
@@ -836,7 +837,7 @@ upstart-app-launch (0.1+13.10.20130827-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Tue, 27 Aug 2013 14:04:33 +0000
 
-upstart-app-launch (0.1+13.10.20130819-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130819-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Make setting the PATH more robust.
@@ -852,7 +853,7 @@ upstart-app-launch (0.1+13.10.20130819-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Mon, 19 Aug 2013 02:04:19 +0000
 
-upstart-app-launch (0.1+13.10.20130812-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130812-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Use the click utility to determine path to the package.
@@ -866,7 +867,7 @@ upstart-app-launch (0.1+13.10.20130812-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Mon, 12 Aug 2013 18:04:33 +0000
 
-upstart-app-launch (0.1+13.10.20130712-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130712-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Add support for URIs.
@@ -876,7 +877,7 @@ upstart-app-launch (0.1+13.10.20130712-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Fri, 12 Jul 2013 00:01:50 +0000
 
-upstart-app-launch (0.1+13.10.20130703-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1+13.10.20130703-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Split out legacy and click package startup.
@@ -892,7 +893,7 @@ upstart-app-launch (0.1+13.10.20130703-0lomiri1) saucy; urgency=low
 
  -- Lomiri daily release <ps-jenkins@lists.canonical.com>  Wed, 03 Jul 2013 00:01:31 +0000
 
-upstart-app-launch (0.1daily13.06.19-0lomiri1) saucy; urgency=low
+upstart-app-launch (0.1daily13.06.19-0ubuntu1) saucy; urgency=low
 
   [ Ted Gould ]
   * Initial release

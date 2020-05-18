@@ -1,7 +1,15 @@
-2020-05-18 22:42:42 +0200 Mike Gabriel
+2020-05-18 22:52:27 +0200 Mike Gabriel
+
+	* release 0.0.90 (HEAD -> master, tag: 0.0.90)
+
+2020-05-18 22:52:22 +0200 Mike Gabriel (7c09a77)
+
+	* add ChangeLog (generated from Git history)
+
+2020-05-18 22:42:42 +0200 Mike Gabriel (0ec0703)
 
 	* Jobs backend: Partially undo 114418b3, use jobs-systemd backend
-          again for now. (HEAD -> master)
+          again for now.
 
 2020-05-18 14:54:57 +0000 Mike Gabriel (06703aa)
 
