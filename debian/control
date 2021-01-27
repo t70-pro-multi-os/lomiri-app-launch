@@ -5,11 +5,10 @@ Maintainer: UBports developers <developers@ubports.com>
 Build-Depends: abi-compliance-checker,
                cmake,
                cmake-extras (>= 0.10),
-               dbus-x11,
                dbus-test-runner,
-               debhelper (>= 9),
-               googletest | google-mock,
-               libcurl4-dev | libcurl4-gnutls-dev,
+               debhelper-compat (= 12),
+               googletest,
+               libcurl4-gnutls-dev,
                libdbus-1-dev,
                libdbustest1-dev (>= 14.04.0),
                libgirepository1.0-dev,
@@ -23,7 +22,8 @@ Build-Depends: abi-compliance-checker,
                libzeitgeist-2.0-dev,
                gobject-introspection,
                python3-dbusmock,
-Standards-Version: 3.9.4
+Standards-Version: 4.5.0
+Rules-Requires-Root: no
 Homepage: http://gitlab.com/ubports/core/lomiri-app-launch
 
 Package: lomiri-app-launch
@@ -32,23 +32,27 @@ Depends: ${shlibs:Depends},
          ${misc:Depends},
          dbus-user-session,
          zeitgeist-core,
-Description: Session init system job for Launching Applications
- Upstart Job file and associated utilities that is used to launch
- applications in a standard and confined way.
+Multi-Arch: foreign
+Description: User space daemon for launching applications
+ Application launching system and associated utilities that is used to
+ launch applications in a standard and confined way.
+ .
+ This package provides the Lomiri App Launch user space daemon.
 
 Package: lomiri-app-launch-tools
 Architecture: any
 Depends: ${shlibs:Depends},
          ${misc:Depends},
          lomiri-app-launch (= ${binary:Version})
-Replaces: upstart-app-launch-tools
-Conflicts: upstart-app-launch-tools
-Provides: upstart-app-launch-tools
+Replaces: upstart-app-launch-tools,
+          ubuntu-app-launch-tools,
+Provides: upstart-app-launch-tools,
+          ubuntu-app-launch-tools,
 Description: Tools for working wtih launched applications
- Upstart Job file and associated utilities that is used to launch
- applications in a standard and confined way.
+ Application launching system and associated utilities that is used to
+ launch applications in a standard and confined way.
  .
- This package provides tools for working with the Upstart App Launch.
+ This package provides tools for working with Lomiri App Launch.
 
 Package: liblomiri-app-launch0
 Section: libs
@@ -56,14 +60,14 @@ Architecture: any
 Depends: ${misc:Depends},
          ${shlibs:Depends},
          lomiri-app-launch (= ${binary:Version}),
-         unity8-pasted,
+#         lomiri-pasted,
 Recommends:
          libertine-xmir-tools [amd64 armhf arm64 i386],
 Pre-Depends: ${misc:Pre-Depends},
 Multi-Arch: same
-Description: library for sending requests to the lomiri app launch
- Upstart Job file and associated utilities that is used to launch
- applications in a standard and confined way.
+Description: library for sending requests to Lomiri App Launch
+ Application launching system and associated utilities that is used to
+ launch applications in a standard and confined way.
  .
  This package contains shared libraries to be used by applications.
 
@@ -72,20 +76,21 @@ Section: libdevel
 Architecture: any
 Depends: ${misc:Depends},
          ${shlibs:Depends},
+         gir1.2-lomiriapplaunch-0 (= ${binary:Version}),
          libglib2.0-dev,
          libmirclient-dev (>= 0.5),
          libproperties-cpp-dev,
          liblomiri-app-launch0 (= ${binary:Version}),
 Pre-Depends: ${misc:Pre-Depends},
 Multi-Arch: same
-Description: library for sending requests to the lomiri app launch
- Upstart Job file and associated utilities that is used to launch
- applications in a standard and confined way.
+Description: library for sending requests to the Lomiri App Launch
+ Application launching system and associated utilities that is used to
+ launch applications in a standard and confined way.
  .
  This package contains files that are needed to build applications.
 
-Package: gir1.2-lomiri-app-launch-0
-Section: libs
+Package: gir1.2-lomiriapplaunch-0
+Section: introspection
 Architecture: any
 Depends: ${shlibs:Depends},
          ${misc:Depends},
@@ -93,7 +98,11 @@ Depends: ${shlibs:Depends},
          ${gir:Depends},
 Pre-Depends: ${misc:Pre-Depends}
 Recommends: lomiri-app-launch (= ${binary:Version})
+Multi-Arch: same
 Description: typelib file for liblomiri-app-launch4
+ Application launching system and associated utilities that is used to
+ launch applications in a standard and confined way.
+ .
  Interface for starting apps and getting info on them.
  .
  This package can be used by other packages using the GIRepository format to
@@ -106,6 +115,8 @@ Depends: ${shlibs:Depends},
          ${misc:Depends},
          qtchooser,
 Description: Small application to help test apps
- Uses trusted prompt sessions to provide a way to easily
- run a command on the command line to look at stdout or
- stderr for developers.
+ Application launching system and associated utilities that is used to
+ launch applications in a standard and confined way.
+ .
+ Uses trusted prompt sessions to provide a way to easily run a command on
+ the command line to look at stdout or stderr for developers.
