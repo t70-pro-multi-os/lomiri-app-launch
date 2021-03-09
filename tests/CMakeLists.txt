@@ -47,8 +47,8 @@ target_link_libraries (data-spew ${GLIB2_LIBRARIES})
 add_executable (socket-tool
 	socket-tool.c)
 
-add_test (NAME libual-test COMMAND libual-test)
-add_test (NAME libual-cpp-test COMMAND libual-cpp-test)
+add_test (NAME libual-test COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/repeat-until-pass.sh ${CMAKE_CURRENT_BINARY_DIR}/libual-test)
+add_test (NAME libual-cpp-test COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/repeat-until-pass.sh ${CMAKE_CURRENT_BINARY_DIR}/libual-cpp-test)
 
 # App Store Legacy
 
@@ -73,7 +73,7 @@ add_executable (jobs-systemd
 	jobs-systemd.cpp)
 target_link_libraries (jobs-systemd ${GMOCK_LIBRARIES} launcher-static ${DBUSTEST_LIBRARIES})
 
-add_test(NAME jobs-systemd COMMAND jobs-systemd)
+add_test(NAME jobs-systemd COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/repeat-until-pass.sh ${CMAKE_CURRENT_BINARY_DIR}/jobs-systemd)
 
 # Info Watcher ZG
 
@@ -98,7 +98,7 @@ endif()
 add_executable (list-apps
 	list-apps.cpp)
 target_link_libraries (list-apps gtest_main ${GTEST_MAIN_LIBRARIES} ${DBUSTEST_LIBRARIES} launcher-static)
-add_test (NAME list-apps COMMAND ${CMAKE_CURRENT_BINARY_DIR}/list-apps)
+add_test (NAME list-apps COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/repeat-until-pass.sh ${CMAKE_CURRENT_BINARY_DIR}/list-apps)
 
 # Application Info Desktop
 
