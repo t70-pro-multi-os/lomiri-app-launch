@@ -11,8 +11,22 @@ export G_MESSAGES_DEBUG=all
 #export DH_VERBOSE=1
 export DPKG_GENSYMBOLS_CHECK_LEVEL=4
 
+include /usr/share/dpkg/architecture.mk
+
+include /usr/share/dpkg/buildflags.mk
+# see FEATURE AREAS in dpkg-buildflags(1)
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+export QT_SELECT := 5
+
+undefine DBUS_SESSION_BUS_ADDRESS
+undefine DBUS_SYSTEM_BUS_ADDRESS
+
 %:
-	dh $@ --with gir --fail-missing --parallel
+	dh $@ --with gir
+
+override_dh_missing:
+	dh_missing --fail-missing
 
 override_dh_installdeb:
 	sed -e"s/#MULTIARCH#/$(DEB_HOST_MULTIARCH)/g" \
@@ -21,4 +35,11 @@ override_dh_installdeb:
 	dh_installdeb
 
 override_dh_auto_test:
-	dh_auto_test --no-parallel
+	mkdir -p $(CURDIR)/debian/test-home/.local/share/
+	export HOME=$(CURDIR)/debian/test-home \
+	    && export XDG_DATA_HOME=$(CURDIR)/debian/test-home/.local/share \
+	    && dh_auto_test --no-parallel
+
+override_dh_clean:
+	rm -Rfv $(CURDIR)/debian/test-home/
+	dh_clean
