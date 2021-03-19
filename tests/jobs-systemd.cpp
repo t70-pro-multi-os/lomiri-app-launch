@@ -270,7 +270,7 @@ TEST_F(JobsSystemd, LaunchJob)
         units.begin()->environment.find(std::string{"DBUS_SESSION_BUS_ADDRESS="} + getenv("DBUS_SESSION_BUS_ADDRESS")));
 
     /* Ensure the exec is correct */
-    EXPECT_EQ("/bin/sh", units.begin()->execpath);
+    EXPECT_THAT(units.begin()->execpath, testing::ContainsRegex("^(/usr)?/bin/sh$"));
 
     /* Try an entirely custom variable */
     systemd->managerClear();
