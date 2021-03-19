@@ -62,6 +62,14 @@ ContextThread::ContextThread(const std::function<void()>& beforeLoop, const std:
         }
 
         std::call_once(*afterFlag_, afterLoop_);
+
+        /*
+         * Drain the event sources. Some event sources hold a reference to the
+         * main context. If we don't drain them, we might leak the source and
+         * whatever resource it holds (i.e. a GDBusConnection). This is primarily
+         * to please the test, but I think it has some real benefit.
+         */
+        while (g_main_context_iteration(context.get(), /* may_block */ FALSE)) {}
     });
 
     /* We need to have the context and the mainloop ready before
