@@ -17,9 +17,7 @@
  *     Ted Gould <ted.gould@canonical.com>
  */
 
-extern "C" {
 #include "lomiri-app-launch.h"
-}
 
 #include "application.h"
 #include "info-watcher.h"
