@@ -25,6 +25,7 @@
 #include "eventually-fixture.h"
 #include "libertine-service.h"
 
+#include "app-store-click.h"
 #include "app-store-legacy.h"
 #ifdef HAVE_LIBERTINE
 #include "app-store-libertine.h"
@@ -51,6 +52,14 @@ protected:
     {
         /* Ensure it is cleared */
         g_unlink(SNAPD_LIST_APPS_SOCKET);
+
+        /* Click DB test mode */
+        g_setenv("TEST_CLICK_DB", CMAKE_BINARY_DIR "/click-db-dir", TRUE);
+        g_setenv("TEST_CLICK_USER", "test-user", TRUE);
+
+        gchar* linkfarmpath = g_build_filename(CMAKE_SOURCE_DIR, "link-farm", nullptr);
+        g_setenv("LOMIRI_APP_LAUNCH_LINK_FARM", linkfarmpath, TRUE);
+        g_free(linkfarmpath);
 
         g_setenv("XDG_DATA_DIRS", CMAKE_SOURCE_DIR, TRUE);
         g_setenv("XDG_CACHE_HOME", CMAKE_SOURCE_DIR "/libertine-data", TRUE);
@@ -146,6 +155,34 @@ protected:
                     .c_str());
     }
 };
+
+TEST_F(ListApps, ListClick)
+{
+    auto registry = std::make_shared<lomiri::app_launch::Registry>();
+    lomiri::app_launch::app_store::Click store(registry->impl);
+    auto apps = store.list();
+
+    printApps(apps);
+
+    EXPECT_EQ(11, int(apps.size()));
+
+    EXPECT_TRUE(findApp(apps, "chatter.robert-ancell_chatter_2"));
+    EXPECT_TRUE(findApp(apps, "com.test.bad-version_application_4.5.6"));
+    EXPECT_TRUE(findApp(apps, "com.test.good_application_1.2.3"));
+    EXPECT_TRUE(findApp(apps, "com.test.mir_mir_1"));
+    EXPECT_TRUE(findApp(apps, "com.test.mir_nomir_1"));
+    EXPECT_TRUE(findApp(apps, "com.test.multiple_first_1.2.3"));
+    EXPECT_TRUE(findApp(apps, "com.test.multiple_second_1.2.3"));
+    EXPECT_TRUE(findApp(apps, "com.test.multiple_third_1.2.3"));
+    EXPECT_TRUE(findApp(apps, "com.test.multiple_fourth_1.2.3"));
+    EXPECT_TRUE(findApp(apps, "com.test.multiple_fifth_1.2.3"));
+    EXPECT_TRUE(findApp(apps, "com.test.no-app_no-application_1.2.3"));
+
+    EXPECT_FALSE(findApp(apps, "com.test.no-hooks_application_1.2.3"));
+    EXPECT_FALSE(findApp(apps, "com.test.no-json_application_1.2.3"));
+    EXPECT_FALSE(findApp(apps, "com.test.no-object_application_1.2.3"));
+    EXPECT_FALSE(findApp(apps, "com.test.no-version_application_1.2.3"));
+}
 
 TEST_F(ListApps, ListLegacy)
 {
@@ -267,6 +304,6 @@ TEST_F(ListApps, ListAll)
 #ifdef HAVE_LIBERTINE
     EXPECT_EQ(9, int(apps.size()));
 #else
-    EXPECT_EQ(4u, apps.size());
+    EXPECT_EQ(15u, apps.size());
 #endif
 }

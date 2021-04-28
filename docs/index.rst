@@ -111,6 +111,16 @@ Application Implementation Base
    :private-members:
    :undoc-members:
 
+Application Implementation Click
+--------------------------------
+
+.. doxygenclass:: lomiri::app_launch::app_impls::Click
+   :project: liblomiri-app-launch
+   :members:
+   :protected-members:
+   :private-members:
+   :undoc-members:
+
 Application Implementation Legacy
 ---------------------------------
 
@@ -175,6 +185,16 @@ Application Storage Base
 ------------------------
 
 .. doxygenclass:: lomiri::app_launch::app_store::Base
+   :project: liblomiri-app-launch
+   :members:
+   :protected-members:
+   :private-members:
+   :undoc-members:
+
+Application Storage Click
+-------------------------
+
+.. doxygenclass:: lomiri::app_launch::app_store::Click
    :project: liblomiri-app-launch
    :members:
    :protected-members:

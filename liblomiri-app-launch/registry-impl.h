@@ -25,6 +25,7 @@
 #include "jobs-base.h"
 #include "registry.h"
 #include "snapd-info.h"
+#include <click.h>
 #include <gio/gio.h>
 #include <json-glib/json-glib.h>
 #include <map>
@@ -58,6 +59,10 @@ public:
     {
         thread.quit();
     }
+
+    std::shared_ptr<JsonObject> getClickManifest(const std::string& package);
+    std::list<AppID::Package> getClickPackages();
+    std::string getClickDir(const std::string& package);
 
     static void setManager(const std::shared_ptr<Registry::Manager>& manager,
                            const std::shared_ptr<Registry>& registry);
@@ -145,6 +150,11 @@ public:
 private:
     /** The job creation engine */
     std::shared_ptr<jobs::manager::Base> jobs_;
+
+    std::shared_ptr<ClickDB> _clickDB;
+    std::shared_ptr<ClickUser> _clickUser;
+
+    void initClick();
 
     /** Shared instance of the Zeitgeist Log */
     std::shared_ptr<ZeitgeistLog> zgLog_;

@@ -1,0 +1,4 @@
+Pattern: ${home}/.cache/lomiri-app-launch/desktop/${id}.desktop
+Exec: @pkglibexecdir@/desktop-hook
+User-Level: yes
+Hook-Name: desktop
