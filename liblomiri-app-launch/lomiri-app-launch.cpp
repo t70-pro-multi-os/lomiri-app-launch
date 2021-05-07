@@ -17,8 +17,9 @@
  *     Ted Gould <ted.gould@canonical.com>
  */
 
-extern "C" {
 #include "lomiri-app-launch.h"
+
+extern "C" {
 #include <gio/gio.h>
 #include <gio/gunixfdlist.h>
 #include <string.h>
