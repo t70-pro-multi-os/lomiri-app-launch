@@ -26,6 +26,7 @@
 #include <gtest/gtest.h>
 #include <libdbustest/dbus-test.h>
 #include <numeric>
+#include <stdexcept>
 #include <thread>
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
@@ -535,7 +536,8 @@ TEST_F(LibUAL, ApplicationId)
         .WillOnce(testing::Return(true));
     EXPECT_CALL(*mockstore, findAppname(lomiri::app_launch::AppID::Package::from_raw("com.test.multiple"),
                                         lomiri::app_launch::AppID::ApplicationWildcard::ONLY_LISTED))
-        .WillOnce(testing::Return(lomiri::app_launch::AppID::AppName::from_raw("")));
+        .WillOnce(testing::Throw(std::runtime_error("More than a single app in package 'com.test.multiple' "
+                                                    "when requested to find only app")));
     EXPECT_EQ("", (std::string)lomiri::app_launch::AppID::discover(
                       registry, "com.test.multiple", lomiri::app_launch::AppID::ApplicationWildcard::ONLY_LISTED));
 
