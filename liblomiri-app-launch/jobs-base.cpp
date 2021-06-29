@@ -46,7 +46,7 @@ namespace manager
 
 Base::Base(const std::shared_ptr<Registry::Impl>& registry)
     : registry_{registry}
-    , allApplicationJobs_{"application-legacy", "application-snap"}
+    , allApplicationJobs_{"application-click", "application-legacy", "application-snap"}
 {
 }
 

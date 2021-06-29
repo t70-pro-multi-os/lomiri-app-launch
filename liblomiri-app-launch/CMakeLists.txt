@@ -39,6 +39,8 @@ set(LAUNCHER_CPP_SOURCES
 application.cpp
 app-store-base.h
 app-store-base.cpp
+app-store-click.h
+app-store-click.cpp
 app-store-legacy.h
 app-store-legacy.cpp
 app-store-libertine.h
@@ -52,6 +54,8 @@ registry-impl.h
 registry-impl.cpp
 application-impl-base.h
 application-impl-base.cpp
+application-impl-click.h
+application-impl-click.cpp
 application-impl-legacy.h
 application-impl-legacy.cpp
 application-impl-libertine.h

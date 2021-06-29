@@ -158,6 +158,14 @@ protected:
 
     virtual void SetUp()
     {
+        /* Click DB test mode */
+        g_setenv("TEST_CLICK_DB", CMAKE_BINARY_DIR "/click-db-dir", TRUE);
+        g_setenv("TEST_CLICK_USER", "test-user", TRUE);
+
+        gchar* linkfarmpath = g_build_filename(CMAKE_SOURCE_DIR, "link-farm", NULL);
+        g_setenv("LOMIRI_APP_LAUNCH_LINK_FARM", linkfarmpath, TRUE);
+        g_free(linkfarmpath);
+
         g_setenv("XDG_DATA_DIRS", CMAKE_SOURCE_DIR, TRUE);
         g_setenv("XDG_CACHE_HOME", CMAKE_SOURCE_DIR "/libertine-data", TRUE);
         g_setenv("XDG_DATA_HOME", CMAKE_SOURCE_DIR "/libertine-home", TRUE);
@@ -177,6 +185,7 @@ protected:
 
         systemd = std::make_shared<SystemdMock>(
             std::list<SystemdMock::Instance>{
+                {"application-click", "com.test.good_application_1.2.3", {}, getpid(), {100, 200, 300}},
                 {"application-snap", "lomiri-package_foo_x123", {}, getpid(), {100, 200, 300}},
                 {"application-legacy", "multiple", "2342345", 5678, {100, 200, 300}},
                 {"application-legacy", "single", {}, getpid(), {getpid()}},
@@ -584,7 +593,9 @@ TEST_F(LibUAL, ApplicationIdLibertine)
 TEST_F(LibUAL, AppIdParse)
 {
     EXPECT_FALSE(lomiri::app_launch::AppID::parse("com.lomiri.test_test_123").empty());
+    EXPECT_FALSE(lomiri::app_launch::AppID::find(registry, "inkscape").empty());
     EXPECT_FALSE(lomiri::app_launch::AppID::parse("chatter.robert-ancell_chatter_2").empty());
+    EXPECT_FALSE(lomiri::app_launch::AppID::find(registry, "chatter.robert-ancell_chatter").empty());
 
     auto id = lomiri::app_launch::AppID::parse("com.lomiri.test_test_123");
 
@@ -633,7 +644,7 @@ TEST_F(LibUAL, ApplicationList)
 
     auto apps = lomiri::app_launch::Registry::runningApps(registry);
 
-    ASSERT_EQ(3u, apps.size());
+    ASSERT_EQ(4u, apps.size());
 
     apps.sort([](const std::shared_ptr<lomiri::app_launch::Application>& a,
                  const std::shared_ptr<lomiri::app_launch::Application>& b) {
@@ -643,7 +654,7 @@ TEST_F(LibUAL, ApplicationList)
         return sa < sb;
     });
 
-    EXPECT_EQ("lomiri-package_foo_x123", (std::string)apps.front()->appId());
+    EXPECT_EQ("com.test.good_application_1.2.3", (std::string)apps.front()->appId());
     EXPECT_EQ("single", (std::string)apps.back()->appId());
 }
 
@@ -1486,6 +1497,13 @@ TEST_F(LibUAL, SetExec)
 
 TEST_F(LibUAL, AppInfo)
 {
+    /* Correct values from a click */
+    auto appid = lomiri::app_launch::AppID::parse("com.test.good_application_1.2.4");
+    auto app = lomiri::app_launch::Application::create(appid, registry);
+
+    EXPECT_TRUE((bool)app->info());
+    EXPECT_EQ("Application", app->info()->name().value());
+
     /* Correct values from a legacy */
     auto barid = lomiri::app_launch::AppID::find(registry, "bar");
     EXPECT_THROW(lomiri::app_launch::Application::create(barid, registry), std::runtime_error);

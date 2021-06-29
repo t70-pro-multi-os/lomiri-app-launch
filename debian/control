@@ -3,11 +3,13 @@ Section: gnome
 Priority: optional
 Maintainer: UBports developers <developers@ubports.com>
 Build-Depends: abi-compliance-checker,
+               click-dev (>= 0.2.2),
                cmake,
                cmake-extras (>= 0.10),
                dbus-test-runner,
                debhelper-compat (= 12),
                googletest,
+               libclick-0.4-dev,
                libcurl4-gnutls-dev,
                libdbus-1-dev,
                libdbustest1-dev (>= 14.04.0),
@@ -30,6 +32,7 @@ Package: lomiri-app-launch
 Architecture: any
 Depends: ${shlibs:Depends},
          ${misc:Depends},
+         click-apparmor,
          dbus-user-session,
          zeitgeist-core,
 Multi-Arch: foreign
