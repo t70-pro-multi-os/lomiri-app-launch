@@ -123,7 +123,7 @@ public:
     {
         if (G_UNLIKELY(!jobs_))
         {
-            throw std::runtime_error{"Registry Implmentation has no Jobs object"};
+            throw std::runtime_error{"Registry Implementation has no Jobs object"};
         }
         return jobs_;
     }

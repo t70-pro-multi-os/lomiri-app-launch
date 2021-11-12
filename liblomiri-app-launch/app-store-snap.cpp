@@ -130,7 +130,7 @@ AppID::AppName Snap::findAppname(const AppID::Package& package, AppID::Applicati
 
     if (!pkgInfo)
     {
-        throw std::runtime_error("Packge '" + package.value() + "' doesn't have valid info.");
+        throw std::runtime_error("Package '" + package.value() + "' doesn't have valid info.");
     }
 
     if (pkgInfo->appnames.empty())

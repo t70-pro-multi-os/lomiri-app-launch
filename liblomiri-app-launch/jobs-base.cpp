@@ -782,7 +782,7 @@ void Base::focus()
     }
     else
     {
-        g_debug("Emmitted 'LomiriFocusRequest' to DBus");
+        g_debug("Emitted 'LomiriFocusRequest' to DBus");
     }
 }
 
@@ -867,7 +867,7 @@ void Base::pidListToDbus(const std::shared_ptr<Registry::Impl>& reg,
     }
     else
     {
-        g_debug("Emmitted '%s' to DBus", signal.c_str());
+        g_debug("Emitted '%s' to DBus", signal.c_str());
     }
 }
 
@@ -1022,7 +1022,7 @@ void Base::oomValueToPidHelper(pid_t pid, const oom::Score oomvalue)
     std::string pidstr = std::to_string(pid);
     std::array<const char*, 4> args = {OOM_HELPER, pidstr.c_str(), oomstr.c_str(), nullptr};
 
-    g_debug("Excuting OOM Helper (pid: %d, score: %d): %s", int(pid), int(oomvalue),
+    g_debug("Executing OOM Helper (pid: %d, score: %d): %s", int(pid), int(oomvalue),
             std::accumulate(args.begin(), args.end(), std::string{}, [](const std::string& instr,
                                                                         const char* output) -> std::string {
                 if (instr.empty())
