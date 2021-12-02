@@ -31,7 +31,7 @@ namespace app_launch
 namespace app_impls
 {
 
-/** Application Implmentation for the Libertine container system. Libertine
+/** Application Implementation for the Libertine container system. Libertine
     sets up containers that are read/write on a read only system, to all for
     more dynamic packaging systems (like deb) to work. This provides some
     compatibility for older applications or those who are only distributed in

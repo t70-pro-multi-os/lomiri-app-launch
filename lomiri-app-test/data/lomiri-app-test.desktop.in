@@ -5,6 +5,7 @@ Exec=qmlscene @pkgdatadir@/lomiri-app-test.qml
 Type=Application
 Terminal=false
 Icon=lomiri-app-test
+Keywords=App;Launch;Test;Shell;
 X-Ayatana-Appmenu-Show-Stubs=false
 X-Lomiri-Touch=true
 X-Lomiri-Single-Instance=true

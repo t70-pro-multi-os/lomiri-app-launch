@@ -263,7 +263,7 @@ std::list<IconFinder::ThemeSubdirectory> IconFinder::themeDirSearchPaths(const s
 
     if (error != nullptr)
     {
-        g_debug("Unable to open directory '%s' becuase: %s", themeDir.c_str(), error->message);
+        g_debug("Unable to open directory '%s' because: %s", themeDir.c_str(), error->message);
         g_error_free(error);
         return searchPaths;
     }

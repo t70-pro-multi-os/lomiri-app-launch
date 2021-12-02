@@ -102,7 +102,7 @@ std::tuple<std::string, std::shared_ptr<GKeyFile>, std::string> keyfileForApp(co
 
         if (error != nullptr)
         {
-            g_debug("Unable to load keyfile '%s' becuase: %s", desktopName.c_str(), error->message);
+            g_debug("Unable to load keyfile '%s' because: %s", desktopName.c_str(), error->message);
             g_error_free(error);
             return {};
         }
