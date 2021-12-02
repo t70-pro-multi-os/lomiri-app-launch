@@ -883,7 +883,7 @@ void Base::setOomAdjustment(const oom::Score score)
 
 /** Figures out the path to the primary PID of the application and
     then reads its OOM adjustment file. */
-const oom::Score Base::getOomAdjustment()
+oom::Score Base::getOomAdjustment()
 {
     auto pid = primaryPid();
     if (pid == 0)

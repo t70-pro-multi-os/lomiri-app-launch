@@ -31,10 +31,10 @@ enum class Score : std::int32_t;
 
 /** Get the OOM Score that should be associated with an application that
     is focused. */
-const Score focused();
+Score focused();
 /** Get the OOM Score that should be associated with an application that
     is pause. */
-const Score paused();
+Score paused();
 /** Create a new OOM Score value with a label for debugging messages. This
     function will throw a warning if the value isn't between focused() and
     paused(). An exception will be thrown if it isn't between -1000 and 1000.
@@ -45,7 +45,7 @@ const Score paused();
     \param value A value between -1000 and 1000 to pass to the kernel's oom_adjust
     \param label The name of this state for debugging
 */
-const Score fromLabelAndValue(std::int32_t value, const std::string& label);
+Score fromLabelAndValue(std::int32_t value, const std::string& label);
 
 }  // namespace oom
 }  // namespace app_launch

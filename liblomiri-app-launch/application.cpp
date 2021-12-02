@@ -391,17 +391,17 @@ enum class oom::Score : std::int32_t
     PAUSED = 900,
 };
 
-const oom::Score oom::focused()
+oom::Score oom::focused()
 {
     return oom::Score::FOCUSED;
 }
 
-const oom::Score oom::paused()
+oom::Score oom::paused()
 {
     return oom::Score::PAUSED;
 }
 
-const oom::Score oom::fromLabelAndValue(std::int32_t value, const std::string& label)
+oom::Score oom::fromLabelAndValue(std::int32_t value, const std::string& label)
 {
     g_debug("Creating new OOM value type '%s' with a value of: '%d'", label.c_str(), value);
 
