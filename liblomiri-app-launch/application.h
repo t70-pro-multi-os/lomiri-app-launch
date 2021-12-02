@@ -243,7 +243,7 @@ public:
             \note This function does not check all the processes and ensure they are
                   consistent, it just checks the primary and assumes that.
         */
-        virtual const oom::Score getOomAdjustment() = 0;
+        virtual oom::Score getOomAdjustment() = 0;
 
         /* Manage lifecycle */
         /** Pause, or send SIGSTOP, to the PIDs in this Application::Instance */

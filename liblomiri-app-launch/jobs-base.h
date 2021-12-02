@@ -66,7 +66,7 @@ public:
 
     /* OOM Functions */
     void setOomAdjustment(const oom::Score score) override;
-    const oom::Score getOomAdjustment() override;
+    oom::Score getOomAdjustment() override;
 
 protected:
     /** Application ID */
