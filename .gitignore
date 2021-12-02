@@ -15,4 +15,5 @@ application-snap.conf
 info-watcher-zg
 
 build/
+obj-*/
 debian/lomiri-app-launch-desktop.click-hook
