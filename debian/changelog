@@ -1,7 +1,33 @@
-lomiri-app-launch (0.1.1) UNRELEASED; urgency=medium
+lomiri-app-launch (0.1.1) unstable; urgency=medium
 
+  [ Ratchanan Srirattanamet ]
+  * Remove ubports.no_test to start using test again
+  * Move Jenkinsfile to debian/ per the new guideline
+  * Update Jenkinsfile to use shared library
 
- -- Ratchanan Srirattanamet <ratchanan@ubports.com>  Fri, 19 Mar 2021 23:16:04 +0700
+  [ Luca Weiss ]
+  * Fix compile error with new glib versions
+
+  [ Ratchanan Srirattanamet ]
+  * libual-cpp-test: fix com.test.multiple mock setup
+
+  [ Rodney Dawes ]
+  * Bring back support for click packages
+  * Fix typo in comment.
+
+  [ Ratchanan Srirattanamet ]
+  * jobs-*: don't force Wayland QPA for legacy apps
+
+  [ Mike Gabriel ]
+  * liblomiri-app-launch/CMakeLists.txt: Fix LomiriAppLaunch-0.gir API version (was: 3, should be: 0).
+  * Various typo fixes. Thanks to Debian lintian's spellchecker.
+  * lomiri-app-test/data/lomiri-app-test.desktop.in: Add Keywords= key.
+
+  [ Ratchanan Srirattanamet ]
+  * liblomiri-app-launch: remove `const` from some function declaration
+  * .gitignore: ignore obj-*/
+
+ -- Marius Gripsgard <marius@ubports.com>  Fri, 17 Dec 2021 16:38:26 +0100
 
 lomiri-app-launch (0.1.0-0) unstable; urgency=medium
 
