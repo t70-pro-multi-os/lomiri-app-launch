@@ -130,11 +130,11 @@ bool Click::hasAppId(const AppID& appid)
     if (G_LIKELY(link_farm_dir == nullptr))
     {
         click_link =
-            g_build_filename(g_get_user_cache_dir(), "lomiri-app-launch", "desktop", appiddesktop.c_str(), NULL);
+            g_build_filename(g_get_user_cache_dir(), "lomiri-app-launch", "desktop", appiddesktop.c_str(), (gchar *)NULL);
     }
     else
     {
-        click_link = g_build_filename(link_farm_dir, appiddesktop.c_str(), NULL);
+        click_link = g_build_filename(link_farm_dir, appiddesktop.c_str(), (gchar *)NULL);
     }
 
     bool click = g_file_test(click_link, G_FILE_TEST_EXISTS);
