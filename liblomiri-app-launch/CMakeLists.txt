@@ -21,6 +21,9 @@ add_definitions ( -DG_LOG_DOMAIN="lomiri-app-launch" )
 add_definitions ( -DLOMIRI_APP_LAUNCH_ARCH="${LOMIRI_APP_LAUNCH_ARCH}" )
 add_definitions ( -DHELPER_EXEC_TOOL_DIR="${pkglibexecdir}" )
 add_definitions ( -DHELPER_HELPER_TOOL="${pkglibexecdir}/systemd-helper-helper" )
+if (${USE_SYSTEMD})
+	add_definitions ( -DUSE_SYSTEMD=1 )
+endif()
 
 set(LAUNCHER_HEADERS
 lomiri-app-launch.h

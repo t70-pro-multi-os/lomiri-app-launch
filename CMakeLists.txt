@@ -13,6 +13,7 @@ set(ABI_VERSION 0)
 ##########################
 
 option (ENABLE_TESTS "Build tests" ON)
+option (USE_SYSTEMD "Use systemd jobs manager instead of POSIX" ON)
 
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake" "${CMAKE_MODULE_PATH}")
 
