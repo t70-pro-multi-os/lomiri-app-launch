@@ -288,7 +288,7 @@ public:
                 while (path.empty())
                 {
                     GError* error = nullptr;
-                    std::string tryname = "/com.lomiri/LomiriAppLaunch/" + dbusAppid + "/" + std::to_string(rand());
+                    std::string tryname = "/com/lomiri/LomiriAppLaunch/" + dbusAppid + "/" + std::to_string(rand());
 
                     g_dbus_interface_skeleton_export(G_DBUS_INTERFACE_SKELETON(skel.get()), reg->_dbus.get(),
                                                      tryname.c_str(), &error);
