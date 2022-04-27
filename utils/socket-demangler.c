@@ -72,9 +72,11 @@ main (int argc, char * argv[])
 
 	g_clear_object(&bus);
 
-	if (error != NULL) {
-		g_error("Unable to get Mir socket over dbus: %s", error->message);
-		g_error_free(error);
+	if (retval == NULL) {
+		g_error("Unable to get Mir socket over dbus: %s", error ? error->message : "unknown error");
+		if (error != NULL) {
+			g_error_free(error);
+		}
 		return -1;
 	}
 
