@@ -1,5 +1,6 @@
 /*
  * Copyright © 2016 Canonical Ltd.
+ * Copyright © 2022 Guido Berhoerster <guido+gitlab.com@berhoerster.name>
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU General Public License version 3, as published
@@ -67,13 +68,21 @@ typedef TypeTagger<NoDisplayTag, bool> NoDisplay;
 }  // anonymous namespace
 
 template <typename T>
-auto stringFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
+auto stringFromKeyfileRequiredWithFallback(const std::shared_ptr<GKeyFile>& keyfile,
                                const std::string& key,
+                               const std::string& fallback,
                                const std::string& exceptionText) -> T
 {
     GError* error = nullptr;
     auto keyval =
         unique_gchar(g_key_file_get_locale_string(keyfile.get(), DESKTOP_GROUP, key.c_str(), nullptr, &error));
+
+    if (g_error_matches(error, G_KEY_FILE_ERROR, G_KEY_FILE_ERROR_KEY_NOT_FOUND) && !fallback.empty())
+    {
+        g_clear_error(&error);
+
+        keyval.reset(g_key_file_get_locale_string(keyfile.get(), DESKTOP_GROUP, fallback.c_str(), nullptr, &error));
+    }
 
     if (error != nullptr)
     {
@@ -92,21 +101,43 @@ auto stringFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
 }
 
 template <typename T>
-auto stringFromKeyfile(const std::shared_ptr<GKeyFile>& keyfile, const std::string& key) -> T
+auto stringFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
+                               const std::string& key,
+                               const std::string& exceptionText) -> T
 {
-    return stringFromKeyfileRequired<T>(keyfile, key, {});
+    return stringFromKeyfileRequiredWithFallback<T>(keyfile, key, {}, exceptionText);
 }
 
 template <typename T>
-auto fileFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
+auto stringFromKeyfileWithFallback(const std::shared_ptr<GKeyFile>& keyfile, const std::string& key, const std::string& fallback) -> T
+{
+    return stringFromKeyfileRequiredWithFallback<T>(keyfile, key, fallback, {});
+}
+
+template <typename T>
+auto stringFromKeyfile(const std::shared_ptr<GKeyFile>& keyfile, const std::string& key) -> T
+{
+    return stringFromKeyfileRequiredWithFallback<T>(keyfile, key, {}, {});
+}
+
+template <typename T>
+auto fileFromKeyfileRequiredWithFallback(const std::shared_ptr<GKeyFile>& keyfile,
                              const std::string& basePath,
                              const std::string& rootDir,
                              const std::string& key,
+                             const std::string& fallback,
                              const std::string& exceptionText) -> T
 {
     GError* error = nullptr;
     auto keyval =
         unique_gchar(g_key_file_get_locale_string(keyfile.get(), DESKTOP_GROUP, key.c_str(), nullptr, &error));
+
+    if (g_error_matches(error, G_KEY_FILE_ERROR, G_KEY_FILE_ERROR_KEY_NOT_FOUND) && !fallback.empty())
+    {
+        g_clear_error(&error);
+
+        keyval.reset(g_key_file_get_locale_string(keyfile.get(), DESKTOP_GROUP, fallback.c_str(), nullptr, &error));
+    }
 
     if (error != nullptr)
     {
@@ -141,21 +172,49 @@ auto fileFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
 }
 
 template <typename T>
+auto fileFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
+                             const std::string& basePath,
+                             const std::string& rootDir,
+                             const std::string& key,
+                             const std::string& exceptionText) -> T
+{
+    return fileFromKeyfileRequiredWithFallback<T>(keyfile, basePath, rootDir, key, {}, exceptionText);
+}
+
+template <typename T>
+auto fileFromKeyfileWithFallback(const std::shared_ptr<GKeyFile>& keyfile,
+                     const std::string& basePath,
+                     const std::string& rootDir,
+                     const std::string& key,
+                     const std::string& fallback) -> T
+{
+    return fileFromKeyfileRequiredWithFallback<T>(keyfile, basePath, rootDir, key, fallback, {});
+}
+
+template <typename T>
 auto fileFromKeyfile(const std::shared_ptr<GKeyFile>& keyfile,
                      const std::string& basePath,
                      const std::string& rootDir,
                      const std::string& key) -> T
 {
-    return fileFromKeyfileRequired<T>(keyfile, basePath, rootDir, key, {});
+    return fileFromKeyfileRequiredWithFallback<T>(keyfile, basePath, rootDir, key, {}, {});
 }
 
 template <typename T>
-auto boolFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
+auto boolFromKeyfileRequiredWithFallback(const std::shared_ptr<GKeyFile>& keyfile,
                              const std::string& key,
+                             const std::string& fallback,
                              const std::string& exceptionText) -> T
 {
     GError* error = nullptr;
     auto keyval = g_key_file_get_boolean(keyfile.get(), DESKTOP_GROUP, key.c_str(), &error);
+
+    if (g_error_matches(error, G_KEY_FILE_ERROR, G_KEY_FILE_ERROR_KEY_NOT_FOUND) && !fallback.empty())
+    {
+        g_clear_error(&error);
+
+        keyval = g_key_file_get_boolean(keyfile.get(), DESKTOP_GROUP, fallback.c_str(), &error);
+    }
 
     if (error != nullptr)
     {
@@ -169,11 +228,19 @@ auto boolFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
 }
 
 template <typename T>
+auto boolFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
+                             const std::string& key,
+                             const std::string& exceptionText) -> T
+{
+    return boolFromKeyfileRequiredWithFallback<T>(keyfile, key, {}, exceptionText);
+}
+
+template <typename T>
 auto boolFromKeyfile(const std::shared_ptr<GKeyFile>& keyfile, const std::string& key, bool defaultReturn) -> T
 {
     try
     {
-        return boolFromKeyfileRequired<T>(keyfile, key, "Boolean value not available, but not required");
+        return boolFromKeyfileRequiredWithFallback<T>(keyfile, key, {}, "Boolean value not available, but not required");
     }
     catch (std::runtime_error& e)
     {
@@ -182,8 +249,22 @@ auto boolFromKeyfile(const std::shared_ptr<GKeyFile>& keyfile, const std::string
 }
 
 template <typename T>
-auto stringlistFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
+auto boolFromKeyfileWithFallback(const std::shared_ptr<GKeyFile>& keyfile, const std::string& key, const std::string& fallback, bool defaultReturn) -> T
+{
+    try
+    {
+        return boolFromKeyfileRequiredWithFallback<T>(keyfile, key, fallback, "Boolean value not available, but not required");
+    }
+    catch (std::runtime_error& e)
+    {
+        return T::from_raw(defaultReturn);
+    }
+}
+
+template <typename T>
+auto stringlistFromKeyfileRequiredWithFallback(const std::shared_ptr<GKeyFile>& keyfile,
                                    const gchar* key,
+                                   const gchar* fallback,
                                    const std::string& exceptionText) -> T
 {
     GError* error = nullptr;
@@ -217,7 +298,7 @@ auto stringlistFromKeyfileRequired(const std::shared_ptr<GKeyFile>& keyfile,
 template <typename T>
 auto stringlistFromKeyfile(const std::shared_ptr<GKeyFile>& keyfile, const gchar* key) -> T
 {
-    return stringlistFromKeyfileRequired<T>(keyfile, key, {});
+    return stringlistFromKeyfileRequiredWithFallback<T>(keyfile, key, {}, {});
 }
 
 bool stringlistFromKeyfileContains(const std::shared_ptr<GKeyFile>& keyfile,
@@ -324,7 +405,7 @@ Desktop::Desktop(const AppID& appid,
         return fileFromKeyfile<Application::Info::IconPath>(keyfile, basePath, rootDir, "Icon");
     }())
     , _defaultDepartment(
-          stringFromKeyfile<Application::Info::DefaultDepartment>(keyfile, "X-Lomiri-Default-Department-ID"))
+          stringFromKeyfileWithFallback<Application::Info::DefaultDepartment>(keyfile, "X-Lomiri-Default-Department-ID", "X-Ubuntu-Default-Department-ID"))
     , _screenshotPath([keyfile, basePath, rootDir]() {
         return fileFromKeyfile<Application::Info::IconPath>(keyfile, basePath, rootDir, "X-Screenshot");
     }())
@@ -336,18 +417,27 @@ Desktop::Desktop(const AppID& appid,
             return Application::Info::Popularity::from_raw(0);
     }())
     , _splashInfo(
-          {stringFromKeyfile<Application::Info::Splash::Title>(keyfile, "X-Lomiri-Splash-Title"),
-           fileFromKeyfile<Application::Info::Splash::Image>(keyfile, basePath, rootDir, "X-Lomiri-Splash-Image"),
-           stringFromKeyfile<Application::Info::Splash::Color>(keyfile, "X-Lomiri-Splash-Color"),
-           stringFromKeyfile<Application::Info::Splash::Color>(keyfile, "X-Lomiri-Splash-Color-Header"),
-           stringFromKeyfile<Application::Info::Splash::Color>(keyfile, "X-Lomiri-Splash-Color-Footer"),
-           boolFromKeyfile<Application::Info::Splash::ShowHeader>(keyfile, "X-Lomiri-Splash-Show-Header", false)})
+          {stringFromKeyfileWithFallback<Application::Info::Splash::Title>(keyfile, "X-Lomiri-Splash-Title", "X-Ubuntu-Splash-Title"),
+           fileFromKeyfileWithFallback<Application::Info::Splash::Image>(keyfile, basePath, rootDir, "X-Lomiri-Splash-Image", "X-Ubuntu-Splash-Image"),
+           stringFromKeyfileWithFallback<Application::Info::Splash::Color>(keyfile, "X-Lomiri-Splash-Color", "X-Ubuntu-Splash-Color"),
+           stringFromKeyfileWithFallback<Application::Info::Splash::Color>(keyfile, "X-Lomiri-Splash-Color-Header", "X-Ubuntu-Splash-Color-Header"),
+           stringFromKeyfileWithFallback<Application::Info::Splash::Color>(keyfile, "X-Lomiri-Splash-Color-Footer", "X-Ubuntu-Splash-Color-Footer"),
+           boolFromKeyfileWithFallback<Application::Info::Splash::ShowHeader>(keyfile, "X-Lomiri-Splash-Show-Header", "X-Ubuntu-Splash-Show-Header", false)})
     , _supportedOrientations([keyfile]() {
         Orientations all = {true, true, true, true};
 
         GError* error = nullptr;
         auto orientationStrv = unique_gcharv(g_key_file_get_string_list(
             keyfile.get(), DESKTOP_GROUP, "X-Lomiri-Supported-Orientations", nullptr, &error));
+
+        if (error != nullptr)
+        {
+            g_error_free(error);
+            error = nullptr;
+
+            orientationStrv.reset(g_key_file_get_string_list(
+                keyfile.get(), DESKTOP_GROUP, "X-Ubuntu-Supported-Orientations", nullptr, &error));
+        }
 
         if (error != nullptr)
         {
@@ -398,11 +488,11 @@ Desktop::Desktop(const AppID& appid,
         return retval;
     }())
     , _rotatesWindow(
-          boolFromKeyfile<Application::Info::RotatesWindow>(keyfile, "X-Lomiri-Rotates-Window-Contents", false))
-    , _lomiriLifecycle(boolFromKeyfile<Application::Info::LomiriLifecycle>(keyfile, "X-Lomiri-Touch", false))
+          boolFromKeyfileWithFallback<Application::Info::RotatesWindow>(keyfile, "X-Lomiri-Rotates-Window-Contents", "X-Ubuntu-Rotates-Window-Contents", false))
+    , _lomiriLifecycle(boolFromKeyfileWithFallback<Application::Info::LomiriLifecycle>(keyfile, "X-Lomiri-Touch", "X-Ubuntu-Touch", false))
     , _xMirEnable(app_info::Desktop::XMirEnable::from_raw(false))
     , _exec(stringFromKeyfile<Exec>(keyfile, "Exec"))
-    , _singleInstance(boolFromKeyfile<SingleInstance>(keyfile, "X-Lomiri-Single-Instance", false))
+    , _singleInstance(boolFromKeyfileWithFallback<SingleInstance>(keyfile, "X-Lomiri-Single-Instance", "X-Ubuntu-Single-Instance", false))
 {
 }
 
