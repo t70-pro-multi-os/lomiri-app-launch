@@ -58,7 +58,6 @@ Files: liblomiri-app-launch/app-store-base.cpp
  liblomiri-app-launch/utils-shared.c
  liblomiri-app-launch/utils.c
  liblomiri-app-launch/utils.h
- lomiri-app-test/src/lomiri-app-test.cpp
  tests/app-store-legacy.cpp
  tests/application-icon-finder.cpp
  tests/application-info-desktop.cpp
@@ -131,13 +130,6 @@ Files: .gitignore
  liblomiri-app-launch/lomiri-app-launch-trace.tp
  liblomiri-app-launch/lomiri-app-launch.pc.in
  liblomiri-app-launch/type-tagger.h
- lomiri-app-test/CMakeLists.txt
- lomiri-app-test/data/CMakeLists.txt
- lomiri-app-test/data/lomiri-app-test.desktop.in
- lomiri-app-test/data/lomiri-app-test.qml
- lomiri-app-test/data/lomiri-app-test.svg
- lomiri-app-test/src/CMakeLists.txt
- lomiri-app-test/tests/CMakeLists.txt
  tests/CMakeLists.txt
  tests/applications/bar.desktop
  tests/applications/foo.desktop

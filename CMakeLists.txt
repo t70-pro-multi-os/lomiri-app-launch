@@ -115,7 +115,6 @@ configure_file("data/lomiri-app-launch-desktop.click-hook.in" "${CMAKE_CURRENT_S
 
 add_subdirectory(liblomiri-app-launch)
 add_subdirectory(tools)
-add_subdirectory(lomiri-app-test)
 add_subdirectory(utils)
 
 # testing & coverage
