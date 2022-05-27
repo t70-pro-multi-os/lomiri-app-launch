@@ -12,7 +12,7 @@ set(ABI_VERSION 0)
 # Options
 ##########################
 
-option (enable_tests "Build tests" ON)
+option (ENABLE_TESTS "Build tests" ON)
 
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake" "${CMAKE_MODULE_PATH}")
 
@@ -118,7 +118,7 @@ add_subdirectory(tools)
 add_subdirectory(utils)
 
 # testing & coverage
-if (${enable_tests})
+if (${ENABLE_TESTS})
   enable_testing ()
   add_subdirectory(tests)
 endif ()
