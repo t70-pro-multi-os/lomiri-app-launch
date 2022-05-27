@@ -13,6 +13,7 @@ set(ABI_VERSION 0)
 ##########################
 
 option (ENABLE_TESTS "Build tests" ON)
+option (ENABLE_COVERAGE "Enable coverage reports" ON)
 option (USE_SYSTEMD "Use systemd jobs manager instead of POSIX" ON)
 
 set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake" "${CMAKE_MODULE_PATH}")
@@ -124,31 +125,33 @@ if (${ENABLE_TESTS})
   add_subdirectory(tests)
 endif ()
 
-find_package(CoverageReport)
-set(filter-list)
-list(APPEND filter-list "/usr/include")
-list(APPEND filter-list "${CMAKE_SOURCE_DIR}/tests/*")
-if (NOT ${CMAKE_BINARY_DIR} STREQUAL ${CMAKE_SOURCE_DIR})
-  list(APPEND filter-list "${CMAKE_BINARY_DIR}/*")
-endif()
-ENABLE_COVERAGE_REPORT(
-  TARGETS
-	lomiri-launcher
-	launcher-static
-	desktop-hook
-  TESTS
-	app-store-legacy
-	application-icon-finder-test
-	application-info-desktop-test
-	helper-test
-	helper-handshake-test
-	info-watcher-zg
-	jobs-base-test
-	jobs-systemd
-	libual-test
-	libual-cpp-test
-	list-apps
-	snapd-info-test
-  FILTER
-  	${filter-list}
-)
+if (${ENABLE_COVERAGE})
+	find_package(CoverageReport)
+	set(filter-list)
+	list(APPEND filter-list "/usr/include")
+	list(APPEND filter-list "${CMAKE_SOURCE_DIR}/tests/*")
+	if (NOT ${CMAKE_BINARY_DIR} STREQUAL ${CMAKE_SOURCE_DIR})
+		list(APPEND filter-list "${CMAKE_BINARY_DIR}/*")
+	endif()
+	ENABLE_COVERAGE_REPORT(
+		TARGETS
+			lomiri-launcher
+			launcher-static
+			desktop-hook
+		TESTS
+			app-store-legacy
+			application-icon-finder-test
+			application-info-desktop-test
+			helper-test
+			helper-handshake-test
+			info-watcher-zg
+			jobs-base-test
+			jobs-systemd
+			libual-test
+			libual-cpp-test
+			list-apps
+			snapd-info-test
+		FILTER
+			${filter-list}
+	)
+endif ()
