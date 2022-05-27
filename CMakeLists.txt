@@ -151,8 +151,8 @@ if (${ENABLE_COVERAGE})
 			info-watcher-zg
 			jobs-base-test
 			jobs-systemd
-			libual-test
-			libual-cpp-test
+			liblal-test
+			liblal-cpp-test
 			list-apps
 			snapd-info-test
 		FILTER

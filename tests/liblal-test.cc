@@ -42,10 +42,10 @@
 #include "snapd-mock.h"
 #include "systemd-mock.h"
 
-#define LOCAL_SNAPD_TEST_SOCKET (SNAPD_TEST_SOCKET "-libual-test")
-#define CGROUP_DIR (CMAKE_BINARY_DIR "/systemd-libual-cgroups")
+#define LOCAL_SNAPD_TEST_SOCKET (SNAPD_TEST_SOCKET "-liblal-test")
+#define CGROUP_DIR (CMAKE_BINARY_DIR "/systemd-liblal-cgroups")
 
-class LibUAL : public EventuallyFixture
+class LibLAL : public EventuallyFixture
 {
 protected:
     DbusTestService *service = NULL;
@@ -64,14 +64,14 @@ private:
     static void focus_cb(const gchar *appid, gpointer user_data)
     {
         g_debug("Focus Callback: %s", appid);
-        LibUAL *_this = static_cast<LibUAL *>(user_data);
+        LibLAL *_this = static_cast<LibLAL *>(user_data);
         _this->last_focus_appid = appid;
     }
 
     static void resume_cb(const gchar *appid, gpointer user_data)
     {
         g_debug("Resume Callback: %s", appid);
-        LibUAL *_this = static_cast<LibUAL *>(user_data);
+        LibLAL *_this = static_cast<LibLAL *>(user_data);
         _this->last_resume_appid = appid;
 
         if (_this->resume_timeout > 0)
@@ -229,7 +229,7 @@ static std::pair<std::string, std::string> u8Package{
     SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(SnapdMock::packageJson(
         "lomiri-package", "active", "app", "1.2.3.4", "x123", {"foo", "single", "xmir", "noxmir"})))};
 
-TEST_F(LibUAL, StartApplication)
+TEST_F(LibLAL, StartApplication)
 {
     /* Basic make sure we can send the event */
     ASSERT_TRUE(lomiri_app_launch_start_application("single", NULL));
@@ -259,7 +259,7 @@ TEST_F(LibUAL, StartApplication)
     return;
 }
 
-TEST_F(LibUAL, StartApplicationTest)
+TEST_F(LibLAL, StartApplicationTest)
 {
     ASSERT_TRUE(lomiri_app_launch_start_application_test("foo", nullptr));
 
@@ -272,7 +272,7 @@ TEST_F(LibUAL, StartApplicationTest)
     EXPECT_TRUE(check_env(calls.begin()->environment, "QT_LOAD_TESTABILITY", "1"));
 }
 
-TEST_F(LibUAL, StopApplication)
+TEST_F(LibLAL, StopApplication)
 {
     ASSERT_TRUE(lomiri_app_launch_stop_application("single"));
 
@@ -285,7 +285,7 @@ TEST_F(LibUAL, StopApplication)
     EXPECT_EQ(SystemdMock::instanceName({"application-legacy", "single", {}, 0, {}}), *calls.begin());
 }
 
-TEST_F(LibUAL, ApplicationPid)
+TEST_F(LibLAL, ApplicationPid)
 {
     /* Check bad params */
     EXPECT_EQ(0, lomiri_app_launch_get_primary_pid(nullptr));
@@ -312,7 +312,7 @@ TEST_F(LibUAL, ApplicationPid)
     EXPECT_EQ(0, lomiri_app_launch_get_primary_pid("chatter.robert-ancell_chatter_2"));
 }
 
-TEST_F(LibUAL, ApplicationId)
+TEST_F(LibLAL, ApplicationId)
 {
     SnapdMock snapd{LOCAL_SNAPD_TEST_SOCKET,
                     {u8Package, u8Package, u8Package, u8Package, u8Package, u8Package, u8Package, u8Package, u8Package,
@@ -354,7 +354,7 @@ TEST_F(LibUAL, ApplicationId)
     snapd.result();
 }
 
-TEST_F(LibUAL, AppIdParse)
+TEST_F(LibLAL, AppIdParse)
 {
     EXPECT_TRUE(lomiri_app_launch_app_id_parse("com.lomiri.test_test_123", NULL, NULL, NULL));
     EXPECT_FALSE(lomiri_app_launch_app_id_parse("inkscape", NULL, NULL, NULL));
@@ -376,7 +376,7 @@ TEST_F(LibUAL, AppIdParse)
     return;
 }
 
-TEST_F(LibUAL, ApplicationList)
+TEST_F(LibLAL, ApplicationList)
 {
     SnapdMock snapd{LOCAL_SNAPD_TEST_SOCKET, {u8Package, interfaces, u8Package}};
     lomiri::app_launch::Registry::clearDefault();
@@ -423,7 +423,7 @@ static void observer_cb(const gchar *appid, gpointer user_data)
     }
 }
 
-TEST_F(LibUAL, StartStopObserver)
+TEST_F(LibLAL, StartStopObserver)
 {
     observer_data_t start_data = {.count = 0, .name = nullptr};
     observer_data_t stop_data = {.count = 0, .name = nullptr};
@@ -489,7 +489,7 @@ static void starting_observer(const gchar *appid, gpointer user_data)
     return;
 }
 
-TEST_F(LibUAL, StartingResponses)
+TEST_F(LibLAL, StartingResponses)
 {
     std::string last_observer;
     int starting_count = 0;
@@ -523,7 +523,7 @@ TEST_F(LibUAL, StartingResponses)
     g_object_unref(session);
 }
 
-TEST_F(LibUAL, AppIdTest)
+TEST_F(LibLAL, AppIdTest)
 {
     ASSERT_TRUE(lomiri_app_launch_start_application("single", NULL));
     EXPECT_EVENTUALLY_EQ("single", this->last_focus_appid);
@@ -548,7 +548,7 @@ GDBusMessage *filter_func_good(GDBusConnection *conn, GDBusMessage *message, gbo
     return message;
 }
 
-TEST_F(LibUAL, UrlSendTest)
+TEST_F(LibLAL, UrlSendTest)
 {
     GDBusConnection *session = g_bus_get_sync(G_BUS_TYPE_SESSION, NULL, NULL);
     guint filter = g_dbus_connection_add_filter(session, filter_func_good, (gpointer) "/single", NULL);
@@ -563,7 +563,7 @@ TEST_F(LibUAL, UrlSendTest)
     g_object_unref(session);
 }
 
-TEST_F(LibUAL, UrlSendNoObjectTest)
+TEST_F(LibLAL, UrlSendNoObjectTest)
 {
     const gchar *uris[] = {"http://www.test.com", NULL};
 
@@ -573,7 +573,7 @@ TEST_F(LibUAL, UrlSendNoObjectTest)
     EXPECT_EVENTUALLY_EQ("single", this->last_resume_appid);
 }
 
-TEST_F(LibUAL, LomiriTimeoutTest)
+TEST_F(LibLAL, LomiriTimeoutTest)
 {
     this->resume_timeout = 100;
 
@@ -583,7 +583,7 @@ TEST_F(LibUAL, LomiriTimeoutTest)
     EXPECT_EVENTUALLY_EQ("single", this->last_focus_appid);
 }
 
-TEST_F(LibUAL, LomiriTimeoutUriTest)
+TEST_F(LibLAL, LomiriTimeoutUriTest)
 {
     this->resume_timeout = 200;
 
@@ -606,7 +606,7 @@ GDBusMessage *filter_respawn(GDBusConnection *conn, GDBusMessage *message, gbool
     return message;
 }
 
-TEST_F(LibUAL, LomiriLostTest)
+TEST_F(LibLAL, LomiriLostTest)
 {
     GDBusConnection *session = g_bus_get_sync(G_BUS_TYPE_SESSION, NULL, NULL);
     guint filter = g_dbus_connection_add_filter(session, filter_respawn, NULL, NULL);
@@ -646,7 +646,7 @@ static void failed_observer(const gchar *appid, LomiriAppLaunchAppFailed reason,
     return;
 }
 
-TEST_F(LibUAL, FailingObserver)
+TEST_F(LibLAL, FailingObserver)
 {
     std::string last_observer;
 
@@ -676,7 +676,7 @@ TEST_F(LibUAL, FailingObserver)
     EXPECT_EVENTUALLY_FUNC_EQ(6u, std::function<unsigned int()>([&] { return systemd->resetCalls().size(); }));
 }
 
-TEST_F(LibUAL, StartHelper)
+TEST_F(LibLAL, StartHelper)
 {
     /* Basic make sure we can send the event */
     gchar *cinstanceid =
@@ -717,7 +717,7 @@ TEST_F(LibUAL, StartHelper)
     return;
 }
 
-TEST_F(LibUAL, StopHelper)
+TEST_F(LibLAL, StopHelper)
 {
     /* Basic helper */
     ASSERT_TRUE(lomiri_app_launch_stop_helper("untrusted-helper", "com.foo_bar_43.23.12"));
@@ -746,7 +746,7 @@ TEST_F(LibUAL, StopHelper)
     return;
 }
 
-TEST_F(LibUAL, HelperList)
+TEST_F(LibLAL, HelperList)
 {
     gchar **blanktype = lomiri_app_launch_list_helpers("not-a-type");
 
@@ -774,7 +774,7 @@ TEST_F(LibUAL, HelperList)
     g_strfreev(goodtype);
 }
 
-TEST_F(LibUAL, HelperInstanceList)
+TEST_F(LibLAL, HelperInstanceList)
 {
     gchar **blanktype = lomiri_app_launch_list_helper_instances("not-a-type", "com.bar_foo_8432.13.1");
 
@@ -811,7 +811,7 @@ static void helper_observer_cb(const gchar *appid, const gchar *instance, const 
     }
 }
 
-TEST_F(LibUAL, StartStopHelperObserver)
+TEST_F(LibLAL, StartStopHelperObserver)
 {
     helper_observer_data_t start_data = {
         .count = 0, .appid = "com.foo_foo_1.2.3", .type = "my-type-is-scorpio", .instance = ""};
@@ -859,12 +859,12 @@ gboolean datain(GIOChannel *source, GIOCondition cond, gpointer data)
     return TRUE;
 }
 
-TEST_F(LibUAL, StartSessionHelper)
+TEST_F(LibLAL, StartSessionHelper)
 {
     // Disable for now
     return;
 
-    MirConnection *conn = mir_connect_sync("libual-test", "start-session-helper");  // Mocked, doesn't need cleaning up
+    MirConnection *conn = mir_connect_sync("liblal-test", "start-session-helper");  // Mocked, doesn't need cleaning up
     MirPromptSession *msession = mir_connection_create_prompt_session_sync(conn, 5, nullptr, nullptr);
 
     /* Building a temporary file and making an FD for it */
@@ -929,7 +929,7 @@ TEST_F(LibUAL, StartSessionHelper)
 #include <sys/types.h>
 #include <sys/un.h>
 
-TEST_F(LibUAL, SetExec)
+TEST_F(LibLAL, SetExec)
 {
     /* Create a socket */
     class SmartSocket
@@ -1026,7 +1026,7 @@ TEST_F(LibUAL, SetExec)
     EXPECT_EVENTUALLY_FUTURE_EQ(execList, socketpromise.get_future());
 }
 
-TEST_F(LibUAL, AppInfo)
+TEST_F(LibLAL, AppInfo)
 {
     char *dir = nullptr;
     char *file = nullptr;
