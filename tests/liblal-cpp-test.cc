@@ -53,11 +53,11 @@
 #include "test-directory.h"
 #include "zg-mock.h"
 
-#define LOCAL_SNAPD_TEST_SOCKET (SNAPD_TEST_SOCKET "-libual-cpp-test")
+#define LOCAL_SNAPD_TEST_SOCKET (SNAPD_TEST_SOCKET "-liblal-cpp-test")
 
-#define CGROUP_DIR (CMAKE_BINARY_DIR "/systemd-libual-cpp-cgroups")
+#define CGROUP_DIR (CMAKE_BINARY_DIR "/systemd-liblal-cpp-cgroups")
 
-class LibUAL : public EventuallyFixture
+class LibLAL : public EventuallyFixture
 {
 protected:
     DbusTestService* service = NULL;
@@ -347,7 +347,7 @@ static std::pair<std::string, std::string> helloPackage{
     SnapdMock::httpJsonResponse(
         SnapdMock::snapdOkay(SnapdMock::packageJson("hello", "active", "app", "1.0", "1", {"hello"})))};
 
-TEST_F(LibUAL, ApplicationIdSnap)
+TEST_F(LibLAL, ApplicationIdSnap)
 {
     SnapdMock snapd{LOCAL_SNAPD_TEST_SOCKET,
                     {u8Package, u8Package, u8Package, u8Package, u8Package, u8Package, u8Package, u8Package, u8Package,
@@ -368,7 +368,7 @@ TEST_F(LibUAL, ApplicationIdSnap)
     EXPECT_EQ("", (std::string)lomiri::app_launch::AppID::discover(registry, "unity7-package"));
 }
 
-TEST_F(LibUAL, ApplicationIconSnap)
+TEST_F(LibLAL, ApplicationIconSnap)
 {
     /* Queries come in threes, apparently */
     SnapdMock snapd{LOCAL_SNAPD_TEST_SOCKET,
@@ -407,7 +407,7 @@ TEST_F(LibUAL, ApplicationIconSnap)
     EXPECT_EQ(expected, app->info()->iconPath().value());
 }
 
-TEST_F(LibUAL, NoGraphicalSnapInterface)
+TEST_F(LibLAL, NoGraphicalSnapInterface)
 {
     SnapdMock snapd{LOCAL_SNAPD_TEST_SOCKET, {helloPackage, interfaces, helloPackage}};
     registry = std::make_shared<lomiri::app_launch::Registry>();
@@ -417,7 +417,7 @@ TEST_F(LibUAL, NoGraphicalSnapInterface)
     EXPECT_THROW(lomiri::app_launch::Application::create(appid, registry), std::runtime_error);
 }
 
-TEST_F(LibUAL, ApplicationPid)
+TEST_F(LibLAL, ApplicationPid)
 {
     /* Queries come in threes, apparently */
     SnapdMock snapd{LOCAL_SNAPD_TEST_SOCKET,
@@ -456,7 +456,7 @@ TEST_F(LibUAL, ApplicationPid)
     EXPECT_TRUE(singleapp->instances()[0]->hasPid(getpid()));
 }
 
-TEST_F(LibUAL, ApplicationId)
+TEST_F(LibLAL, ApplicationId)
 {
     auto mockstore = std::make_shared<MockStore>(registry->impl);
     registry =
@@ -578,7 +578,7 @@ TEST_F(LibUAL, ApplicationId)
 }
 
 #ifdef HAVE_LIBERTINE
-TEST_F(LibUAL, ApplicationIdLibertine)
+TEST_F(LibLAL, ApplicationIdLibertine)
 {
     /* Libertine tests */
     EXPECT_EQ("", (std::string)lomiri::app_launch::AppID::discover(registry, "container-name"));
@@ -590,7 +590,7 @@ TEST_F(LibUAL, ApplicationIdLibertine)
 }
 #endif
 
-TEST_F(LibUAL, AppIdParse)
+TEST_F(LibLAL, AppIdParse)
 {
     EXPECT_FALSE(lomiri::app_launch::AppID::parse("com.lomiri.test_test_123").empty());
     EXPECT_FALSE(lomiri::app_launch::AppID::find(registry, "inkscape").empty());
@@ -607,7 +607,7 @@ TEST_F(LibUAL, AppIdParse)
     return;
 }
 
-TEST_F(LibUAL, DBusID)
+TEST_F(LibLAL, DBusID)
 {
     auto id = lomiri::app_launch::AppID::parse("container-name_test_0.0");
     ASSERT_FALSE(id.empty());
@@ -624,7 +624,7 @@ TEST_F(LibUAL, DBusID)
  * However, it shouldn't need it, and should be testable with the snapd
  * interface, though that too is not working properly when added here.
  */
-TEST_F(LibUAL, PersistentID)
+TEST_F(LibLAL, PersistentID)
 {
     auto id = lomiri::app_launch::AppID::parse("container-name_test_0.0");
     ASSERT_FALSE(id.empty());
@@ -637,7 +637,7 @@ TEST_F(LibUAL, PersistentID)
 }
 #endif
 
-TEST_F(LibUAL, ApplicationList)
+TEST_F(LibLAL, ApplicationList)
 {
     SnapdMock snapd{LOCAL_SNAPD_TEST_SOCKET, {u8Package, interfaces, u8Package}};
     registry = std::make_shared<lomiri::app_launch::Registry>();
@@ -658,7 +658,7 @@ TEST_F(LibUAL, ApplicationList)
     EXPECT_EQ("single", (std::string)apps.back()->appId());
 }
 
-TEST_F(LibUAL, Equality)
+TEST_F(LibLAL, Equality)
 {
     auto appid = lomiri::app_launch::AppID::find(registry, "single");
 
@@ -679,7 +679,7 @@ TEST_F(LibUAL, Equality)
     EXPECT_NE(*cat, *dog);
 }
 
-TEST_F(LibUAL, StartingResponses)
+TEST_F(LibLAL, StartingResponses)
 {
     /* Get Bus */
     GDBusConnection* session = g_bus_get_sync(G_BUS_TYPE_SESSION, NULL, NULL);
@@ -721,7 +721,7 @@ TEST_F(LibUAL, StartingResponses)
     g_object_unref(session);
 }
 
-TEST_F(LibUAL, AppIdTest)
+TEST_F(LibLAL, AppIdTest)
 {
     auto appid = lomiri::app_launch::AppID::find(registry, "single");
     auto app = lomiri::app_launch::Application::create(appid, registry);
@@ -731,7 +731,7 @@ TEST_F(LibUAL, AppIdTest)
     EXPECT_EVENTUALLY_EQ(appid, this->manager->lastResumedApp);
 }
 
-TEST_F(LibUAL, UrlSendTest)
+TEST_F(LibLAL, UrlSendTest)
 {
     auto appid = lomiri::app_launch::AppID::find(registry, "foo");
     auto app = lomiri::app_launch::Application::create(appid, registry);
@@ -748,7 +748,7 @@ TEST_F(LibUAL, UrlSendTest)
     EXPECT_EQ("http://www.test.com", *calls.begin()->execline.rbegin());
 }
 
-TEST_F(LibUAL, LomiriTimeoutTest)
+TEST_F(LibLAL, LomiriTimeoutTest)
 {
     this->resume_timeout = 100;
 
@@ -761,7 +761,7 @@ TEST_F(LibUAL, LomiriTimeoutTest)
     EXPECT_EVENTUALLY_EQ(appid, this->manager->lastFocusedApp);
 }
 
-TEST_F(LibUAL, LomiriTimeoutUriTest)
+TEST_F(LibLAL, LomiriTimeoutUriTest)
 {
     this->resume_timeout = 200;
 
@@ -787,7 +787,7 @@ GDBusMessage* filter_respawn(GDBusConnection* conn, GDBusMessage* message, gbool
     return message;
 }
 
-TEST_F(LibUAL, LomiriLostTest)
+TEST_F(LibLAL, LomiriLostTest)
 {
     GDBusConnection* session = g_bus_get_sync(G_BUS_TYPE_SESSION, NULL, NULL);
     guint filter = g_dbus_connection_add_filter(session, filter_respawn, NULL, NULL);
@@ -813,7 +813,7 @@ TEST_F(LibUAL, LomiriLostTest)
     g_object_unref(session);
 }
 
-TEST_F(LibUAL, LegacySingleInstance)
+TEST_F(LibLAL, LegacySingleInstance)
 {
     /* Check for a single-instance app */
     auto singleappid = lomiri::app_launch::AppID::find(registry, "single");
@@ -844,7 +844,7 @@ TEST_F(LibUAL, LegacySingleInstance)
               multiStart.begin()->name);
 }
 
-TEST_F(LibUAL, StartHelper)
+TEST_F(LibLAL, StartHelper)
 {
     auto appid = lomiri::app_launch::AppID::parse("com.test.multiple_first_1.2.3");
     auto untrusted = lomiri::app_launch::Helper::Type::from_raw("untrusted-type");
@@ -909,7 +909,7 @@ TEST_F(LibUAL, StartHelper)
     return;
 }
 
-TEST_F(LibUAL, StopHelper)
+TEST_F(LibLAL, StopHelper)
 {
     /* Multi helper */
     auto untrusted = lomiri::app_launch::Helper::Type::from_raw("untrusted-helper");
@@ -935,7 +935,7 @@ TEST_F(LibUAL, StopHelper)
     return;
 }
 
-TEST_F(LibUAL, HelperList)
+TEST_F(LibLAL, HelperList)
 {
     auto nothelper = lomiri::app_launch::Helper::Type::from_raw("not-a-type");
     auto notlist = lomiri::app_launch::Registry::runningHelpers(nothelper, registry);
@@ -968,7 +968,7 @@ TEST_F(LibUAL, HelperList)
     EXPECT_TRUE(goodlist.back()->instances()[0]->isRunning());
 }
 
-TEST_F(LibUAL, StartStopHelperObserver)
+TEST_F(LibLAL, StartStopHelperObserver)
 {
     auto type = lomiri::app_launch::Helper::Type::from_raw("my-type-is-scorpio");
     auto appid = lomiri::app_launch::AppID::parse("com.foo_foo_1.2.3");
@@ -1013,9 +1013,9 @@ TEST_F(LibUAL, StartStopHelperObserver)
 }
 
 // DISABLED: Skipping these tests to not block on bug #1584849
-TEST_F(LibUAL, DISABLED_PauseResume)
+TEST_F(LibLAL, DISABLED_PauseResume)
 {
-    g_setenv("LOMIRI_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/libual-proc", 1);
+    g_setenv("LOMIRI_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/liblal-proc", 1);
 
     /* Setup some spew */
     SpewMaster spew;
@@ -1109,13 +1109,13 @@ TEST_F(LibUAL, DISABLED_PauseResume)
     /* Check to ensure we set the OOM score */
     EXPECT_EQ("100", spew.oomScore());
 
-    g_spawn_command_line_sync("rm -rf " CMAKE_BINARY_DIR "/libual-proc", NULL, NULL, NULL, NULL);
+    g_spawn_command_line_sync("rm -rf " CMAKE_BINARY_DIR "/liblal-proc", NULL, NULL, NULL, NULL);
 }
 
-TEST_F(LibUAL, MultiPause)
+TEST_F(LibLAL, MultiPause)
 {
     auto appid = lomiri::app_launch::AppID::find(registry, "single");
-    g_setenv("LOMIRI_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/libual-proc", 1);
+    g_setenv("LOMIRI_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/liblal-proc", 1);
 
     /* Setup A TON OF spew */
     std::array<SpewMaster, 50> spews;
@@ -1230,10 +1230,10 @@ TEST_F(LibUAL, MultiPause)
     EXPECT_NE(0, std::accumulate(spews.begin(), spews.end(), int{0},
                                  [](const int& acc, SpewMaster& spew) { return acc + spew.dataCnt(); }));
 
-    g_spawn_command_line_sync("rm -rf " CMAKE_BINARY_DIR "/libual-proc", NULL, NULL, NULL, NULL);
+    g_spawn_command_line_sync("rm -rf " CMAKE_BINARY_DIR "/liblal-proc", NULL, NULL, NULL, NULL);
 }
 
-TEST_F(LibUAL, AppInfoSignals)
+TEST_F(LibLAL, AppInfoSignals)
 {
     /* Setup the stores mock */
     auto mockstore = std::make_shared<MockStore>(registry->impl);
@@ -1273,14 +1273,14 @@ TEST_F(LibUAL, AppInfoSignals)
     EXPECT_EVENTUALLY_FUTURE_EQ(singleappid, removedAppId.get_future());
 }
 
-TEST_F(LibUAL, OOMSet)
+TEST_F(LibLAL, OOMSet)
 {
-    g_setenv("LOMIRI_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/libual-proc", 1);
+    g_setenv("LOMIRI_APP_LAUNCH_OOM_PROC_PATH", CMAKE_BINARY_DIR "/liblal-proc", 1);
 
     GPid testpid = getpid();
 
     /* Setup our OOM adjust file */
-    gchar* procdir = g_strdup_printf(CMAKE_BINARY_DIR "/libual-proc/%d", testpid);
+    gchar* procdir = g_strdup_printf(CMAKE_BINARY_DIR "/liblal-proc/%d", testpid);
     ASSERT_EQ(0, g_mkdir_with_parents(procdir, 0700));
     gchar* oomadjfile = g_strdup_printf("%s/oom_score_adj", procdir);
     g_free(procdir);
@@ -1329,7 +1329,7 @@ TEST_F(LibUAL, OOMSet)
     instance->setOomAdjustment(lomiri::app_launch::oom::focused());
 
     /* Cleanup */
-    g_spawn_command_line_sync("rm -rf " CMAKE_BINARY_DIR "/libual-proc", NULL, NULL, NULL, NULL);
+    g_spawn_command_line_sync("rm -rf " CMAKE_BINARY_DIR "/liblal-proc", NULL, NULL, NULL, NULL);
 
     /* Test no entry */
     instance->setOomAdjustment(lomiri::app_launch::oom::focused());
@@ -1337,12 +1337,12 @@ TEST_F(LibUAL, OOMSet)
     g_free(oomadjfile);
 }
 
-TEST_F(LibUAL, StartSessionHelper)
+TEST_F(LibLAL, StartSessionHelper)
 {
     // Disable for now
     return;
     
-    MirConnection* conn = mir_connect_sync("libual-test", "start-session-helper");  // Mocked, doesn't need cleaning up
+    MirConnection* conn = mir_connect_sync("liblal-test", "start-session-helper");  // Mocked, doesn't need cleaning up
     MirPromptSession* msession = mir_connection_create_prompt_session_sync(conn, 5, nullptr, nullptr);
 
     /* Building a temporary file and making an FD for it */
@@ -1409,7 +1409,7 @@ TEST_F(LibUAL, StartSessionHelper)
 #include <sys/types.h>
 #include <sys/un.h>
 
-TEST_F(LibUAL, SetExec)
+TEST_F(LibLAL, SetExec)
 {
     /* Create a socket */
     class SmartSocket
@@ -1495,7 +1495,7 @@ TEST_F(LibUAL, SetExec)
     EXPECT_EVENTUALLY_FUTURE_EQ(execList, socketpromise.get_future());
 }
 
-TEST_F(LibUAL, AppInfo)
+TEST_F(LibLAL, AppInfo)
 {
     /* Correct values from a click */
     auto appid = lomiri::app_launch::AppID::parse("com.test.good_application_1.2.4");

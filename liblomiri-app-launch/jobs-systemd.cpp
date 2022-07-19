@@ -467,7 +467,7 @@ void SystemD::application_start_cb(GObject* obj, GAsyncResult* res, gpointer use
 {
     auto data = static_cast<StartCHelper*>(user_data);
 
-    tracepoint(lomiri_app_launch, libual_start_message_callback, std::string(data->ptr->appId_).c_str());
+    tracepoint(lomiri_app_launch, liblal_start_message_callback, std::string(data->ptr->appId_).c_str());
 
     g_debug("Started Message Callback: %s", std::string(data->ptr->appId_).c_str());
 
@@ -563,7 +563,7 @@ std::shared_ptr<Application::Instance> SystemD::launch(
         std::string appIdStr{appId};
         g_debug("Initializing params for an new instance::SystemD for: %s", appIdStr.c_str());
 
-        tracepoint(lomiri_app_launch, libual_start, appIdStr.c_str());
+        tracepoint(lomiri_app_launch, liblal_start, appIdStr.c_str());
 
         int timeout = 1;
         if (lomiri::app_launch::Registry::Impl::isWatchingAppStarting())
@@ -785,7 +785,7 @@ std::shared_ptr<Application::Instance> SystemD::launch(
                                chelper                             /* object */
                                );
 
-        tracepoint(lomiri_app_launch, libual_start_message_sent, appIdStr.c_str());
+        tracepoint(lomiri_app_launch, liblal_start_message_sent, appIdStr.c_str());
 
         return retval;
     });
