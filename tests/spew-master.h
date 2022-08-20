@@ -19,6 +19,8 @@
 
 #pragma once
 
+#include <array>
+
 #include "glib-thread.h"
 
 class SpewMaster
