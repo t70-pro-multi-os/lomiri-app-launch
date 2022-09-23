@@ -846,7 +846,14 @@ TEST_F(LibLAL, LegacySingleInstance)
 
 TEST_F(LibLAL, StartHelper)
 {
-    auto appid = lomiri::app_launch::AppID::parse("com.test.multiple_first_1.2.3");
+    SnapdMock snapd{LOCAL_SNAPD_TEST_SOCKET,
+                    {
+                        u8Package, u8Package, u8Package,
+                        u8Package, u8Package, u8Package,
+                    }};
+    registry = std::make_shared<lomiri::app_launch::Registry>();
+
+    auto appid = lomiri::app_launch::AppID::parse("lomiri-package_foo_x123");
     auto untrusted = lomiri::app_launch::Helper::Type::from_raw("untrusted-type");
 
     storeForHelper(appid);
@@ -861,7 +868,7 @@ TEST_F(LibLAL, StartHelper)
     ASSERT_EQ(1u, helperStart.size());
     EXPECT_EQ(SystemdMock::instanceName(
                   {"untrusted-type",
-                   "com.test.multiple_first_1.2.3",
+                   "lomiri-package_foo_x123",
                    std::dynamic_pointer_cast<lomiri::app_launch::helper_impls::BaseInstance>(inst)->getInstanceId(),
                    0,
                    {}}),
@@ -877,7 +884,7 @@ TEST_F(LibLAL, StartHelper)
     ASSERT_EQ(1u, helperStart2.size());
     EXPECT_EQ(SystemdMock::instanceName(
                   {"untrusted-type",
-                   "com.test.multiple_first_1.2.3",
+                   "lomiri-package_foo_x123",
                    std::dynamic_pointer_cast<lomiri::app_launch::helper_impls::BaseInstance>(inst2)->getInstanceId(),
                    0,
                    {}}),
@@ -898,7 +905,7 @@ TEST_F(LibLAL, StartHelper)
     ASSERT_EQ(1u, helperStart3.size());
     EXPECT_EQ(SystemdMock::instanceName(
                   {"untrusted-type",
-                   "com.test.multiple_first_1.2.3",
+                   "lomiri-package_foo_x123",
                    std::dynamic_pointer_cast<lomiri::app_launch::helper_impls::BaseInstance>(inst3)->getInstanceId(),
                    0,
                    {}}),
