@@ -678,9 +678,15 @@ TEST_F(LibLAL, FailingObserver)
 
 TEST_F(LibLAL, StartHelper)
 {
+    SnapdMock snapd{LOCAL_SNAPD_TEST_SOCKET,
+                    {
+                        u8Package, u8Package, u8Package,
+                        u8Package, u8Package, u8Package,
+                    }};
+    lomiri::app_launch::Registry::clearDefault();
     /* Basic make sure we can send the event */
     gchar *cinstanceid =
-        lomiri_app_launch_start_multiple_helper("untrusted-type", "com.test.multiple_first_1.2.3", NULL);
+        lomiri_app_launch_start_multiple_helper("untrusted-type", "lomiri-package_foo_x123", NULL);
     ASSERT_NE(nullptr, cinstanceid);
     std::string instanceid{cinstanceid};
 
@@ -691,14 +697,14 @@ TEST_F(LibLAL, StartHelper)
                               }));
 
     /* Now look at the details of the call */
-    EXPECT_EQ(SystemdMock::instanceName({"untrusted-type", "com.test.multiple_first_1.2.3", instanceid, 0, {}}),
+    EXPECT_EQ(SystemdMock::instanceName({"untrusted-type", "lomiri-package_foo_x123", instanceid, 0, {}}),
               calls.begin()->name);
 
     systemd->managerClear();
 
     /* Let's pass some URLs */
     const gchar *urls[] = {"http://lomiri.com/", "https://lomiri.com/", "file:///home/phablet/test.txt", NULL};
-    cinstanceid = lomiri_app_launch_start_multiple_helper("untrusted-type", "com.test.multiple_first_1.2.3", urls);
+    cinstanceid = lomiri_app_launch_start_multiple_helper("untrusted-type", "lomiri-package_foo_x123", urls);
     ASSERT_NE(nullptr, cinstanceid);
     instanceid = cinstanceid;
 
@@ -707,7 +713,7 @@ TEST_F(LibLAL, StartHelper)
                                   return calls.size();
                               }));
 
-    EXPECT_EQ(SystemdMock::instanceName({"untrusted-type", "com.test.multiple_first_1.2.3", instanceid, 0, {}}),
+    EXPECT_EQ(SystemdMock::instanceName({"untrusted-type", "lomiri-package_foo_x123", instanceid, 0, {}}),
               calls.begin()->name);
 
     EXPECT_EQ("file:///home/phablet/test.txt", *(calls.begin()->execline.rbegin()));

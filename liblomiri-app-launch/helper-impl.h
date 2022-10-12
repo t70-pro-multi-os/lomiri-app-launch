@@ -88,6 +88,7 @@ private:
     AppID _appid;
     std::shared_ptr<Registry::Impl> registry_;
 
+    bool isSnapPackage();
     std::list<std::pair<std::string, std::string>> defaultEnv();
 };
 

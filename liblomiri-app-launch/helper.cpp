@@ -129,6 +129,16 @@ std::vector<Application::URL> appURL(const std::vector<Helper::URL>& in)
     return out;
 }
 
+bool Base::isSnapPackage()
+{
+    std::shared_ptr<snapd::Info::PkgInfo> pkginfo;
+
+    pkginfo = registry_->snapdInfo.pkgInfo(_appid.package);
+
+    return pkginfo && pkginfo->revision == _appid.version.value() &&
+           pkginfo->appnames.find(_appid.appname) != pkginfo->appnames.end();
+}
+
 /** Sets up the executable environment variable based on the appid and
  *  the type of helper. We look for the exec-tool, but if we can't find
  *  it we're cool with that and we just execute the helper. If we do find
@@ -150,7 +160,8 @@ std::list<std::pair<std::string, std::string>> Base::defaultEnv()
 
     std::list<std::string> exec;
     /* We have an exec tool that'll give us params */
-    if (g_file_test(helperpath.c_str(), G_FILE_TEST_IS_EXECUTABLE))
+    bool haveExecTool = g_file_test(helperpath.c_str(), G_FILE_TEST_IS_EXECUTABLE);
+    if (haveExecTool)
     {
         const char* chelperenv = getenv("LOMIRI_APP_LAUNCH_HELPER_HELPER");
         if (chelperenv == nullptr)
@@ -182,7 +193,7 @@ std::list<std::pair<std::string, std::string>> Base::defaultEnv()
      * another posibility today other than really custom stuff. But
      * if we do, we'll need to abstract this. */
     /* Insert package executable */
-    if (!_appid.package.value().empty())
+    if (isSnapPackage())
     {
         std::string snapdir{"/snap/bin/"};
 
@@ -194,6 +205,10 @@ std::list<std::pair<std::string, std::string>> Base::defaultEnv()
         {
             exec.push_back(snapdir + _appid.package.value() + "." + _appid.appname.value());
         }
+    }
+    else if (!haveExecTool)
+    {
+        throw std::runtime_error{"Error: Missing trusted helper for " + _type.value() + " at " + helperpath};
     }
 
     exec.push_back("--");
