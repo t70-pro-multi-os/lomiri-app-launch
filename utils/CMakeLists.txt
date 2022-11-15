@@ -27,6 +27,7 @@ install(TARGETS oom-adjust-setuid-helper RUNTIME DESTINATION "${pkglibexecdir}")
 ########################
 
 add_definitions ( -DDEMANGLER_PATH="${pkglibexecdir}/socket-demangler" )
+add_definitions ( -DAA_EXEC_PATH="${AA_EXEC_PATH}" )
 add_executable(systemd-helper-helper systemd-helper-helper.c)
 set_target_properties(systemd-helper-helper PROPERTIES OUTPUT_NAME "systemd-helper-helper")
 install(TARGETS systemd-helper-helper RUNTIME DESTINATION "${pkglibexecdir}")

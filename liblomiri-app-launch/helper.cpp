@@ -221,6 +221,10 @@ std::list<std::pair<std::string, std::string>> Base::defaultEnv()
                                                    })));
 
     envs.emplace_back(std::make_pair("HELPER_TYPE", _type.value()));
+    /* apply AppArmor policy except for Snap or legacy apps */
+    envs.emplace_back(std::make_pair("HELPER_POLICY",
+                                     (!isSnapPackage() && !_appid.package.value().empty()) ?
+                                     std::string(_appid) : std::string("unconfined")));
 
     return envs;
 }

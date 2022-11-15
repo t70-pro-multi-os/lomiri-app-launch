@@ -176,6 +176,12 @@ main (int argc, char * argv[])
 		}
 	}
 
+	char *helper_policy = getenv("HELPER_POLICY");
+	if (helper_policy == NULL) {
+		printf("HELPER_POLICY enviroment variable is not set\n");
+		exit(1);
+	}
+
 	char readbuf[PARAMS_SIZE] = {0};
 	int amountread = get_params(readbuf, &argv[1]);
 
@@ -193,6 +199,14 @@ main (int argc, char * argv[])
 			printf("Using demangler: %s\n", apparray[currentparam]);
 		}
 		currentparam++;
+	}
+
+	/* Apparmor confinement */
+	if (strcmp(helper_policy, "unconfined") != 0) {
+		apparray[currentparam++] = AA_EXEC_PATH;
+		apparray[currentparam++] = "-p";
+		apparray[currentparam++] = helper_policy;
+		apparray[currentparam++] = "--";
 	}
 
 	/* Copy in app exec */
