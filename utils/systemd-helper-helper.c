@@ -38,6 +38,8 @@
 #define SOCKETNAME_SIZE 256
 #define ENVNAME_SIZE 64
 
+extern char **environ;
+
 void
 sigchild_handler (int signal, siginfo_t * sigdata, void * data)
 {
@@ -168,6 +170,10 @@ main (int argc, char * argv[])
 
 	if (debug) {
 		printf("Getting parameters from exec-tool: %s\n", argv[1]);
+		printf("Environment:\n");
+		for (size_t i = 0; environ[i] != NULL; i++) {
+			printf("  %s\n", environ[i]);
+		}
 	}
 
 	char readbuf[PARAMS_SIZE] = {0};
