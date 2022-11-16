@@ -38,6 +38,8 @@
 #define SOCKETNAME_SIZE 256
 #define ENVNAME_SIZE 64
 
+extern char **environ;
+
 void
 sigchild_handler (int signal, siginfo_t * sigdata, void * data)
 {
@@ -168,6 +170,16 @@ main (int argc, char * argv[])
 
 	if (debug) {
 		printf("Getting parameters from exec-tool: %s\n", argv[1]);
+		printf("Environment:\n");
+		for (size_t i = 0; environ[i] != NULL; i++) {
+			printf("  %s\n", environ[i]);
+		}
+	}
+
+	char *helper_policy = getenv("HELPER_POLICY");
+	if (helper_policy == NULL) {
+		printf("HELPER_POLICY enviroment variable is not set\n");
+		exit(1);
 	}
 
 	char readbuf[PARAMS_SIZE] = {0};
@@ -187,6 +199,14 @@ main (int argc, char * argv[])
 			printf("Using demangler: %s\n", apparray[currentparam]);
 		}
 		currentparam++;
+	}
+
+	/* Apparmor confinement */
+	if (strcmp(helper_policy, "unconfined") != 0) {
+		apparray[currentparam++] = AA_EXEC_PATH;
+		apparray[currentparam++] = "-p";
+		apparray[currentparam++] = helper_policy;
+		apparray[currentparam++] = "--";
 	}
 
 	/* Copy in app exec */

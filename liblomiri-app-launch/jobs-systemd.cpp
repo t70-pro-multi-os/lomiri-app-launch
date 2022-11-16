@@ -448,9 +448,10 @@ std::vector<std::string> SystemD::parseExec(std::list<std::pair<std::string, std
     auto appexecpolicy = findEnv("APP_EXEC_POLICY", env);
     if (!appexecpolicy.empty() && appexecpolicy != "unconfined")
     {
+        retval.emplace(retval.begin(), "--");
         retval.emplace(retval.begin(), appexecpolicy);
         retval.emplace(retval.begin(), "-p");
-        retval.emplace(retval.begin(), "aa-exec");
+        retval.emplace(retval.begin(), AA_EXEC_PATH);
     }
 
     return retval;
