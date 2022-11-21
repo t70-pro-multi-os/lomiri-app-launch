@@ -67,7 +67,7 @@ struct sigaction sigchild_data = {0};
 
 struct sigaction sigchild_action = {
 	.sa_sigaction = sigchild_handler,
-	.sa_flags = SA_NOCLDWAIT
+	.sa_flags = SA_SIGINFO | SA_NOCLDWAIT
 };
 
 int
