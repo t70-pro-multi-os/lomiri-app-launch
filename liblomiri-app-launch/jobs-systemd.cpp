@@ -23,10 +23,7 @@
 #include "second-exec-core.h"
 #include "string-util.h"
 #include "utils.h"
-
-extern "C" {
 #include "lomiri-app-launch-trace.h"
-}
 
 #include <gio/gio.h>
 #include <sys/types.h>
