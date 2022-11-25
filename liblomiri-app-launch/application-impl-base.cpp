@@ -28,10 +28,7 @@
 #include "second-exec-core.h"
 #include "string-util.h"
 #include "utils.h"
-
-extern "C" {
 #include "lomiri-app-launch-trace.h"
-}
 
 namespace lomiri
 {
