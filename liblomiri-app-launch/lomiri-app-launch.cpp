@@ -18,6 +18,7 @@
  */
 
 #include "lomiri-app-launch.h"
+#include "lomiri-app-launch-trace.h"
 
 extern "C" {
 #include <gio/gio.h>
@@ -30,7 +31,6 @@ extern "C" {
 #include <zeitgeist.h>
 #pragma GCC diagnostic pop
 
-#include "lomiri-app-launch-trace.h"
 #include "utils.h"
 #include "ual-tracepoint.h"
 #include "proxy-socket-demangler.h"
