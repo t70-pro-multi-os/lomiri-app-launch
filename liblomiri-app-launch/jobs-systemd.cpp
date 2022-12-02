@@ -94,7 +94,11 @@ std::vector<pid_t> SystemD::pids()
 void SystemD::stop()
 {
     auto manager = std::dynamic_pointer_cast<manager::SystemD>(registry_->jobs());
-    manager->stopUnit(appId_, job_, instance_);
+    try {
+        manager->stopUnit(appId_, job_, instance_);
+    } catch (const std::runtime_error& e) {
+        g_warning("Error occured while stopping unit: %s", e.what());
+    }
 }
 
 }  // namespace instance
