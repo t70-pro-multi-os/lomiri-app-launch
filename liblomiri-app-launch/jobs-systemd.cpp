@@ -711,7 +711,7 @@ std::shared_ptr<Application::Instance> SystemD::launch(
         g_variant_builder_open(&builder, G_VARIANT_TYPE_TUPLE);
         g_variant_builder_add_value(&builder, g_variant_new_string("Type"));
         g_variant_builder_open(&builder, G_VARIANT_TYPE_VARIANT);
-        g_variant_builder_add_value(&builder, g_variant_new_string("oneshot"));
+        g_variant_builder_add_value(&builder, g_variant_new_string("simple"));
         g_variant_builder_close(&builder);
         g_variant_builder_close(&builder);
 
