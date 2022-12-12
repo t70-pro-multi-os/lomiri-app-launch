@@ -591,6 +591,7 @@ std::shared_ptr<Application::Instance> SystemD::launch(
         auto env = getenv();
 
         env.emplace_back(std::make_pair("APP_ID", appIdStr));                           /* Application ID */
+        env.emplace_back(std::make_pair("DESKTOP_FILE_HINT", appIdStr));                /* Application ID for .desktop matching */
         env.emplace_back(std::make_pair("APP_LAUNCHER_PID", std::to_string(getpid()))); /* Who we are, for bugs */
 
         copyEnv("DISPLAY", env);
