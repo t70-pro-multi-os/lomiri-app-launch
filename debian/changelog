@@ -1,9 +1,14 @@
-lomiri-app-launch (0.1.2) UNRELEASED; urgency=medium
+lomiri-app-launch (0.1.2) unstable; urgency=medium
 
+  [ Guido Berhoerster ]
   * Add fallback support for X-Ubuntu-* desktop file keys in order to restore
     compatibility with xenial
 
- -- Guido Berhoerster <guido+gitlab.com@berhoerster.name>  Tue, 24 May 2022 14:55:28 +0200
+  [ UBports developers ]
+  * Upstream-provided Debian package for lomiri-app-launch. See upstream
+    ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Mon, 02 Jan 2023 10:59:08 +0100
 
 lomiri-app-launch (0.1.1) unstable; urgency=medium
 

@@ -1,3 +1,17 @@
+Overview of changes in lomiri-app-launch 0.1.2
+
+  - jobs-systemd: Set DESKTOP_FILE_HINT environment variable
+  - jobs-systemd: Change unit type to "simple"
+  - jobs-systemd: Fix crash when closing a Content Hub source
+  - fix: lomiri-app-launch-trace.h is C++
+  - systemd-helper-helper: correctly set SA_SIGINFO
+  - Run untrusted helpers under Apparmor confinement
+  - Fix invocation of unprivileged helpers
+  - Add missing #include <array> that caused FTBFS with gcc 12
+  - Add fallback support for X-Ubuntu-* desktop file keys
+  - cruft: Remove lomiri-app-test
+  - Fix typo in DBus object path
+
 Overview of changes in lomiri-app-launch 0.0.90
 
   - Fork from ubuntu-app-launch, full rename to Lomiri context.
