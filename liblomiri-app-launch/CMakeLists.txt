@@ -26,8 +26,15 @@ if (${USE_SYSTEMD})
 	add_definitions ( -DUSE_SYSTEMD=1 )
 endif()
 
+if(ENABLE_MIRCLIENT)
+  set(LAL_USE_MIRCLIENT 1)
+endif()
+
+configure_file(config.h.in config.h)
+
 set(LAUNCHER_HEADERS
 lomiri-app-launch.h
+${CMAKE_CURRENT_BINARY_DIR}/config.h
 )
 
 set(LAUNCHER_CPP_HEADERS
@@ -149,6 +156,10 @@ target_link_libraries(lomiri-launcher
 	-Wl,--no-undefined
 )
 
+target_include_directories(lomiri-launcher PUBLIC
+	${CMAKE_CURRENT_BINARY_DIR}
+)
+
 install(
 	FILES ${LAUNCHER_HEADERS}
 	DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/liblomiri-app-launch-${API_VERSION}"
@@ -172,6 +183,10 @@ set(apiversion "${API_VERSION}")
 set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
 set(includedir "${CMAKE_INSTALL_FULL_INCLUDEDIR}")
 set(VERSION "${API_VERSION}")
+
+if(ENABLE_MIRCLIENT)
+  set(MIRCLIENT_PC_REQ "mirclient")
+endif()
 
 configure_file("lomiri-app-launch.pc.in" "${CMAKE_CURRENT_BINARY_DIR}/lomiri-app-launch-${API_VERSION}.pc" @ONLY)
 install(

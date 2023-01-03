@@ -240,6 +240,7 @@ std::shared_ptr<Helper::Instance> Base::launch(std::vector<Helper::URL> urls)
                                   jobs::manager::launchMode::STANDARD, envfunc));
 }
 
+#ifdef LAL_USE_MIRCLIENT
 class MirFDProxy
 {
 public:
@@ -425,6 +426,7 @@ std::shared_ptr<Helper::Instance> Base::launch(MirPromptSession* session, std::v
         registry_->jobs()->launch(_appid, _type.value(), genInstanceId(), appURL(urls),
                                   jobs::manager::launchMode::STANDARD, envfunc));
 }
+#endif
 
 }  // namespace helper_impl
 

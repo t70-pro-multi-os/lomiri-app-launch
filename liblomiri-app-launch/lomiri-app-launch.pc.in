@@ -2,7 +2,7 @@ libdir=@libdir@
 includedir=@includedir@
 
 Cflags: -I${includedir}/liblomiri-app-launch-@apiversion@
-Requires: glib-2.0 mirclient
+Requires: glib-2.0 @MIRCLIENT_PC_REQ@
 Libs: -L${libdir} -llomiri-app-launch
 
 Name: liblomiri-app-launch
