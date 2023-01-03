@@ -20,7 +20,11 @@
 #include <memory>
 #include <vector>
 
+#include "config.h"
+
+#ifdef LAL_USE_MIRCLIENT
 #include <mir_toolkit/mir_prompt_session.h>
+#endif
 
 #include "appid.h"
 #include "type-tagger.h"
@@ -117,6 +121,8 @@ public:
         \param urls List of URLs to passed to the untrusted helper
     */
     virtual std::shared_ptr<Instance> launch(std::vector<URL> urls = {}) = 0;
+
+#ifdef LAL_USE_MIRCLIENT
     /** Launch an instance of a helper that is run in a Mir Trusted
         Prompt session. The session should be created by the trusted
         helper using the Mir function ``mir_connection_create_prompt_session_sync()``.
@@ -125,6 +131,7 @@ public:
         \param urls List of URLs to passed to the untrusted helper
     */
     virtual std::shared_ptr<Instance> launch(MirPromptSession* session, std::vector<URL> urls = {}) = 0;
+#endif
     /** Set the exec from a helper utility. This function should only
         be used inside a helper exec util.
 

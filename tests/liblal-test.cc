@@ -865,6 +865,7 @@ gboolean datain(GIOChannel *source, GIOCondition cond, gpointer data)
     return TRUE;
 }
 
+#ifdef LAL_USE_MIRCLIENT
 TEST_F(LibLAL, StartSessionHelper)
 {
     // Disable for now
@@ -929,6 +930,7 @@ TEST_F(LibLAL, StartSessionHelper)
 
     return;
 }
+#endif
 
 /* Hardcore socket stuff */
 #include <sys/socket.h>

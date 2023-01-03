@@ -15,6 +15,7 @@ set(ABI_VERSION 0)
 option (ENABLE_TESTS "Build tests" ON)
 option (ENABLE_COVERAGE "Enable coverage reports" ON)
 option (USE_SYSTEMD "Use systemd jobs manager instead of POSIX" ON)
+option (ENABLE_MIRCLIENT "Enable helper session using mirclient" ON)
 
 set(AA_EXEC_PATH "/usr/bin/aa-exec" CACHE STRING "Path to aa-exec (AppArmor)")
 
@@ -96,8 +97,10 @@ endif()
 pkg_check_modules(LTTNG REQUIRED lttng-ust)
 include_directories(${LTTNG_INCLUDE_DIRS})
 
-pkg_check_modules(MIR REQUIRED mirclient)
-include_directories(${MIR_INCLUDE_DIRS})
+if(ENABLE_MIRCLIENT)
+  pkg_check_modules(MIR REQUIRED mirclient)
+  include_directories(${MIR_INCLUDE_DIRS})
+endif()
 
 pkg_check_modules(LIBERTINE libertine)
 include_directories(${LIBERTINE_INCLUDE_DIRS})
