@@ -5,7 +5,10 @@ cmake_minimum_required(VERSION 3.5)
 # Version Info
 ##########################
 
-set(API_VERSION 0)
+set(VERSION_MAJOR 0)
+set(VERSION_MINOR 1)
+set(VERSION_PATCH 3)
+
 set(ABI_VERSION 0)
 
 ##########################
