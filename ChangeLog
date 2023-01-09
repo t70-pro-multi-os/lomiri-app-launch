@@ -1,6 +1,27 @@
+2023-01-09 Marius Gripsgard
+
+        * Release 0.1.3 (HEAD -> main, tag: 0.1.3)
+
+2023-01-09 Mike Gabriel
+
+        * Merge branch 'personal/mariogrip/semver' into 'main' (886e07a)
+
+2023-01-09 Marius Gripsgard
+
+        * Add proper versioning (using semver) (f55e684)
+
+2023-01-03 Mike Gabriel
+
+        * Merge branch 'personal/mariogrip/disablemirclient' into 'main'
+          (3d3cd8d)
+
+2023-01-03 Marius Gripsgard
+
+        * Add option to disable mirclient (0ddd7d4)
+
 2023-01-02 Marius Gripsgard
 
-        * Release 0.1.2 (HEAD -> main, tag: 0.1.2)
+        * Release 0.1.2 (b781fbd) (tag: 0.1.2)
 
 2022-12-12 Mike Gabriel
 
