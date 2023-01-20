@@ -134,6 +134,8 @@ public:
             struct ColorTag;
             /** \private */
             struct ShowHeaderTag;
+            /** \private */
+            struct ShowTag;
 
             /** \private */
             typedef TypeTagger<TitleTag, std::string> Title;
@@ -143,6 +145,8 @@ public:
             typedef TypeTagger<ColorTag, std::string> Color;
             /** \private */
             typedef TypeTagger<ShowHeaderTag, bool> ShowHeader;
+            /** \private */
+            typedef TypeTagger<ShowTag, bool> Show;
 
             /** Title text on the screen */
             Title title;
@@ -156,6 +160,8 @@ public:
             Color footerColor;
             /** Whether the standard UI Toolkit header should be shown */
             ShowHeader showHeader;
+            /** If the splash should be shown**/
+            Show show;
         };
 
         /** Get information for the splash screen */
