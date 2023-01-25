@@ -83,11 +83,14 @@ private:
     core::Signal<const std::string&, const std::string&, const std::string&> sig_jobStopped;
     core::Signal<const std::string&, const std::string&, const std::string&, Registry::FailureType> sig_jobFailed;
 
+    ManagedDBusSignalConnection handle_reloading;   /**< GDBus signal watcher handle for reloading signal */
     ManagedDBusSignalConnection handle_unitNew;     /**< GDBus signal watcher handle for the unit new signal */
     ManagedDBusSignalConnection handle_unitRemoved; /**< GDBus signal watcher handle for the unit removed signal */
     ManagedDBusSignalConnection handle_appFailed;   /**< GDBus signal watcher handle for app failed signal */
 
     bool noResetUnits_{false}; /**< Debug flag to avoid resetting the systemd units */
+
+    bool systemdIsReloading_{false}; /**< Keep track of systemd reloading, to elide other signals. */
 
     std::once_flag
         flag_appFailed; /**< Variable to track to see if signal handlers are installed for application failed */
@@ -116,6 +119,7 @@ private:
     {
         std::string jobpath;
         std::string unitpath;
+        bool pendingRemoval{false};
     };
 
     std::map<UnitInfo, std::shared_ptr<UnitData>> unitPaths;
@@ -123,7 +127,8 @@ private:
     std::string unitName(const UnitInfo& info) const;
     std::string unitPath(const UnitInfo& info);
 
-    UnitInfo unitNew(const std::string& name, const std::string& path, const std::shared_ptr<GDBusConnection>& bus);
+    void systemdReloading(bool reloading);
+    void unitNew(const std::string& name, const std::string& path, const std::shared_ptr<GDBusConnection>& bus);
     void unitRemoved(const std::string& name, const std::string& path);
 
     static std::string findEnv(const std::string& value, std::list<std::pair<std::string, std::string>>& env);

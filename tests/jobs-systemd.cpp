@@ -388,3 +388,42 @@ TEST_F(JobsSystemd, UnitFailure)
     EXPECT_EQ(SystemdMock::instanceName({defaultJobName(), std::string{multipleAppID()}, "1234567890", 1, {}}),
               *resets.begin());
 }
+
+TEST_F(JobsSystemd, SignalReloading)
+{
+    auto manager = std::make_shared<lomiri::app_launch::jobs::manager::SystemD>(registry->impl);
+    registry->impl->setJobs(manager);
+
+    int appStoppedCount = 0;
+    manager->appStopped().connect([&](const std::shared_ptr<lomiri::app_launch::Application> &app,
+                                      const std::shared_ptr<lomiri::app_launch::Application::Instance> &inst) {
+        appStoppedCount++;
+    });
+
+    int appStartedCount = 0;
+    manager->appStarted().connect([&](const std::shared_ptr<lomiri::app_launch::Application> &app,
+                                      const std::shared_ptr<lomiri::app_launch::Application::Instance> &inst) {
+        appStartedCount++;
+    });
+
+    systemd->managerEmitReloading(true);
+    /* Signal 2 UnitRemoved, but only 1 UnitNew. */
+    systemd->managerEmitRemoved(SystemdMock::instanceName(
+                                    {defaultJobName(), std::string{multipleAppID()}, "1234567890", 1, {}}),
+                                "/foo");
+    systemd->managerEmitRemoved(SystemdMock::instanceName(
+                                    {defaultJobName(), std::string{multipleAppID()}, "0987654321", 1, {}}),
+                                "/foo");
+    systemd->managerEmitNew(SystemdMock::instanceName(
+                                    {defaultJobName(), std::string{multipleAppID()}, "0987654321", 1, {}}),
+                                "/foo");
+    systemd->managerEmitReloading(false);
+
+    /* Use pause, instead of EXPECT_EVENTUALLY_*, to allow bogus signals to fire past expected value. */
+    pause(250 /* ms */);
+
+    /* appStopped should not fire for UnitRemoved with corresponding UnitNew. */
+    EXPECT_EQ(appStoppedCount, 1);
+    /* appStarted should not fire for UnitNew with corresponding UnitRemoved. */
+    EXPECT_EQ(appStartedCount, 0);
+}

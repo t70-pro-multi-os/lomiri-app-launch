@@ -569,6 +569,21 @@ public:
         }
     }
 
+    void managerEmitReloading(bool active)
+    {
+        GError* error = nullptr;
+
+        dbus_test_dbus_mock_object_emit_signal(mock, managerobj, "Reloading", G_VARIANT_TYPE("(b)"),
+                                               g_variant_new("(b)", active), &error);
+
+        if (error != nullptr)
+        {
+            g_warning("Unable to emit 'Reloading': %s", error->message);
+            g_error_free(error);
+            throw std::runtime_error{"Mock disfunctional"};
+        }
+    }
+
     std::function<DbusTestTaskState()> stateFunc()
     {
         return [this] { return dbus_test_task_get_state(DBUS_TEST_TASK(mock)); };
