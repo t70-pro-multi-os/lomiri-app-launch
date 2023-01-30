@@ -97,7 +97,7 @@ void SystemD::stop()
     try {
         manager->stopUnit(appId_, job_, instance_);
     } catch (const std::runtime_error& e) {
-        g_warning("Error occured while stopping unit: %s", e.what());
+        g_warning("Error occurred while stopping unit: %s", e.what());
     }
 }
 
