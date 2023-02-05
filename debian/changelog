@@ -1,8 +1,13 @@
-lomiri-app-launch (0.1.4) UNRELEASED; urgency=medium
+lomiri-app-launch (0.1.4) unstable; urgency=medium
 
+  [ Marius Gripsgard ]
   * Development branch
 
- -- Marius Gripsgard <marius@ubports.com>  Fri, 20 Jan 2023 09:35:07 +0000
+  [ UBports developers ]
+  * Upstream-provided Debian package for lomiri-app-launch. See upstream
+    ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Sun, 05 Feb 2023 15:03:31 +0100
 
 lomiri-app-launch (0.1.3) unstable; urgency=medium
 

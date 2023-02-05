@@ -1,6 +1,59 @@
+2023-02-05 Mike Gabriel
+
+        * Release 0.1.4 (HEAD -> main, tag: 0.1.4)
+
+2023-02-03 Mike Gabriel
+
+        * Merge branch 'personal/gberh/preserve-app_dir' into 'main'
+          (f41c874)
+
+2023-02-03 Guido Berhoerster
+
+        * Pass APP_DIR to the application (52a3249)
+
+2023-02-02 Mike Gabriel
+
+        * Merge branch 'fix-failed-clicks' into 'main' (fe45774)
+
+2023-01-08 Jami Kettunen
+
+        * jobs-systemd: Set unit CollectMode to "inactive-or-failed"
+          (042e532)
+
+2023-01-31 Guido Berhoerster
+
+        * Merge branch 'personal/sunweaver/typo-fixes' into 'main' (e42c58c)
+
+2023-01-30 Mike Gabriel
+
+        * utils/systemd-helper-helper.c: Typo fix. (5d96d45)
+        * liblomiri-app-launch/jobs-systemd.cpp: Typo fix. (e958d7a)
+
+2023-01-25 Jami Kettunen
+
+        * Merge branch 'personal/peat-psuwit/lomiri45-handle-reloading' into
+          'main' (cd90c37)
+
+2023-01-24 Ratchanan Srirattanamet
+
+        * job-systemd: don't signal sigStopped/sigStarted on systemd reload
+          (e8906a6)
+          Fixes:
+          https://gitlab.com/ubports/development/core/lomiri/-/issues/45
+
+2023-01-20 Mike Gabriel
+
+        * Merge branch 'personal/mariogrip/splashshow' into 'main' (203bf0a)
+
+2023-01-20 Marius Gripsgard
+
+        * Bump patch version and start new development entry (f5fa430)
+        * application: Add Splash.show property based on ether NoDisplay or
+          x-l-Splash-Show (818bfb0)
+
 2023-01-09 Marius Gripsgard
 
-        * Release 0.1.3 (HEAD -> main, tag: 0.1.3)
+        * Release 0.1.3 (1f805d8) (tag: 0.1.3)
 
 2023-01-09 Mike Gabriel
 
