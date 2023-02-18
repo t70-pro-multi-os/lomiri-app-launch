@@ -302,7 +302,7 @@ TEST_F(ListApps, ListAll)
     printApps(apps);
 
 #ifdef HAVE_LIBERTINE
-    EXPECT_EQ(9, int(apps.size()));
+    EXPECT_EQ(18u, int(apps.size()));
 #else
     EXPECT_EQ(15u, apps.size());
 #endif
