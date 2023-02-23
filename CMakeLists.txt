@@ -128,6 +128,7 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fPIC")
 
 configure_file("data/lomiri-app-launch-desktop.click-hook.in" "${CMAKE_CURRENT_SOURCE_DIR}/debian/lomiri-app-launch-desktop.click-hook" @ONLY)
 
+add_subdirectory(data)
 add_subdirectory(liblomiri-app-launch)
 add_subdirectory(tools)
 add_subdirectory(utils)
