@@ -1,3 +1,10 @@
+Overview of changes in lomiri-app-launch 0.1.5
+
+  - tests/liblal-test: skip testing for "bus connection gone" for now.
+  - jobs-systemd: add Conflicts so that Lomiri unit can stop all apps.
+  - tests: list-apps: fix expected number of apps with Liber tine enabled.
+  - tests: fix libertined startup argument for verbose output.
+
 Overview of changes in lomiri-app-launch 0.1.4
 
   - Pass APP_DIR to click applications.
