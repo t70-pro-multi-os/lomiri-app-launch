@@ -133,7 +133,7 @@ target_link_libraries(launcher-static
 add_library(lomiri-launcher SHARED ${LAUNCHER_SOURCES} ${LAUNCHER_CPP_SOURCES} ${LAUNCHER_GEN_SOURCES})
 
 set_target_properties(lomiri-launcher PROPERTIES
-	VERSION ${ABI_VERSION}.0.0
+	VERSION ${SOVERSION_MAJOR}.${SOVERSION_MINOR}.${SOVERSION_PATCH}
 	SOVERSION ${ABI_VERSION}
 	OUTPUT_NAME "lomiri-app-launch"
 	LINK_FLAGS "${ldflags} -Wl,--version-script,${CMAKE_CURRENT_SOURCE_DIR}/liblomiri-app-launch.map"
