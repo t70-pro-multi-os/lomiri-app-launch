@@ -8,7 +8,7 @@ project(lomiri-app-launch VERSION 0.1.5 LANGUAGES C CXX)
 
 set(VERSION_MAJOR 0)
 set(VERSION_MINOR 1)
-set(VERSION_PATCH 4)
+set(VERSION_PATCH 5)
 
 set(ABI_VERSION 0)
 
