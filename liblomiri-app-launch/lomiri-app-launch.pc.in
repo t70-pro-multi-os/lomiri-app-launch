@@ -7,5 +7,5 @@ Libs: -L${libdir} -llomiri-app-launch
 
 Name: liblomiri-app-launch
 Description: A library to manage and watch applications under session init
-Version: @VERSION@
+Version: @PROJECT_VERSION@
 

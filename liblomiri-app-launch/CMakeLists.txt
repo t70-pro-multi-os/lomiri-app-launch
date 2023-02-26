@@ -182,7 +182,6 @@ install(
 set(apiversion "${VERSION_MAJOR}")
 set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
 set(includedir "${CMAKE_INSTALL_FULL_INCLUDEDIR}")
-set(VERSION "${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}")
 
 if(ENABLE_MIRCLIENT)
   set(MIRCLIENT_PC_REQ "mirclient")
