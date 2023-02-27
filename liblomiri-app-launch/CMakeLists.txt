@@ -162,12 +162,12 @@ target_include_directories(lomiri-launcher PUBLIC
 
 install(
 	FILES ${LAUNCHER_HEADERS}
-	DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/liblomiri-app-launch-${VERSION_MAJOR}"
+	DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/liblomiri-app-launch-${SOVERSION_MAJOR}"
 )
 
 install(
 	FILES ${LAUNCHER_CPP_HEADERS}
-	DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/liblomiri-app-launch-${VERSION_MAJOR}/lomiri-app-launch"
+	DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/liblomiri-app-launch-${SOVERSION_MAJOR}/lomiri-app-launch"
 )
 
 install(
@@ -179,7 +179,7 @@ install(
 # Pkg Config
 ##########################
 
-set(apiversion "${VERSION_MAJOR}")
+set(apiversion "${SOVERSION_MAJOR}")
 set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
 set(includedir "${CMAKE_INSTALL_FULL_INCLUDEDIR}")
 
@@ -187,9 +187,9 @@ if(ENABLE_MIRCLIENT)
   set(MIRCLIENT_PC_REQ "mirclient")
 endif()
 
-configure_file("lomiri-app-launch.pc.in" "${CMAKE_CURRENT_BINARY_DIR}/lomiri-app-launch-${VERSION_MAJOR}.pc" @ONLY)
+configure_file("lomiri-app-launch.pc.in" "${CMAKE_CURRENT_BINARY_DIR}/lomiri-app-launch-${SOVERSION_MAJOR}.pc" @ONLY)
 install(
-	FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-app-launch-${VERSION_MAJOR}.pc"
+	FILES "${CMAKE_CURRENT_BINARY_DIR}/lomiri-app-launch-${SOVERSION_MAJOR}.pc"
 	DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig"
 )
 
@@ -212,7 +212,7 @@ set(LomiriAppLaunch_0_gir_LIBS lomiri-app-launch)
 list_make_absolute(_abs_introspection_files _introspection_files "${CMAKE_CURRENT_SOURCE_DIR}/")
 set(LomiriAppLaunch_0_gir_FILES ${_abs_introspection_files})
 set(LomiriAppLaunch_0_gir_SCANNERFLAGS --c-include "lomiri-app-launch.h")
-set(LomiriAppLaunch_0_gir_EXPORT_PACKAGES "lomiri-app-launch-${VERSION_MAJOR}")
+set(LomiriAppLaunch_0_gir_EXPORT_PACKAGES "lomiri-app-launch-${SOVERSION_MAJOR}")
 
 list(APPEND INTROSPECTION_GIRS LomiriAppLaunch-0.gir)
 gir_add_introspections(INTROSPECTION_GIRS)
