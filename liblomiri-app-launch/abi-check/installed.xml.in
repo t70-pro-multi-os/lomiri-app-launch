@@ -2,7 +2,7 @@
 @ABI_VERSION@
 </version>
 <headers>
-/usr/include/liblomiri-app-launch-@VERSION_MAJOR@/
+/usr/include/liblomiri-app-launch-@SOVERSION_MAJOR@/
 </headers>
 <libs>
 /usr/lib/@LOMIRI_APP_LAUNCH_ARCH@/liblomiri-app-launch.so.@ABI_VERSION@
