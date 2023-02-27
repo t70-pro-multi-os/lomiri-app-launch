@@ -70,7 +70,7 @@ Libertine::Libertine(const AppID::Package& container,
                                  container.value() + "'"};
 
     appinfo_ = std::make_shared<app_info::Desktop>(appId(), _keyfile, _basedir, _container_path,
-                                                   app_info::DesktopFlags::NONE, registry_);
+                                                   app_info::DesktopFlags::NO_SPLASH, registry_);
 
     g_debug("Application Libertine object for container '%s' app '%s'", container.value().c_str(),
             appname.value().c_str());
