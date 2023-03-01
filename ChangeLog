@@ -1,6 +1,34 @@
+2023-03-01 Mike Gabriel
+
+        * Release 0.1.6 (HEAD -> main, tag: 0.1.6)
+
+2023-02-27 Alfred Neumayer
+
+        * Merge branch 'personal/sunweaver/fix-SOVERSIONing-MR' into 'main'
+          (1b24ac0)
+
+2023-02-27 Mike Gabriel
+
+        * liblomiri-app-launch/: Consistently use SOVERSION_MAJOR everywhere,
+          stop using VERSION_MAJOR (empty string). (543e198)
+
+2023-02-27 Guido Berhoerster
+
+        * Merge branch 'personal/sunweaver/use-project-version-in-pkgconfig'
+          into 'main' (6fcfbbc)
+
+2023-02-26 Mike Gabriel
+
+        * liblomiri-app-launch/CMakeLists.txt: Use VERSION_MINOR and
+          VERSION_PATCH in library SOVERSIONing and rename
+          variables. (9c223fa)
+        * liblomiri-app-launch/lomiri-app-launch.pc.in: Use PROJECT_VERSION
+          in pkg-config file. (41be2de)
+        * CMakeLists.txt: Post release fix of VERSION variable. (a94953b)
+
 2023-02-25 Mike Gabriel
 
-        * Release 0.1.5 (HEAD -> main, tag: 0.1.5)
+        * Release 0.1.5 (412ddd8) (tag: 0.1.5)
 
 2023-02-24 Mike Gabriel
 

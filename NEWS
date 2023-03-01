@@ -1,3 +1,10 @@
+Overview of changes in lomiri-app-launch 0.1.6
+
+  - liblomiri-app-launch/CMakeLists.txt: Use VERSION_MINOR and VERSION_PATCH in
+    library SOVERSIONing and rename variables.
+  - liblomiri-app-launch/lomiri-app-launch.pc.in: Use PROJECT_VERSION in
+    pkg-config file.
+
 Overview of changes in lomiri-app-launch 0.1.5
 
   - tests/liblal-test: skip testing for "bus connection gone" for now.
