@@ -241,14 +241,20 @@ TEST_F(ApplicationInfoDesktop, ShowSplashOverride)
 {
     auto keyfile = defaultKeyfile();
 
+    // Some consumers/implementations of lomiri-app-launch might not have a splash screen policy
     auto lomiriAppinfo = lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
                                                                 lomiri::app_launch::app_info::DesktopFlags::ALLOW_NO_DISPLAY, nullptr);
-    EXPECT_TRUE(lomiriAppinfo.splash().show.value());
+    EXPECT_FALSE(lomiriAppinfo.splash().show.value());
 
-    g_key_file_set_boolean(keyfile.get(), DESKTOP, "NoDisplay", true);
+    g_key_file_set_boolean(keyfile.get(), DESKTOP, "X-Ubuntu-Touch", false);
     lomiriAppinfo = lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
                                                                 lomiri::app_launch::app_info::DesktopFlags::ALLOW_NO_DISPLAY, nullptr);
     EXPECT_FALSE(lomiriAppinfo.splash().show.value());
+
+    g_key_file_set_boolean(keyfile.get(), DESKTOP, "X-Ubuntu-Touch", true);
+    lomiriAppinfo = lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                                lomiri::app_launch::app_info::DesktopFlags::ALLOW_NO_DISPLAY, nullptr);
+    EXPECT_TRUE(lomiriAppinfo.splash().show.value());
 
     // Should override
     g_key_file_set_boolean(keyfile.get(), DESKTOP, "X-Lomiri-Splash-Show", true);
