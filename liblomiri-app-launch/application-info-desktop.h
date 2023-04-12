@@ -35,9 +35,10 @@ namespace app_info
 
 namespace DesktopFlags
 {
-static const std::bitset<2> NONE{"00"};
-static const std::bitset<2> ALLOW_NO_DISPLAY{"01"};
-static const std::bitset<2> XMIR_DEFAULT{"10"};
+static const std::bitset<3> NONE{"000"};
+static const std::bitset<3> ALLOW_NO_DISPLAY{"001"};
+static const std::bitset<3> XMIR_DEFAULT{"010"};
+static const std::bitset<3> NO_SPLASH{"100"};
 }
 
 class Desktop : public Application::Info
@@ -47,7 +48,7 @@ public:
             const std::shared_ptr<GKeyFile>& keyfile,
             const std::string& basePath,
             const std::string& rootDir,
-            std::bitset<2> flags,
+            std::bitset<3> flags,
             const std::shared_ptr<Registry::Impl>& registry);
 
     const Application::Info::Name& name() override
