@@ -256,6 +256,16 @@ TEST_F(ApplicationInfoDesktop, ShowSplashOverride)
                                                                 lomiri::app_launch::app_info::DesktopFlags::ALLOW_NO_DISPLAY, nullptr);
     EXPECT_TRUE(lomiriAppinfo.splash().show.value());
 
+    g_key_file_set_boolean(keyfile.get(), DESKTOP, "X-Lomiri-Touch", false);
+    lomiriAppinfo = lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                                lomiri::app_launch::app_info::DesktopFlags::ALLOW_NO_DISPLAY, nullptr);
+    EXPECT_FALSE(lomiriAppinfo.splash().show.value());
+
+    g_key_file_set_boolean(keyfile.get(), DESKTOP, "X-Lomiri-Touch", true);
+    lomiriAppinfo = lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
+                                                                lomiri::app_launch::app_info::DesktopFlags::ALLOW_NO_DISPLAY, nullptr);
+    EXPECT_TRUE(lomiriAppinfo.splash().show.value());
+
     // Should override
     g_key_file_set_boolean(keyfile.get(), DESKTOP, "X-Lomiri-Splash-Show", true);
     lomiriAppinfo = lomiri::app_launch::app_info::Desktop(simpleAppID(), keyfile, "/", {},
