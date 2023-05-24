@@ -23,7 +23,7 @@ undefine DBUS_SESSION_BUS_ADDRESS
 undefine DBUS_SYSTEM_BUS_ADDRESS
 
 %:
-	dh $@ --with click,gir
+	dh $@ --with click,gir,migrations
 
 override_dh_click:
 	dh_click --name lomiri-app-launch-desktop
