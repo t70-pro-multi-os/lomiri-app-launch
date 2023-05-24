@@ -169,22 +169,9 @@ protected:
 #endif
         g_clear_object(&service);
 
-        /*
-         * This sporadically fails often enough even when changing unrelated
-         * things. Since it still pass sometime, I don't believe there's
-         * currently a bus connection leak. If one changes somethine related
-         * to memory managing, maybe it's wise to enable this and make sure
-         * it passes once before leaving it disabled (but I know it won't
-         * happen.)
-         */
-#if 0
         g_object_unref(bus);
 
         ASSERT_EVENTUALLY_EQ(nullptr, bus);
-#else
-        g_object_remove_weak_pointer(G_OBJECT(bus), (gpointer *)&bus);
-        g_clear_object(&bus);
-#endif
 
         g_unlink(LOCAL_SNAPD_TEST_SOCKET);
     }
