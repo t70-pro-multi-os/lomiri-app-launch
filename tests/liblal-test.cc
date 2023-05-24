@@ -169,11 +169,24 @@ protected:
 #endif
         g_clear_object(&service);
 
-        g_object_unref(bus);
-
-        ASSERT_EVENTUALLY_EQ(nullptr, bus);
-
         g_unlink(LOCAL_SNAPD_TEST_SOCKET);
+
+        /*
+         * Because we re-initialize DBus daemon every time we run a new test,
+         * GDBusConnection MUST be destroyed in order for the next test to pick
+         * up the new bus address. If it doesn't happen (due to bus <-> mainloop
+         * circular reference for example [1]), quit the whole process, because
+         * it's impossible to conduct any further tests (g_error() exit the
+         * process).
+         *
+         * [1] https://gitlab.gnome.org/GNOME/glib/-/commit/5a69cc22dc9564db55e68531fb8250dcca7aaf17
+         */
+
+        g_object_unref(bus);
+        EXPECT_EVENTUALLY_EQ(nullptr, bus);
+
+        if (bus != nullptr)
+            g_error("Old GDBusConnection lingers. Impossible to conduct any further tests.");
     }
 
     static std::string find_env(std::set<std::string> &envs, std::string var)
