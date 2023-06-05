@@ -32,6 +32,14 @@ set(PACKAGE ${CMAKE_PROJECT_NAME})
 ##########################
 
 find_package(PkgConfig REQUIRED)
+
+if (USE_SYSTEMD)
+	pkg_check_modules(SYSTEMD systemd)
+	if (NOT SYSTEMD_FOUND)
+		message(FATAL_ERROR "SYSTEMD has not been found!")
+	endif ()
+endif ()
+
 find_package(GObjectIntrospection REQUIRED)
 include(GNUInstallDirs)
 include(CheckIncludeFile)
