@@ -261,6 +261,9 @@ gboolean   lomiri_app_launch_observer_add_app_resumed  (LomiriAppLaunchAppPaused
  * Removes a previously registered callback to ensure it no longer
  * gets signaled.
  *
+ * Do not call this method from a different thread than the one the observer
+ * was added.
+ *
  * Return value: Whether deleting the observer was successful.
  */
 gboolean   lomiri_app_launch_observer_delete_app_starting (LomiriAppLaunchAppObserver       observer,
@@ -299,6 +302,9 @@ gboolean   lomiri_app_launch_observer_delete_app_stop  (LomiriAppLaunchAppObserv
  * Removes a previously registered callback to ensure it no longer
  * gets signaled.
  *
+ * Do not call this method from a different thread than the one the observer
+ * was added.
+ *
  * Return value: Whether deleting the observer was successful.
  */
 gboolean   lomiri_app_launch_observer_delete_app_focus    (LomiriAppLaunchAppObserver       observer,
@@ -311,6 +317,9 @@ gboolean   lomiri_app_launch_observer_delete_app_focus    (LomiriAppLaunchAppObs
  *
  * Removes a previously registered callback to ensure it no longer
  * gets signaled.
+ *
+ * Do not call this method from a different thread than the one the observer
+ * was added.
  *
  * Return value: Whether deleting the observer was successful.
  */

@@ -43,6 +43,8 @@ extern "C" {
 #include "registry.h"
 #include "registry-impl.h"
 #include <algorithm>
+#include <memory>
+#include <mutex>
 #include <lomiri/util/GlibMemory.h>
 
 using namespace lomiri::util;
@@ -158,11 +160,11 @@ lomiri_app_launch_resume_application (const gchar * appid)
 
 /* Function to take a work function and have it execute on a given
    GMainContext */
-static void executeOnContext (const std::shared_ptr<GMainContext>& context, std::function<void()> work)
+static GSourceUPtr executeOnContext (const std::shared_ptr<GMainContext>& context, std::function<void()> work)
 {
 	if (!context) {
 		work();
-		return;
+		return nullptr;
 	}
 
     auto heapWork = new std::function<void()>(work);
@@ -181,6 +183,8 @@ static void executeOnContext (const std::shared_ptr<GMainContext>& context, std:
                           });
 
     g_source_attach(source.get(), context.get());
+	
+    return source;
 }
 
 /** A handy helper function that is based of a function to get
@@ -289,6 +293,7 @@ private:
 		LomiriAppLaunchAppObserver observer;
 		gpointer user_data;
 		GMainContextSPtr context;
+		std::list<GSourceUPtr> sources;
 
 		/** Handy constructor to get the context in one place */
 		ObserverData(LomiriAppLaunchAppObserver obs, gpointer ud)
@@ -296,14 +301,28 @@ private:
 			, user_data(ud) {
 			context = share_glib(g_main_context_ref_thread_default());
 		}
+
+		~ObserverData() {
+			/*
+			 * Cancel any work we've scheduled. This doesn't guarantee that
+			 * there won't be any work already running, if this is called from
+			 * a different thread than the context's.
+			 */
+			for (auto const &s: sources) {
+				g_source_destroy(s.get());
+			}
+		}
 	};
 
+	std::mutex mutex;					  /**< Protect observer lists */
 	std::list<ObserverData> focusList;    /**< List of observers on the focus signal */
 	std::list<ObserverData> resumeList;   /**< List of observers on the resume signal */
 	std::list<ObserverData> startingList; /**< List of observers on the starting signal */
 
 	/** Removes an observer from a specified list */
 	bool removeObserver (std::list<ObserverData> &list, LomiriAppLaunchAppObserver observer, gpointer user_data) {
+		std::lock_guard<std::mutex> l(mutex);
+		
 		auto iter = std::find_if(list.begin(), list.end(), [observer, user_data](const ObserverData &data) {
 			return data.observer == observer && data.user_data == user_data;
 		});
@@ -325,10 +344,45 @@ private:
 		std::string sappid = app->appId();
 		g_debug("CManager %s: %s", name.c_str(), sappid.c_str());
 
-		for (const auto &data : list) {
-			executeOnContext(data.context, [data, sappid]() {
-				data.observer(sappid.c_str(), data.user_data);
-			});
+		{
+			std::lock_guard<std::mutex> l(mutex);
+
+			for (auto &data : list) {
+				auto source = executeOnContext(data.context, [sappid, &data]() {
+					/*
+					 * Note: access list's member without a lock. We can't hold
+					 * it here because observer could call g_main_loop_run()
+					 * causing us to recurse to this function again.
+					 *
+					 * It should still be safe, as the registry thread only reads
+					 * the list, not modify. That is, until some prick calls
+					 * _observer_delete_*() from a different thread it's added.
+					 * In that case, we can't do anything as we didn't request
+					 * a GDestroyNotify function, and thus can't guarantee the
+					 * validity of data.user_data even if we keep data itself
+					 * alive.
+					 *
+					 * And even if some other thread deletes their observer,
+					 * std::list guarantee that it won't affect the validity
+					 * of not-removed element's reference.
+					 */
+
+					data.observer(sappid.c_str(), data.user_data);
+
+					/* Remove the current GSource from the source list. */
+					auto cur_source = g_main_current_source();
+					auto source_iter = std::find_if(data.sources.begin(), data.sources.end(),
+						[cur_source](const GSourceUPtr & list_source) {
+							return list_source.get() == cur_source;
+						});
+
+					if (source_iter != data.sources.end())
+						data.sources.erase(source_iter);
+				});
+
+				if (source)
+					data.sources.push_back(std::move(source));
+			}
 		}
 
 		reply(true);
@@ -336,13 +390,16 @@ private:
 
 public:
 	void addFocus (LomiriAppLaunchAppObserver observer, gpointer user_data) {
-		focusList.emplace_back(ObserverData(observer, user_data));
+		std::lock_guard<std::mutex> l(mutex);
+		focusList.emplace_back(observer, user_data);
 	}
 	void addResume (LomiriAppLaunchAppObserver observer, gpointer user_data) {
-		resumeList.emplace_back(ObserverData(observer, user_data));
+		std::lock_guard<std::mutex> l(mutex);
+		resumeList.emplace_back(observer, user_data);
 	}
 	void addStarting (LomiriAppLaunchAppObserver observer, gpointer user_data) {
-		startingList.emplace_back(ObserverData(observer, user_data));
+		std::lock_guard<std::mutex> l(mutex);
+		startingList.emplace_back(observer, user_data);
 	}
 	bool deleteFocus (LomiriAppLaunchAppObserver observer, gpointer user_data) {
 		return removeObserver(focusList, observer, user_data);
