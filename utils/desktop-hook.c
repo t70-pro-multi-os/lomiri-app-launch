@@ -68,6 +68,8 @@ struct _app_state_t {
 #define ICON_KEY           "Icon"
 #define SYMBOLIC_ICON_KEY  "X-Lomiri-SymbolicIcon"
 #define SOURCE_FILE_KEY    "X-Lomiri-Source-Desktop"
+/* Desktop Key pre-rename */
+#define UAL_APP_ID_KEY     "X-Ubuntu-Application-ID"
 /* Other */
 #define OLD_KEY_PREFIX     "X-Lomiri-Old-"
 
@@ -420,7 +422,8 @@ remove_desktop_file (app_state_t * state, const gchar * desktopdir)
 		G_KEY_FILE_NONE,
 		NULL);
 
-	if (!g_key_file_has_key(keyfile, DESKTOP_GROUP, APP_ID_KEY, NULL)) {
+	if (!g_key_file_has_key(keyfile, DESKTOP_GROUP, APP_ID_KEY, NULL) &&
+	    !g_key_file_has_key(keyfile, DESKTOP_GROUP, UAL_APP_ID_KEY, NULL)) {
 		g_debug("Desktop file '%s' is not one created by us.", desktoppath);
 		g_key_file_unref(keyfile);
 		g_free(desktoppath);
