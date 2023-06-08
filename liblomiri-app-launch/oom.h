@@ -20,6 +20,8 @@
 #pragma once
 #pragma GCC visibility push(default)
 
+#include <cstdint>
+
 namespace lomiri
 {
 namespace app_launch
