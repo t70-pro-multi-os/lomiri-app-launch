@@ -1,3 +1,13 @@
+Overview of changes in lomiri-app-launch 0.1.7
+
+  - tests/liblal-test: fail fast when old GDBusConnection lingers
+  - session-migration: remove old ubuntu-app-launch cache
+  - CMake: Fail build if USE_SYSTEMD is ON but systemd's pkg-config
+    file is missing from build env.
+  - Add some thread safety to _observer_{add,delete}_app_* 
+  - desktop-hook: also cleanup old files created pre-rename
+  - Fix bulding with GCC-13
+
 Overview of changes in lomiri-app-launch 0.1.6
 
   - liblomiri-app-launch/CMakeLists.txt: Use VERSION_MINOR and VERSION_PATCH in

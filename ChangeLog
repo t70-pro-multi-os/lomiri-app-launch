@@ -1,6 +1,94 @@
+2023-07-27 Marius Gripsgard
+
+        * Release 0.1.7 (HEAD -> main, tag: 0.1.7)
+
+2023-06-08 Mike Gabriel
+
+        * Merge branch 'headers' into 'main' (e58213c)
+
+2023-06-07 Luca Weiss
+
+        * Add missing headers for GCC13 (c05610b)
+
+2023-06-06 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/10-remove-x-ubuntu-desktop' into
+          'main' (031cdd0)
+
+2023-05-29 Ratchanan Srirattanamet
+
+        * desktop-hook: also cleanup old files created pre-rename
+          (a8b3bc2)
+          Fixes:
+          https://gitlab.com/ubports/development/core/lomiri-app-launch/-/issues/10
+
+2023-06-06 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/protect-manager' into 'main'
+          (80d6029)
+
+2023-05-31 Ratchanan Srirattanamet
+
+        * Add some thread safety to _observer_{add,delete}_app_* (3d4c246)
+
+2023-06-05 Ratchanan Srirattanamet
+
+        * Merge branch 'personal/sunweaver/systemd-target' into 'main'
+          (a909711)
+
+2023-06-05 Mike Gabriel
+
+        * data/CMakeLists.txt: Use tab indentation (white-space only).
+          (b28d8f0)
+        * data/CMakeLists.txt: Add comment. (ec89734)
+        * CMakeLists.txt: Assure that systemd.pc is installed in build env.
+          Fail otherwise, if CMake variable USE_SYSTEMD is set to
+          ON. (dce9d4a)
+        * Merge branch 'personal/peat-psuwit/cache-prune' into 'main'
+          (2d9e7de)
+
+2023-05-24 Ratchanan Srirattanamet
+
+        * session-migration: remove old ubuntu-app-launch cache (829b5f1)
+
+2023-06-05 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/bus-failfast' into 'main'
+          (c387c5e)
+
+2023-05-25 Ratchanan Srirattanamet
+
+        * tests/liblal-test: fail fast when old GDBusConnection lingers
+          (03bda9f)
+        * Revert "tests/liblal-test: skip testing for "bus connection gone"
+          for now" (a236a21)
+
+2023-04-23 Marius Gripsgard
+
+        * Merge branch 'personal/fredldotme/splashscreen' into 'main'
+          (01675ca)
+
+2023-04-21 Alfred Neumayer
+
+        * lib & tests: Decide splash screen behavior based on X-Lomiri-Touch
+          (8a875e0)
+
+2023-04-12 Marius Gripsgard
+
+        * Merge branch 'personal/fredldotme/hidesplashonlibertine' into
+          'main' (97a51be)
+
+2023-03-19 Alfred Neumayer
+
+        * tests: Adapt to corrected ShowSplash behavior (7c15e82)
+
+2023-02-27 Alfred Neumayer
+
+        * lib: Hide Splash screens in Libertine apps (3027f88)
+
 2023-03-01 Mike Gabriel
 
-        * Release 0.1.6 (HEAD -> main, tag: 0.1.6)
+        * Release 0.1.6 (d69c7a1) (tag: 0.1.6)
 
 2023-02-27 Alfred Neumayer
 
