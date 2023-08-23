@@ -142,12 +142,12 @@ add_subdirectory(tools)
 add_subdirectory(utils)
 
 # testing & coverage
-if (${ENABLE_TESTS})
+if (ENABLE_TESTS)
   enable_testing ()
   add_subdirectory(tests)
 endif ()
 
-if (${ENABLE_COVERAGE})
+if (ENABLE_COVERAGE)
 	find_package(CoverageReport)
 	set(filter-list)
 	list(APPEND filter-list "/usr/include")
