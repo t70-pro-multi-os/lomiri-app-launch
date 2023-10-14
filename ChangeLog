@@ -1,6 +1,21 @@
+2023-10-15 Mike Gabriel
+
+        * Release 0.1.8 (HEAD -> main, tag: 0.1.8)
+
+2023-08-23 Mike Gabriel
+
+        * Merge branch 'personal/sunweaver/cmake-if-clauses' into 'main'
+          (7550cae)
+
+2023-06-05 Mike Gabriel
+
+        * CMakeLists.txt: Don't use '${}' with variables in if-clauses.
+          Variable expansion in if-clauses works without it.
+          (b0288cf)
+
 2023-07-27 Marius Gripsgard
 
-        * Release 0.1.7 (HEAD -> main, tag: 0.1.7)
+        * Release 0.1.7 (4f3e5e2) (tag: 0.1.7)
 
 2023-06-08 Mike Gabriel
 
