@@ -232,6 +232,16 @@ dir_for_each (const gchar * dirname, void(*func)(const gchar * dir, const gchar 
 static void
 copy_desktop_file (const gchar * from, const gchar * to, const gchar * appdir, const gchar * app_id)
 {
+	static GRegex * icon_keys_regex = NULL;
+
+	/* Didn't use GOnce, since this program is single-threaded anyway. */
+	if (!icon_keys_regex) {
+		/* Matches both "Icon" and e.g. "Icon[de]". */
+		icon_keys_regex = g_regex_new(
+			"^(" ICON_KEY "|" SYMBOLIC_ICON_KEY ")(\\[.+\\])?$",
+			/* compile_options */ 0, /* match_options */ 0, /* error */ NULL);
+	}
+
 	GError * error = NULL;
 	GKeyFile * keyfile = g_key_file_new();
 	g_key_file_load_from_file(keyfile,
@@ -258,46 +268,37 @@ copy_desktop_file (const gchar * from, const gchar * to, const gchar * appdir, c
 
 	g_key_file_set_string(keyfile, DESKTOP_GROUP, PATH_KEY, appdir);
 
-	/* Icon Handling */
-	if (g_key_file_has_key(keyfile, DESKTOP_GROUP, ICON_KEY, NULL)) {
-		gchar * originalicon = g_key_file_get_string(keyfile, DESKTOP_GROUP, ICON_KEY, NULL);
+	/* Icon & SymbolicIcon Handling. Have to iterate all keys since they are localizable. */
+	gchar ** keys;
+	int i;
+	keys = g_key_file_get_keys(keyfile, DESKTOP_GROUP, /* [out] length */ NULL, /* error */ NULL);
+	for (i = 0; keys[i]; i++) {
+		gchar * key = keys[i];
+
+		if (!g_regex_match(icon_keys_regex, key, /* match_options */ 0, /* [out] match_info */ NULL))
+			continue;
+
+		gchar * originalicon = g_key_file_get_string(keyfile, DESKTOP_GROUP, key, NULL);
 		gchar * iconpath = g_build_filename(appdir, originalicon, NULL);
 
 		/* If the icon in the path exists, let's use that */
 		if (g_file_test(iconpath, G_FILE_TEST_EXISTS)) {
-			g_key_file_set_string(keyfile, DESKTOP_GROUP, ICON_KEY, iconpath);
+			g_key_file_set_string(keyfile, DESKTOP_GROUP, key, iconpath);
+
 			/* Save the old value, because, debugging */
-			g_key_file_set_string(keyfile, DESKTOP_GROUP, OLD_KEY_PREFIX ICON_KEY, originalicon);
+			gchar * prefixed_key = g_strconcat(OLD_KEY_PREFIX, key, NULL);
+			g_key_file_set_string(keyfile, DESKTOP_GROUP, prefixed_key, originalicon);
+			g_free(prefixed_key);
 		} else {
 			/* So here we are, realizing all is lost.  Let's file a bug. */
 			/* The goal here is to realize how often this case is, so we know how to prioritize fixing it */
-          g_warning("Icon not found: %s", iconpath);
+			g_warning("%s not found: %s", key, iconpath);
 		}
 
 		g_free(iconpath);
 		g_free(originalicon);
 	}
-
-	/* SymbolicIcon Handling */
-	if (g_key_file_has_key(keyfile, DESKTOP_GROUP, SYMBOLIC_ICON_KEY, NULL)) {
-		gchar * originalicon = g_key_file_get_string(keyfile, DESKTOP_GROUP, SYMBOLIC_ICON_KEY, NULL);
-		gchar * iconpath = g_build_filename(appdir, originalicon, NULL);
-
-		/* If the icon in the path exists, let's use that */
-		if (g_file_test(iconpath, G_FILE_TEST_EXISTS)) {
-			g_key_file_set_string(keyfile, DESKTOP_GROUP, SYMBOLIC_ICON_KEY, iconpath);
-			/* Save the old value, because, debugging */
-			g_key_file_set_string(keyfile, DESKTOP_GROUP, OLD_KEY_PREFIX SYMBOLIC_ICON_KEY, originalicon);
-		} else {
-			/* So here we are, realizing all is lost.  Let's file a bug. */
-			/* The goal here is to realize how often this case is, so we know how to prioritize fixing it */
-
-			g_warning("Symbolic icon not found: %s", iconpath);
-		}
-
-		g_free(iconpath);
-		g_free(originalicon);
-	}
+	g_strfreev(keys);
 
 	/* Exec Handling */
 	gchar * oldexec = desktop_to_exec(keyfile, from);
