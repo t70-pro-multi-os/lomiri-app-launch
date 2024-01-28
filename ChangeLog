@@ -1,6 +1,19 @@
+2024-01-28 Mike Gabriel
+
+        * Release 0.1.9 (HEAD -> main, tag: 0.1.9)
+
+2023-12-14 Marius Gripsgard
+
+        * Merge branch 'personal/peat-psuwit/desktop-hook-localized-icon'
+          into 'main' (1a7a0ef)
+
+2023-11-30 Ratchanan Srirattanamet
+
+        * desktop-hook: handle localized Icon & SymbolicIcon (1c70176)
+
 2023-10-15 Mike Gabriel
 
-        * Release 0.1.8 (HEAD -> main, tag: 0.1.8)
+        * Release 0.1.8 (fc4bfff) (tag: 0.1.8)
 
 2023-08-23 Mike Gabriel
 

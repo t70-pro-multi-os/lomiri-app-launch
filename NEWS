@@ -1,3 +1,7 @@
+Overview of changes in lomiri-app-launch 0.1.9
+
+  - desktop-hook: handle localized Icon & SymbolicIcon (@peat-psuwit).
+
 Overview of changes in lomiri-app-launch 0.1.8
 
   - CMakeLists.txt: Don't use '${}' with variables in if-clauses.
