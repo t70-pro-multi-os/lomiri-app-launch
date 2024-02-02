@@ -710,9 +710,12 @@ TEST_F(LibLAL, StartingResponses)
         g_variant_new("(ss)", "no-exec", "goodinstance"), /* params, the same */
         NULL);
 
+    std::function<std::string(void)> comp = [&]() {
+                return std::string(this->manager->lastStartedApp);
+    };
+
     /* Make sure we run our observer */
-    EXPECT_EVENTUALLY_EQ(lomiri::app_launch::AppID::parse("no-exec"),
-                         manager->lastStartedApp);
+    EXPECT_EVENTUALLY_FUNC_EQ(std::string("no-exec"), comp);
 
     /* Make sure we return */
     EXPECT_EVENTUALLY_EQ(1, starting_count);
