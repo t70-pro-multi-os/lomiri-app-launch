@@ -22,8 +22,19 @@ export QT_SELECT := 5
 undefine DBUS_SESSION_BUS_ADDRESS
 undefine DBUS_SYSTEM_BUS_ADDRESS
 
+# Add migrations add-on when build on Ubuntu & original name is available.
+DH_MIGRATIONS = $(shell type dh_migrations >/dev/null 2>&1 && echo "--with migrations")
+
 %:
-	dh $@ --with click,gir,migrations
+	dh $@ --with click,gir $(DH_MIGRATIONS)
+
+ENABLE_MIRCLIENT = $(shell \
+	[ -e /usr/include/mir1client ] \
+		&& echo '-DENABLE_MIRCLIENT=ON' \
+		|| echo '-DENABLE_MIRCLIENT=OFF')
+
+override_dh_auto_configure:
+	dh_auto_configure -- $(ENABLE_MIRCLIENT)
 
 override_dh_click:
 	dh_click --name lomiri-app-launch-desktop
@@ -36,6 +47,14 @@ override_dh_installdeb:
 		debian/lomiri-app-launch.postinst.in \
 		> debian/lomiri-app-launch.postinst
 	dh_installdeb
+
+SUBST_VAR = $(shell \
+	[ -e /usr/include/mir1client ] \
+		&& echo '-Vlibmir1client-dev=libmir1client-dev (>= 0.5)' \
+		|| echo '-Vlibmir1client-dev=')
+
+override_dh_gencontrol:
+	dh_gencontrol -- "$(SUBST_VAR)"
 
 override_dh_auto_test:
 	mkdir -p $(CURDIR)/debian/test-home/.local/share/
