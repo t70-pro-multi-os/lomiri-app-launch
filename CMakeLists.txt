@@ -110,7 +110,7 @@ pkg_check_modules(LTTNG REQUIRED lttng-ust)
 include_directories(${LTTNG_INCLUDE_DIRS})
 
 if(ENABLE_MIRCLIENT)
-  pkg_check_modules(MIR REQUIRED mirclient)
+  pkg_search_module(MIR REQUIRED mir1client mirclient)
   include_directories(${MIR_INCLUDE_DIRS})
 endif()
 
