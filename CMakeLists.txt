@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.16)
 
 project(lomiri-app-launch VERSION 0.1.9 LANGUAGES C CXX)
 
