@@ -22,14 +22,16 @@ export QT_SELECT := 5
 undefine DBUS_SESSION_BUS_ADDRESS
 undefine DBUS_SYSTEM_BUS_ADDRESS
 
-# Add migrations add-on when build on Ubuntu & original name is available.
-DH_MIGRATIONS = $(shell type dh_migrations >/dev/null 2>&1 && echo "--with migrations")
+# Add migrations add-on when build on Ubuntu where the original name is available.
+DH_MIGRATIONS = $(shell dpkg-vendor --derives-from Ubuntu && echo "--with migrations")
 
 %:
 	dh $@ --with click,gir $(DH_MIGRATIONS)
 
+# FIXME: This should say `--derives-from UBports`, but we haven't got time to
+# make a dpkg vendor entry yet.
 ENABLE_MIRCLIENT = $(shell \
-	[ -e /usr/include/mir1client ] \
+	dpkg-vendor --derives-from Ubuntu \
 		&& echo '-DENABLE_MIRCLIENT=ON' \
 		|| echo '-DENABLE_MIRCLIENT=OFF')
 
@@ -48,8 +50,9 @@ override_dh_installdeb:
 		> debian/lomiri-app-launch.postinst
 	dh_installdeb
 
+# FIXME: see above.
 SUBST_VAR = $(shell \
-	[ -e /usr/include/mir1client ] \
+	dpkg-vendor --derives-from Ubuntu \
 		&& echo '-Vlibmir1client-dev=libmir1client-dev (>= 0.5)' \
 		|| echo '-Vlibmir1client-dev=')
 
