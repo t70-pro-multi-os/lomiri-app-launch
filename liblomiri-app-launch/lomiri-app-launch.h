@@ -22,7 +22,7 @@
 #include "config.h"
 
 #ifdef LAL_USE_MIRCLIENT
-#include <mir_toolkit/mir_prompt_session.h>
+typedef struct MirPromptSession MirPromptSession;
 #endif
 
 #ifndef __LOMIRI_APP_LAUNCH_H__

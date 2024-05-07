@@ -41,6 +41,10 @@
 #include "registry.h"
 #include "lomiri-app-launch.h"
 
+#ifdef LAL_USE_MIRCLIENT
+#include <mir_toolkit/mir_prompt_session.h>
+#endif
+
 #include "eventually-fixture.h"
 #ifdef HAVE_LIBERTINE
 #include "libertine-service.h"
