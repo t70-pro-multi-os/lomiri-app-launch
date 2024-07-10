@@ -122,9 +122,21 @@ SystemD::SystemD(const std::shared_ptr<Registry::Impl>& registry)
     auto gcgroup_root = getenv("LOMIRI_APP_LAUNCH_SYSTEMD_CGROUP_ROOT");
     if (gcgroup_root == nullptr)
     {
-        auto cpath = g_build_filename("/sys", "fs", "cgroup", "systemd", nullptr);
-        cgroup_root_ = cpath;
-        g_free(cpath);
+        auto cpaths = {
+            g_build_filename("/sys", "fs", "cgroup", "systemd", nullptr), // cgroups v1
+            g_build_filename("/sys", "fs", "cgroup", nullptr)             // cgroups v2
+        };
+
+        for (auto cpath : cpaths) {
+            if (cgroup_root_.empty() &&
+                  g_file_test(cpath, static_cast<GFileTest>(G_FILE_TEST_EXISTS | G_FILE_TEST_IS_DIR)))
+            {
+                cgroup_root_ = cpath;
+            }
+
+            // Cleanup as we go
+            g_free(cpath);
+        }
     }
     else
     {
@@ -1167,15 +1179,28 @@ std::vector<pid_t> SystemD::unitPids(const AppID& appId, const std::string& job,
         return group;
     });
 
-    auto fullpath = unique_gchar(g_build_filename(cgroup_root_.c_str(), cgrouppath.c_str(), "tasks", nullptr));
     GError* error = nullptr;
 
-    g_debug("Getting PIDs from %s", fullpath.get());
     GCharUPtr pidstr{nullptr, &g_free};
-    {
-        gchar* tmp = nullptr;
-        g_file_get_contents(fullpath.get(), &tmp, nullptr, &error);
-        pidstr = unique_gchar(tmp);
+
+    // Try cgv1, then v2
+    auto cgroup_interfaces = {
+        unique_gchar(g_build_filename(cgroup_root_.c_str(), cgrouppath.c_str(), "tasks", nullptr)),
+        unique_gchar(g_build_filename(cgroup_root_.c_str(), cgrouppath.c_str(), "cgroup.procs", nullptr))
+    };
+
+    for (const auto& fullpath : cgroup_interfaces) {
+        if (g_file_test(fullpath.get(), static_cast<GFileTest>(G_FILE_TEST_EXISTS | G_FILE_TEST_IS_REGULAR))) {
+            g_debug("Getting PIDs from %s", fullpath.get());
+            gchar* tmp = nullptr;
+            g_file_get_contents(fullpath.get(), &tmp, nullptr, &error);
+            pidstr = unique_gchar(tmp);
+            break;
+        }
+    }
+
+    if (!pidstr) {
+        g_set_error(&error, 0, ENOENT, "Couldn't find actual cgroup processes: %s", strerror(ENOENT));
     }
 
     if (error != nullptr)
