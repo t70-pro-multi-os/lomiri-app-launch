@@ -21,6 +21,7 @@
 #include "application-icon-finder.h"
 #include "application-impl-base.h"
 #include "helper-impl.h"
+#include <mutex>
 #include <regex>
 #include <lomiri/util/GObjectMemory.h>
 #include <lomiri/util/GlibMemory.h>
@@ -272,6 +273,7 @@ void Registry::Impl::zgSendEvent(AppID appid, const std::string& eventtype)
 
 std::shared_ptr<IconFinder>& Registry::Impl::getIconFinder(std::string basePath)
 {
+    const std::lock_guard<std::mutex> lock(_iconFindersMutex);
     if (_iconFinders.find(basePath) == _iconFinders.end())
     {
         _iconFinders[basePath] = std::make_shared<IconFinder>(basePath);
