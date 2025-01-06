@@ -1,6 +1,72 @@
+2025-01-06 Mike Gabriel
+
+        * Release 0.1.10 (HEAD -> main, tag: 0.1.10)
+
+2024-08-18 Mike Gabriel
+
+        * Merge branch 'personal/mariogrip/fix-flaky-test' into 'main'
+          (a057a37)
+
+2024-02-02 Marius Gripsgard
+
+        * tests: Switch to FUNC compare to make sure we can get async values
+          (6d5a497)
+
+2024-07-10 Mike Gabriel
+
+        * Merge branch 'personal/fredldotme/cgroupsv2' into 'main' (af441bd)
+
+2024-06-25 Alfred
+
+        * liblomiri-app-launch: Support cgroups v2 sysfs interface (87b673d)
+
+2024-05-01 Mike Gabriel
+
+        * Merge branch 'fix/gir-parallel-generation' into 'main' (99fa99c)
+
+2024-02-03 OPNA2608
+
+        * cmake/UseGObjectIntrospection.cmake: Fix typelib->gir dependency
+          (8466e77)
+
+2024-04-04 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/build-against-noble-dpkgvendor'
+          into 'main' (11bddd9)
+
+2024-04-04 Ratchanan Srirattanamet
+
+        * debian/rules: check dpkg-vendor instead of checking for specific
+          B-D (f03cce8)
+
+2024-03-26 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/build-against-noble-pkgconfig'
+          into 'main' (0011f74)
+
+2024-03-26 Ratchanan Srirattanamet
+
+        * liblomiri-app-launch: fix .pc dependency of mir1client (5112bb0)
+
+2024-03-18 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/build-on-noble' into 'main'
+          (86e8302)
+
+2024-03-19 Ratchanan Srirattanamet
+
+        * debian/ubports.build_profiles: specify bootstrap build profile
+          (026d079)
+        * debian/: adapt packaging to be also buildable on Debian testing
+          (46e4080)
+        * debian/control: add B-D recommended by dh_girepository (1bbf970)
+        * CMakeLists.txt, d/control: build with renamed Mir 1 package
+          (e8d5a9a)
+        * debian/control: makes Libertine optional by build profile (a4c13a1)
+
 2024-01-28 Mike Gabriel
 
-        * Release 0.1.9 (HEAD -> main, tag: 0.1.9)
+        * Release 0.1.9 (d3bc3b7) (tag: 0.1.9)
 
 2023-12-14 Marius Gripsgard
 

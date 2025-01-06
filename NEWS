@@ -1,3 +1,11 @@
+Overview of changes in lomiri-app-launch 0.1.10
+
+  - tests: Switch to FUNC compare to make sure we can get async values.
+  - liblomiri-app-launch: Support cgroups v2 sysfs interface.
+  - cmake/UseGObjectIntrospection.cmake: Fix typelib->gir dependency.
+  - liblomiri-app-launch: fix .pc dependency of mir1client.
+  - CMakeLists.txt: Support building with against Mir1 package.
+
 Overview of changes in lomiri-app-launch 0.1.9
 
   - desktop-hook: handle localized Icon & SymbolicIcon (@peat-psuwit).
