@@ -162,6 +162,7 @@ private:
     /** All of our icon finders based on the path that they're looking
         into */
     std::unordered_map<std::string, std::shared_ptr<IconFinder>> _iconFinders;
+    std::mutex _iconFindersMutex;
 
     /** Path to the OOM Helper */
     std::string oomHelper_;
