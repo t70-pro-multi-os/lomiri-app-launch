@@ -29,6 +29,7 @@
 #include <gio/gio.h>
 #include <json-glib/json-glib.h>
 #include <map>
+#include <mutex>
 #include <unordered_map>
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
