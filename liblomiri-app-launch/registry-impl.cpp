@@ -21,7 +21,6 @@
 #include "application-icon-finder.h"
 #include "application-impl-base.h"
 #include "helper-impl.h"
-#include <mutex>
 #include <regex>
 #include <lomiri/util/GObjectMemory.h>
 #include <lomiri/util/GlibMemory.h>
