@@ -1,3 +1,7 @@
+Overview of changes in lomiri-app-launch 0.1.12
+
+  - jobs-systemd: fix launching app with "unusual" version string.
+
 Overview of changes in lomiri-app-launch 0.1.11
 
   - liblomiri-app-launch/registry-impl.cpp: Fix parallel access to

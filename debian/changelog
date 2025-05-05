@@ -1,3 +1,10 @@
+lomiri-app-launch (0.1.12) unstable; urgency=medium
+
+  * Upstream-provided Debian package for lomiri-app-launch. See upstream
+    ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Mon, 05 May 2025 09:55:01 +0200
+
 lomiri-app-launch (0.1.11) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-app-launch. See upstream

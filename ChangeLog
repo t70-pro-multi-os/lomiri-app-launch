@@ -1,6 +1,29 @@
+2025-05-05 Mike Gabriel
+
+        * Release 0.1.12 (HEAD -> main, tag: 0.1.12)
+
+2025-02-07 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/appid-systemd-unit-name' into
+          'main' (3a0dacb)
+
+2025-02-06 Ratchanan Srirattanamet
+
+        * jobs-systemd: fix launching app with "unusual" version string
+          (98c93bb)
+
+2025-01-28 Mike Gabriel
+
+        * Merge branch 'personal/peat-psuwit/build-with-libertine' into
+          'main' (5dd74d9)
+
+2024-11-20 Ratchanan Srirattanamet
+
+        * debian/: re-enable Libertine support (ca99c6f)
+
 2025-01-13 Mike Gabriel
 
-        * Release 0.1.11 (HEAD -> main, tag: 0.1.11)
+        * Release 0.1.11 (59b299a) (tag: 0.1.11)
 
 2025-01-11 Mike Gabriel
 
