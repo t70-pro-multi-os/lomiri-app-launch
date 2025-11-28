@@ -427,7 +427,7 @@ Desktop::Desktop(const AppID& appid,
            boolFromKeyfileWithFallback<Application::Info::Splash::Show>(keyfile, "X-Lomiri-Splash-Show", "X-Ubuntu-Splash-Show",
                    (flags & DesktopFlags::NO_SPLASH).any() ? false :
                            boolFromKeyfileWithFallback<Application::Info::LomiriLifecycle>(keyfile, "X-Lomiri-Touch", "X-Ubuntu-Touch",
-                           boolFromKeyfile<NoDisplay>(keyfile, "NoDisplay", false).value()).value())})
+                           !boolFromKeyfile<NoDisplay>(keyfile, "NoDisplay", false).value()).value())})
     , _supportedOrientations([keyfile]() {
         Orientations all = {true, true, true, true};
 
