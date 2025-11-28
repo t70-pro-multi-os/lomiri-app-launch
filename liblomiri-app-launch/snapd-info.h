@@ -56,6 +56,8 @@ public:
 
     std::set<AppID> appsForInterface(const std::string &interface) const;
 
+    std::set<AppID> classicSnaps() const;
+
     std::set<std::string> interfacesForAppId(const AppID &appid) const;
 
 private:
