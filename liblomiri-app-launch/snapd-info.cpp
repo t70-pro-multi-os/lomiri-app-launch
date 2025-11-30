@@ -521,7 +521,7 @@ std::set<AppID> Info::classicSnaps() const
                         continue;
                     }
 
-                    if (json_node_get_node_type(app) == JSON_NODE_VALUE)
+                    if (json_node_get_node_type(app) != JSON_NODE_OBJECT)
                     {
                         g_debug("Snap 'apps' element %d is not an object!", j);
                         continue;

@@ -41,8 +41,8 @@ namespace app_impls
 
 /** All the interfaces that use X11 translation layers */
 const std::set<std::string> X11_INTERFACES{"unity7", "x11"};
-/** The interface to indicate direct Mir support */
-const std::string MIR_INTERFACE{"mir"};
+/** The interface to indicate direct Wayland support */
+const std::string WAYLAND_INTERFACE{"wayland"};
 /** The interface to indicate Lomiri lifecycle support */
 const std::string LIFECYCLE_INTERFACE{"lomiri"};
 /** Snappy has more restrictive appnames than everyone else */
@@ -115,7 +115,9 @@ public:
                   }(),
                   snapDir,
                   snapDir,
-                  app_info::DesktopFlags::NONE,
+                  std::get<0>(interfaceInfo).value() ?
+                      app_info::DesktopFlags::NO_SPLASH :
+                      app_info::DesktopFlags::NONE,
                   registry)
         , appId_(appid)
     {
@@ -239,6 +241,14 @@ Snap::InterfaceInfo Snap::findInterfaceInfo(const AppID& appid, const std::share
     if (ifaceset.find(LIFECYCLE_INTERFACE) != ifaceset.end())
     {
         lomiriLifecycle = Application::Info::LomiriLifecycle::from_raw(true);
+    }
+
+    for (const auto& interface : X11_INTERFACES)
+    {
+        if (ifaceset.find(interface) != ifaceset.end() &&
+             ifaceset.find(WAYLAND_INTERFACE) == ifaceset.end()) {
+            xMirEnable = app_info::Desktop::XMirEnable::from_raw(true);
+        }
     }
 
     return std::make_tuple(xMirEnable, lomiriLifecycle);

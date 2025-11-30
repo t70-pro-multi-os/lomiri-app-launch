@@ -36,8 +36,6 @@ namespace app_store
 
 /** All the interfaces that we run XMir for by default */
 const std::set<std::string> X11_INTERFACES{"unity7", "x11"};
-/** The interface to indicate direct Mir support */
-const std::string MIR_INTERFACE{"mir"};
 /** The interface to indicate direct Wayland support */
 const std::string WAYLAND_INTERFACE{"wayland"};
 /** The interface to indicate Lomiri lifecycle support */
@@ -226,13 +224,12 @@ std::list<std::shared_ptr<Application>> Snap::list()
         }
     };
 
-    addAppsForInterface(MIR_INTERFACE, app_info::Desktop::XMirEnable::from_raw(false));
     addAppsForInterface(WAYLAND_INTERFACE, app_info::Desktop::XMirEnable::from_raw(false));
 
     /* If an app has both, this will get rejected */
     for (const auto& interface : X11_INTERFACES)
     {
-        addAppsForInterface(interface, app_info::Desktop::XMirEnable::from_raw(false));
+        addAppsForInterface(interface, app_info::Desktop::XMirEnable::from_raw(true));
     }
 
     /* Handle classic desktop snaps */
