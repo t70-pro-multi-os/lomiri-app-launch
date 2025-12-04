@@ -115,6 +115,7 @@ public:
                   }(),
                   snapDir,
                   snapDir,
+                  // Use xMirEnable to determine whether to show splash screen or not
                   std::get<0>(interfaceInfo).value() ?
                       app_info::DesktopFlags::NO_SPLASH :
                       app_info::DesktopFlags::NONE,
@@ -245,8 +246,8 @@ Snap::InterfaceInfo Snap::findInterfaceInfo(const AppID& appid, const std::share
 
     for (const auto& interface : X11_INTERFACES)
     {
-        if (ifaceset.find(interface) != ifaceset.end() &&
-             ifaceset.find(WAYLAND_INTERFACE) == ifaceset.end()) {
+        if (ifaceset.find(WAYLAND_INTERFACE) == ifaceset.end() &&
+             ifaceset.find(interface) != ifaceset.end()) {
             xMirEnable = app_info::Desktop::XMirEnable::from_raw(true);
         }
     }
