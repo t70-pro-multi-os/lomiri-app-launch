@@ -219,7 +219,7 @@ std::shared_ptr<JsonNode> Info::snapdJson(const std::string &endpoint) const
     /* Overridable timeout */
     if (g_getenv("LOMIRI_APP_LAUNCH_DISABLE_SNAPD_TIMEOUT") == nullptr)
     {
-        curl_easy_setopt(curl, CURLOPT_TIMEOUT_MS, 100L);
+        curl_easy_setopt(curl, CURLOPT_TIMEOUT_MS, 1000L);
     }
 
     /* Run the actual request (blocking) */
@@ -421,6 +421,141 @@ std::set<AppID> Info::appsForInterface(const std::string &in_interface) const
     catch (std::runtime_error &e)
     {
         g_warning("Unable to get interface information: %s", e.what());
+    }
+
+    return appids;
+}
+
+/** Gets all the apps of all installed classic snaps.
+*/
+std::set<AppID> Info::classicSnaps() const
+{
+    std::set<AppID> appids;
+
+    if (!snapdExists)
+    {
+        return appids;
+    }
+
+    try
+    {
+        auto snapnode = snapdJson("/v2/snaps");
+        if (snapnode == nullptr)
+        {
+            throw std::runtime_error("Results returned by snapd were not a valid JSON object");
+        }
+
+        if (json_node_get_node_type(snapnode.get()) != JSON_NODE_ARRAY)
+        {
+            throw std::runtime_error{"Result returned by snapd wasn't an array"};
+        }
+
+        auto snaparray = json_node_get_array(snapnode.get());
+        for (unsigned int i = 0; i < json_array_get_length(snaparray); i++)
+        {
+            try {
+                auto snap = json_array_get_object_element(snaparray, i);
+                if (!snap)
+                {
+                    throw std::runtime_error("Failed to get snap object from array");
+                }
+
+                for (const auto &member : {"name", "apps", "revision", "confinement"})
+                {
+                    if (!json_object_has_member(snap, member))
+                    {
+                        throw std::runtime_error("Snap JSON didn't have a '" + std::string(member) + "'");
+                    }
+                }
+
+                auto snapnameNode = json_object_get_member(snap, "name");
+                if (json_node_get_node_type(snapnameNode) != JSON_NODE_VALUE)
+                {
+                    throw std::runtime_error{"Snap 'name' is an object!"};
+                }
+
+                if (json_node_get_value_type(snapnameNode) != G_TYPE_STRING)
+                {
+                    throw std::runtime_error{"Snap 'name' is not a string!"};
+                }
+
+                std::string snapname = json_object_get_string_member(snap, "name");
+
+                auto confinementNode = json_object_get_member(snap, "confinement");
+                if (json_node_get_node_type(confinementNode) != JSON_NODE_VALUE)
+                {
+                    throw std::runtime_error{"Snap '" + snapname + "' 'confinement' is an object!"};
+                }
+
+                if (json_node_get_value_type(confinementNode) != G_TYPE_STRING)
+                {
+                    throw std::runtime_error{"Snap '" + snapname + "' 'confinement' is not a string!"};
+                }
+
+                std::string confinement = json_object_get_string_member(snap, "confinement");
+                if (confinement != "classic")
+                {
+                    throw std::runtime_error{"Snap '" + snapname + "' is not a classic snap!"};
+                }
+
+                auto revisionNode = json_object_get_member(snap, "revision");
+                if (json_node_get_node_type(revisionNode) != JSON_NODE_VALUE)
+                {
+                    throw std::runtime_error{"Snap '" + snapname + "' 'revision' is an object!"};
+                }
+
+                if (json_node_get_value_type(revisionNode) != G_TYPE_STRING)
+                {
+                    throw std::runtime_error{"Snap '" + snapname + "' 'revision' is not a string!"};
+                }
+
+                std::string revision = json_node_get_string(revisionNode);
+
+                auto apps = json_object_get_array_member(snap, "apps");
+                for (unsigned int j = 0; apps != nullptr && j < json_array_get_length(apps); j++)
+                {
+                    auto app = json_array_get_element(apps, j);
+                    if (!app)
+                    {
+                        g_debug("Snap 'apps' element %d is NULL!", j);
+                        continue;
+                    }
+
+                    if (json_node_get_node_type(app) != JSON_NODE_OBJECT)
+                    {
+                        g_debug("Snap 'apps' element %d is not an object!", j);
+                        continue;
+                    }
+
+                    auto nameNode = json_object_get_member(json_node_get_object(app), "name");
+                    if (json_node_get_node_type(nameNode) != JSON_NODE_VALUE)
+                    {
+                        g_debug("App %d 'name' is an object!", j);
+                        continue;
+                    }
+
+                    if (json_node_get_value_type(nameNode) != G_TYPE_STRING)
+                    {
+                        g_debug("App %d 'name' is not a string!", j);
+                        continue;
+                    }
+
+                    std::string appname = json_node_get_string(nameNode);
+
+                    appids.emplace(AppID(AppID::Package::from_raw(snapname),   /* package */
+                                         AppID::AppName::from_raw(appname),    /* appname */
+                                         AppID::Version::from_raw(revision))); /* version */
+                }
+            }
+            catch (std::runtime_error& e)
+            {
+                g_debug("Ignoring snap: %s", e.what());
+            }
+        }
+    }
+    catch (std::runtime_error& e)
+    {
+        g_warning("Unable to get classic snaps: %s", e.what());
     }
 
     return appids;

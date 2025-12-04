@@ -36,8 +36,8 @@ namespace app_store
 
 /** All the interfaces that we run XMir for by default */
 const std::set<std::string> X11_INTERFACES{"unity7", "x11"};
-/** The interface to indicate direct Mir support */
-const std::string MIR_INTERFACE{"mir"};
+/** The interface to indicate direct Wayland support */
+const std::string WAYLAND_INTERFACE{"wayland"};
 /** The interface to indicate Lomiri lifecycle support */
 const std::string LIFECYCLE_INTERFACE{"lomiri"};
 /** Snappy has more restrictive appnames than everyone else */
@@ -224,12 +224,31 @@ std::list<std::shared_ptr<Application>> Snap::list()
         }
     };
 
-    addAppsForInterface(MIR_INTERFACE, app_info::Desktop::XMirEnable::from_raw(false));
+    addAppsForInterface(WAYLAND_INTERFACE, app_info::Desktop::XMirEnable::from_raw(false));
 
     /* If an app has both, this will get rejected */
     for (const auto& interface : X11_INTERFACES)
     {
-        addAppsForInterface(interface, app_info::Desktop::XMirEnable::from_raw(false));
+        addAppsForInterface(interface, app_info::Desktop::XMirEnable::from_raw(true));
+    }
+
+    /* Handle classic desktop snaps */
+    for (const auto& id : reg->snapdInfo.classicSnaps())
+    {
+        auto interfaceInfo = std::make_tuple(
+            app_info::Desktop::XMirEnable::from_raw(false),
+            Application::Info::LomiriLifecycle::from_raw(false)
+        );
+
+        try
+        {
+            auto app = std::make_shared<app_impls::Snap>(id, reg, interfaceInfo);
+            apps.emplace(app);
+        }
+        catch (std::runtime_error& e)
+        {
+            g_debug("Unable to make Snap object for '%s': %s", std::string(id).c_str(), e.what());
+        }
     }
 
     return std::list<std::shared_ptr<Application>>(apps.begin(), apps.end());

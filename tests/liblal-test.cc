@@ -236,7 +236,7 @@ protected:
 static std::pair<std::string, std::string> interfaces{
     "GET /v2/interfaces HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
     SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(SnapdMock::interfacesJson(
-        {{"lomiri", "lomiri-package", {"foo", "single"}}, {"mir", "lomiri-package", {"foo"}}})))};
+        {{"lomiri", "lomiri-package", {"foo", "single"}}, {"wayland", "lomiri-package", {"foo"}}})))};
 static std::pair<std::string, std::string> u8Package{
     "GET /v2/snaps/lomiri-package HTTP/1.1\r\nHost: snapd\r\nAccept: */*\r\n\r\n",
     SnapdMock::httpJsonResponse(SnapdMock::snapdOkay(SnapdMock::packageJson(
