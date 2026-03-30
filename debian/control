@@ -28,7 +28,7 @@ Build-Depends: abi-compliance-checker,
                libzeitgeist-2.0-dev,
                gobject-introspection,
                python3-dbusmock,
-               systemd,
+               systemd-dev,
 Standards-Version: 4.5.0
 Rules-Requires-Root: no
 Homepage: http://gitlab.com/ubports/core/lomiri-app-launch
