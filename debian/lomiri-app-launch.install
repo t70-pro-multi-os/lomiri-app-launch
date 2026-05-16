@@ -1,2 +1,2 @@
 usr/libexec/lomiri-app-launch/*
-usr/lib/systemd/user
+usr/lib/systemd/user/lal-application-end.target
