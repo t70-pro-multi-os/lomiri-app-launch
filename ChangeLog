@@ -1,6 +1,39 @@
+2026-06-19 Mike Gabriel
+
+        * Release 0.2.0 (HEAD -> main, tag: 0.2.0)
+
+2026-03-31 Marius Gripsgard
+
+        * Merge branch 'mariogrip-main-patch-22316' into 'main' (c40aaee)
+
+2026-03-30 Marius Gripsgard
+
+        * debian: migrate to systemd-dev (d1e161e)
+
+2026-03-29 Marius Gripsgard
+
+        * debian: Use libclick-dev instead of libclick-0.4-dev (ae645d9)
+
+2025-12-04 Alfred Neumayer
+
+        * Merge branch 'personal/fredldotme/classic-snaps' into 'main'
+          (f4b7c63)
+        * lib: Address review comments (de611cc)
+
+2025-11-30 Alfred Neumayer
+
+        * lib & tests: Replace "mir" interface with "wayland", hide x11
+          splash screens (4c9460d)
+
+2025-11-28 Alfred Neumayer
+
+        * lib & tests: Fix showing the splash screen in the "NoDisplay" case
+          (a378351)
+        * lib: List all installed classic snaps with desktop apps (34bfe1c)
+
 2025-05-05 Mike Gabriel
 
-        * Release 0.1.12 (HEAD -> main, tag: 0.1.12)
+        * Release 0.1.12 (ca7670c) (tag: 0.1.12)
 
 2025-02-07 Mike Gabriel
 

@@ -1,3 +1,11 @@
+Overview of changes in lomiri-app-launch 0.2.0
+
+  - lib: Address review comments.
+  - lib & tests: Replace "mir" interface with "wayland", hide x11
+    splash screens.
+  - lib & tests: Fix showing the splash screen in the "NoDisplay" case.
+  - lib: List all installed classic snaps with desktop apps.
+
 Overview of changes in lomiri-app-launch 0.1.12
 
   - jobs-systemd: fix launching app with "unusual" version string.
