@@ -78,7 +78,7 @@ get_params (char * readbuf, char ** exectool)
 	/* Build Socket Name */
 	srand(time(NULL));
 	char socketname[SOCKETNAME_SIZE] = {0};
-	snprintf(socketname, sizeof(socketname), "/ual-helper-%08X", rand());
+	snprintf(socketname, sizeof(socketname), "/lal-helper-%08X", rand());
 
 	/* Setup abstract socket */
 	int socketfd = socket(AF_UNIX, SOCK_STREAM, 0);
