@@ -47,7 +47,7 @@ class Registry;
     In order to setup a untrusted helper the trusted helper needs to
     install a small executable that gives the equivallent of a Desktop
     Exec string to the system. This is done by installing the executable
-    in the ``/usr/lib/$(arch)/lomiri-app-launch/$(helper type)/exec-tool``.
+    in the ``/usr/libexec/lomiri-app-launch/$(helper type)/exec-tool``.
     A simple example can be seen in [URL Dispatcher's URL Overlay
    helper](http://bazaar.launchpad.net/~indicator-applet-developers/url-dispatcher/trunk.15.10/view/head:/service/url-overlay.c).
     It is important to note that the helper will be confined with the apparmor
