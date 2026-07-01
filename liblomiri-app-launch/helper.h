@@ -49,7 +49,7 @@ class Registry;
     Exec string to the system. This is done by installing the executable
     in the ``/usr/libexec/lomiri-app-launch/$(helper type)/exec-tool``.
     A simple example can be seen in [URL Dispatcher's URL Overlay
-   helper](http://bazaar.launchpad.net/~indicator-applet-developers/url-dispatcher/trunk.15.10/view/head:/service/url-overlay.c).
+    helper](https://gitlab.com/ubports/development/core/lomiri-url-dispatcher/-/tree/main/service/url-overlay).
     It is important to note that the helper will be confined with the apparmor
     profile associated with the AppID that is being used. For Click based
     applications this means that an untrusted helper should be its own
