@@ -1,2 +1,2 @@
-usr/lib/*/lomiri-app-launch/*
+usr/libexec/lomiri-app-launch/*
 usr/lib/systemd/user

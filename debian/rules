@@ -44,12 +44,6 @@ override_dh_click:
 override_dh_missing:
 	dh_missing --fail-missing
 
-override_dh_installdeb:
-	sed -e"s/#MULTIARCH#/$(DEB_HOST_MULTIARCH)/g" \
-		debian/lomiri-app-launch.postinst.in \
-		> debian/lomiri-app-launch.postinst
-	dh_installdeb
-
 # FIXME: see above.
 SUBST_VAR = $(shell \
 	dpkg-vendor --derives-from Ubuntu \
