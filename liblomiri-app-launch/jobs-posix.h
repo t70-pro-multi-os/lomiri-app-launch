@@ -129,7 +129,7 @@ private:
     static std::string findEnv(const std::string& value, std::list<std::pair<std::string, std::string>>& env);
     static void removeEnv(const std::string& value, std::list<std::pair<std::string, std::string>>& env);
     static void copyEnv(const std::string& envname, std::list<std::pair<std::string, std::string>>& env);
-    static void copyEnvByPrefix(const std::string& prefix, std::list<std::pair<std::string, std::string>>& env);
+    static void copyAllEnv(std::list<std::pair<std::string, std::string>>& env);
     static int envSize(std::list<std::pair<std::string, std::string>>& env);
 
     static std::vector<std::string> parseExec(std::list<std::pair<std::string, std::string>>& env);

@@ -140,16 +140,13 @@ void POSIX::copyEnv(const std::string& envname, std::list<std::pair<std::string,
     }
 }
 
-void POSIX::copyEnvByPrefix(const std::string& prefix, std::list<std::pair<std::string, std::string>>& env)
+void POSIX::copyAllEnv(std::list<std::pair<std::string, std::string>>& env)
 {
     for (unsigned int i = 0; environ[i] != nullptr; i++)
     {
-        if (g_str_has_prefix(environ[i], prefix.c_str()))
-        {
-            std::string envname = environ[i];
-            envname.erase(envname.find('='));
-            copyEnv(envname, env);
-        }
+        std::string envname = environ[i];
+        envname.erase(envname.find('='));
+        copyEnv(envname, env);
     }
 }
 
@@ -198,24 +195,12 @@ std::shared_ptr<Application::Instance> POSIX::launch(
         env.emplace_back(std::make_pair("APP_ID", appIdStr));                           /* Application ID */
         env.emplace_back(std::make_pair("APP_LAUNCHER_PID", std::to_string(getpid()))); /* Who we are, for bugs */
 
-        copyEnv("DISPLAY", env);
+        /* Base environment from the shell. */
+        copyAllEnv(env);
 
-        for (const auto& prefix : {"DBUS_", "MIR_", "LOMIRI_APP_LAUNCH_"})
-        {
-            copyEnvByPrefix(prefix, env);
-        }
-
-        /* If we're in deb mode and launching legacy apps, they're gonna need
-         * more context, they really have no other way to get it. */
-        if (g_getenv("SNAP") == nullptr && appId.package.value().empty())
-        {
-            copyEnvByPrefix("QT_", env);
-            copyEnvByPrefix("XDG_", env);
-
-            /* If we're in Lomiri we don't want to pass it's platform, we want
-             * an application platform. */
-            removeEnv("QT_QPA_PLATFORM", env);
-        }
+        /* If we're in Lomiri we don't want to pass it's platform, we want
+         * an application platform. */
+        removeEnv("QT_QPA_PLATFORM", env);
 
         /* Mir socket if we don't have one in our env */
         if (findEnv("MIR_SOCKET", env).empty())
