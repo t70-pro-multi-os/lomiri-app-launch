@@ -232,6 +232,8 @@ std::shared_ptr<Application::Instance> POSIX::launch(
             return nullptr;
         }
 
+        auto workdir = findEnv("APP_DIR", env);
+
         /* Clean up env before shipping it */
         for (const auto& rmenv :
              {"APP_DIR", "APP_URIS", "APP_EXEC", "APP_EXEC_POLICY", "APP_LAUNCHER_PID",
@@ -259,6 +261,7 @@ std::shared_ptr<Application::Instance> POSIX::launch(
 
         g_debug("PREPARING ENVP...");
         std::vector<std::string> envp_str;
+        envp_str.reserve(env.size());
         std::vector<char*> envp;
         for(auto loop = env.begin(); loop != env.end(); ++loop)
         {
@@ -271,15 +274,22 @@ std::shared_ptr<Application::Instance> POSIX::launch(
         }
         envp.push_back(NULL);
 
+        if (!workdir.empty())
+        {
+            g_debug("Working directory: %s", workdir.c_str());
+        }
+
         pid_t child_pid = fork();
         if(child_pid == 0) {
-            /* Call the job start function */
-            g_debug("argv[0]: %s", argv[0]);
+            if (!workdir.empty() && chdir(workdir.c_str()) != 0)
+                _exit(127);
             execvpe(argv[0], &argv[0], &envp[0]);
-
-            g_debug("execvpe failed from child.");
-            g_debug("errno: %d", errno);
-            g_debug("errmsg: %s", strerror(errno));
+            _exit(127);
+        }
+        if (child_pid < 0)
+        {
+            g_warning("Unable to fork process: %s", strerror(errno));
+            return nullptr;
         }
         g_debug("child_pid: %d", child_pid);
         launchedpids.emplace_back(child_pid);
