@@ -102,12 +102,6 @@ void POSIX::stop()
 namespace manager
 {
 
-// static const char* SYSTEMD_DBUS_ADDRESS{"org.freedesktop.systemd1"};
-// static const char* SYSTEMD_DBUS_IFACE_MANAGER{"org.freedesktop.systemd1.Manager"};
-// static const char* SYSTEMD_DBUS_PATH_MANAGER{"/org/freedesktop/systemd1"};
-// static const char * SYSTEMD_DBUS_IFACE_UNIT{"org.freedesktop.systemd1.Unit"};
-// static const char* SYSTEMD_DBUS_IFACE_SERVICE{"org.freedesktop.systemd1.Service"};
-
 POSIX::POSIX(const std::shared_ptr<Registry::Impl>& registry)
     : Base(registry)
 {
@@ -166,7 +160,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
 
     auto reg = getReg();
     return reg->thread.executeOnThread<std::shared_ptr<instance::POSIX>>([&]() -> std::shared_ptr<instance::POSIX> {
-        auto manager = std::dynamic_pointer_cast<manager::POSIX>(reg->jobs());
         std::string appIdStr{appId};
         g_debug("Initializing params for an new instance::POSIX for: %s", appIdStr.c_str());
 
@@ -192,8 +185,7 @@ std::shared_ptr<Application::Instance> POSIX::launch(
         /* Build up our environment */
         auto env = getenv();
 
-        env.emplace_back(std::make_pair("APP_ID", appIdStr));                           /* Application ID */
-        env.emplace_back(std::make_pair("APP_LAUNCHER_PID", std::to_string(getpid()))); /* Who we are, for bugs */
+        env.emplace_back(std::make_pair("APP_ID", appIdStr)); /* Application ID */
 
         /* Base environment from the shell. */
         copyAllEnv(env);
@@ -201,12 +193,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
         /* If we're in Lomiri we don't want to pass it's platform, we want
          * an application platform. */
         removeEnv("QT_QPA_PLATFORM", env);
-
-        /* Mir socket if we don't have one in our env */
-        if (findEnv("MIR_SOCKET", env).empty())
-        {
-            env.emplace_back(std::make_pair("MIR_SOCKET", g_get_user_runtime_dir() + std::string{"/mir_socket"}));
-        }
 
         if (!urls.empty())
         {
@@ -237,11 +223,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
             env.emplace_back(std::make_pair("APP_URIS", urlstring));
         }
 
-        if (mode == launchMode::TEST)
-        {
-            env.emplace_back(std::make_pair("QT_LOAD_TESTABILITY", "1"));
-        }
-
         /* ExecStart */
         auto commands = parseExec(env);
         if (commands.empty())
@@ -251,15 +232,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
             return nullptr;
         }
 
-        /* Working Directory */
-        if (!findEnv("APP_DIR", env).empty())
-        {
-//             g_variant_builder_open(&builder, G_VARIANT_TYPE_TUPLE);
-//             g_variant_builder_add_value(&builder, g_variant_new_string("WorkingDirectory"));
-//             g_variant_builder_open(&builder, G_VARIANT_TYPE_VARIANT);
-//             g_variant_builder_add_value(&builder, g_variant_new_string(findEnv("APP_DIR", env).c_str()));
-        }
-
         /* Clean up env before shipping it */
         for (const auto& rmenv :
              {"APP_DIR", "APP_URIS", "APP_EXEC", "APP_EXEC_POLICY", "APP_LAUNCHER_PID",
@@ -267,19 +239,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
               "LOMIRI_APP_LAUNCH_OOM_HELPER", "LOMIRI_APP_LAUNCH_LEGACY_ROOT"})
         {
             removeEnv(rmenv, env);
-        }
-
-        g_debug("Environment length: %d", envSize(env));
-
-        /* Environment */
-        for (const auto& envvar : env)
-        {
-            if (!envvar.first.empty() && !envvar.second.empty())
-            {
-//                 g_variant_builder_add_value(&builder, g_variant_new_take_string(g_strdup_printf(
-//                                                           "%s=%s", envvar.first.c_str(), envvar.second.c_str())));
-                // g_debug("Setting environment: %s=%s", envvar.first.c_str(), envvar.second.c_str());
-            }
         }
 
         auto retval = std::make_shared<instance::POSIX>(appId, job, instance, urls, reg);
@@ -311,11 +270,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
             envp.push_back(&envp_str.back()[0]);
         }
         envp.push_back(NULL);
-
-        std::cout << "printing members of envp:" << std::endl;
-        for(char* n : envp) {
-            std::cout << n << std::endl;
-        }
 
         pid_t child_pid = fork();
         if(child_pid == 0) {
@@ -430,22 +384,6 @@ void POSIX::removeEnv(const std::string& value, std::list<std::pair<std::string,
     {
         env.erase(entry);
     }
-}
-
-int POSIX::envSize(std::list<std::pair<std::string, std::string>>& env)
-{
-    int len = std::string{"Environment="}.length();
-
-    for (const auto& entry : env)
-    {
-        len += 3; /* two quotes, one space */
-        len += entry.first.length();
-        len += entry.second.length();
-    }
-
-    len -= 1; /* We account for a space each time but the first doesn't have */
-
-    return len;
 }
 
 std::vector<std::string> POSIX::parseExec(std::list<std::pair<std::string, std::string>>& env)

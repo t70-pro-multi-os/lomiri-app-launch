@@ -70,72 +70,18 @@ public:
     void stopUnit(const AppID& appId, const std::string& job, const std::string& instance);
 
 private:
-
     std::vector<pid_t> launchedpids;
-//     std::string cgroup_root_;
-//
-//     /** Connection to the User DBus bus */
-//     std::shared_ptr<GDBusConnection> userbus_;
-//     /** Setup the bus and all the details in it */
-//     void setupUserbus(const std::shared_ptr<Registry::Impl>& reg);
-//
+
     core::Signal<const std::string&, const std::string&, const std::string&> sig_jobStarted;
     core::Signal<const std::string&, const std::string&, const std::string&> sig_jobStopped;
     core::Signal<const std::string&, const std::string&, const std::string&, Registry::FailureType> sig_jobFailed;
-//
-//     ManagedDBusSignalConnection handle_unitNew;     /**< GDBus signal watcher handle for the unit new signal */
-//     ManagedDBusSignalConnection handle_unitRemoved; /**< GDBus signal watcher handle for the unit removed signal */
-//     ManagedDBusSignalConnection handle_appFailed;   /**< GDBus signal watcher handle for app failed signal */
-//
-//     bool noResetUnits_{false}; /**< Debug flag to avoid resetting the systemd units */
-//
-//     std::once_flag
-//         flag_appFailed; /**< Variable to track to see if signal handlers are installed for application failed */
-//
-//     struct UnitInfo
-//     {
-//         std::string appid;
-//         std::string job;
-//         std::string inst;
-//
-//         bool operator<(const UnitInfo& b) const
-//         {
-//             if (job != b.job)
-//                 return job < b.job;
-//
-//             if (appid != b.appid)
-//                 return appid < b.appid;
-//
-//             return inst < b.inst;
-//         }
-//     };
-//
-//     void getInitialUnits(const std::shared_ptr<GDBusConnection>& bus, const std::shared_ptr<GCancellable>& cancel);
-//
-//     struct UnitData
-//     {
-//         std::string jobpath;
-//         std::string unitpath;
-//     };
-//
-//     std::map<UnitInfo, std::shared_ptr<UnitData>> unitPaths;
-//     UnitInfo parseUnit(const std::string& unit) const;
-//     std::string unitName(const UnitInfo& info) const;
-//     std::string unitPath(const UnitInfo& info);
-//
-//     UnitInfo unitNew(const std::string& name, const std::string& path, const std::shared_ptr<GDBusConnection>& bus);
-//     void unitRemoved(const std::string& name, const std::string& path);
-//
+
     static std::string findEnv(const std::string& value, std::list<std::pair<std::string, std::string>>& env);
     static void removeEnv(const std::string& value, std::list<std::pair<std::string, std::string>>& env);
     static void copyEnv(const std::string& envname, std::list<std::pair<std::string, std::string>>& env);
     static void copyAllEnv(std::list<std::pair<std::string, std::string>>& env);
-    static int envSize(std::list<std::pair<std::string, std::string>>& env);
 
     static std::vector<std::string> parseExec(std::list<std::pair<std::string, std::string>>& env);
-//     static void application_start_cb(GObject* obj, GAsyncResult* res, gpointer user_data);
-//
-//     void resetUnit(const UnitInfo& info);
 };
 
 }  // namespace manager
