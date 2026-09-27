@@ -1,4 +1,4 @@
+usr/include/*
 usr/lib/*/liblomiri-app-launch.so
 usr/lib/*/pkgconfig/*
-usr/include/*
 usr/share/gir-1.0/*

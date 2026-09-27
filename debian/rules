@@ -4,61 +4,38 @@
 # Get full logs in tests
 export G_MESSAGES_DEBUG=all
 
-# Ensure tests fail with criticals
-#export G_DEBUG=fatal_criticals
-
-# Uncomment this to turn on verbose mode.
-#export DH_VERBOSE=1
-export DPKG_GENSYMBOLS_CHECK_LEVEL=4
-
-include /usr/share/dpkg/architecture.mk
-
-include /usr/share/dpkg/buildflags.mk
-# see FEATURE AREAS in dpkg-buildflags(1)
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
-export QT_SELECT := 5
+# Ubuntu Touch builds use 3.0 (native) packaging, built on Ubuntu
+SOURCE_FORMAT = $(shell dpkg-source --print-format . | tr -d "3.0() ")
+DPKG_VENDOR = $(shell dpkg-vendor --query vendor)
 
-undefine DBUS_SESSION_BUS_ADDRESS
-undefine DBUS_SYSTEM_BUS_ADDRESS
-
-# Add migrations add-on when build on Ubuntu where the original name is available.
-DH_MIGRATIONS = $(shell dpkg-vendor --derives-from Ubuntu && echo "--with migrations")
+UBUNTU_TOUCH = OFF
+ifeq ($(DPKG_VENDOR),Ubuntu)
+ifeq ($(SOURCE_FORMAT),native)
+ UBUNTU_TOUCH = ON
+endif
+endif
 
 %:
-	dh $@ --with click,gir $(DH_MIGRATIONS)
-
-# FIXME: This should say `--derives-from UBports`, but we haven't got time to
-# make a dpkg vendor entry yet.
-ENABLE_MIRCLIENT = $(shell \
-	dpkg-vendor --derives-from Ubuntu \
-		&& echo '-DENABLE_MIRCLIENT=ON' \
-		|| echo '-DENABLE_MIRCLIENT=OFF')
+	dh $@ --with click
 
 override_dh_auto_configure:
-	dh_auto_configure -- $(ENABLE_MIRCLIENT)
+	dh_auto_configure -- \
+		-DENABLE_MIRCLIENT=$(UBUNTU_TOUCH) \
+		-DENABLE_COVERAGE=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON) \
+		-DENABLE_TESTS=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON)
 
 override_dh_click:
 	dh_click --name lomiri-app-launch-desktop
 
-override_dh_missing:
-	dh_missing --fail-missing
-
-# FIXME: see above.
-SUBST_VAR = $(shell \
-	dpkg-vendor --derives-from Ubuntu \
-		&& echo '-Vlibmir1client-dev=libmir1client-dev (>= 0.5)' \
-		|| echo '-Vlibmir1client-dev=')
-
 override_dh_gencontrol:
-	dh_gencontrol -- "$(SUBST_VAR)"
+ifeq ($(UBUNTU_TOUCH),ON)
+	dh_gencontrol -- '-Vlibmir1client-dev=libmir1client-dev (>= 0.5)' \
+		'-Vlibertine-xmir-tools=libertine-xmir-tools [amd64 armhf arm64 i386]'
+else
+	dh_gencontrol
+endif
 
-override_dh_auto_test:
-	mkdir -p $(CURDIR)/debian/test-home/.local/share/
-	export HOME=$(CURDIR)/debian/test-home \
-	    && export XDG_DATA_HOME=$(CURDIR)/debian/test-home/.local/share \
-	    && dh_auto_test --no-parallel
-
-override_dh_clean:
-	rm -Rfv $(CURDIR)/debian/test-home/
-	dh_clean
+get-orig-source:
+	uscan --noconf --force-download --rename --download-current-version --destdir=..

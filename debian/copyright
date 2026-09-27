@@ -1,10 +1,11 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://gitlab.com/ubports/development/core/lomiri-app-launch
 Upstream-Name: lomiri-app-launch
-Upstream-Contact: Marius Grispgard <me@mariogrip.com>
-Source: https://gitlab.com/ubports/core/lomiri-app-launch
 
 Files: liblomiri-app-launch/app-store-base.cpp
  liblomiri-app-launch/app-store-base.h
+ liblomiri-app-launch/app-store-click.cpp
+ liblomiri-app-launch/app-store-click.h
  liblomiri-app-launch/app-store-legacy.cpp
  liblomiri-app-launch/app-store-legacy.h
  liblomiri-app-launch/app-store-libertine.cpp
@@ -16,13 +17,14 @@ Files: liblomiri-app-launch/app-store-base.cpp
  liblomiri-app-launch/application-icon-finder.h
  liblomiri-app-launch/application-impl-base.cpp
  liblomiri-app-launch/application-impl-base.h
+ liblomiri-app-launch/application-impl-click.cpp
+ liblomiri-app-launch/application-impl-click.h
  liblomiri-app-launch/application-impl-legacy.cpp
  liblomiri-app-launch/application-impl-legacy.h
  liblomiri-app-launch/application-impl-libertine.cpp
  liblomiri-app-launch/application-impl-libertine.h
  liblomiri-app-launch/application-impl-snap.cpp
  liblomiri-app-launch/application-impl-snap.h
- liblomiri-app-launch/application-info-desktop.cpp
  liblomiri-app-launch/application-info-desktop.h
  liblomiri-app-launch/application.cpp
  liblomiri-app-launch/application.h
@@ -60,7 +62,6 @@ Files: liblomiri-app-launch/app-store-base.cpp
  liblomiri-app-launch/utils.h
  tests/app-store-legacy.cpp
  tests/application-icon-finder.cpp
- tests/application-info-desktop.cpp
  tests/data-spew.c
  tests/eventually-fixture.h
  tests/helper-handshake-test.cc
@@ -69,8 +70,8 @@ Files: liblomiri-app-launch/app-store-base.cpp
  tests/jobs-base-test.cpp
  tests/jobs-systemd.cpp
  tests/libertine-service.h
- tests/libual-cpp-test.cc
- tests/libual-test.cc
+ tests/liblal-cpp-test.cc
+ tests/liblal-test.cc
  tests/list-apps.cpp
  tests/lomiri-app-launch-mock.c
  tests/lomiri-app-launch-mock.h
@@ -95,6 +96,7 @@ Files: liblomiri-app-launch/app-store-base.cpp
  tools/lomiri-helper-list.cpp
  tools/lomiri-helper-start.cpp
  tools/lomiri-helper-stop.cpp
+ utils/desktop-hook.c
  utils/oom-adjust-setuid-helper.c
  utils/socket-demangler.c
  utils/systemd-helper-helper.c
@@ -106,17 +108,21 @@ Copyright: 2013, Canonical Ltd.
   2017, Canonical Ltd.
 License: GPL-3
 
-Files: .gitignore
- CMakeLists.txt
- Jenkinsfile
+Files: CMakeLists.txt
+ NEWS
+ AUTHORS
+ .gitignore
  _clang-format
  cmake/ListOperations.cmake
  cmake/UseConstantBuilder.cmake
  cmake/UseGdbusCodegen.cmake
  cmake/UseGlibGeneration.cmake
  cmake/UseLttngGenTp.cmake
+ data/CMakeLists.txt
  data/com.lomiri.LomiriAppLaunch.SocketDemangler.xml
  data/com.lomiri.LomiriAppLaunch.xml
+ data/lal-application-end.target
+ data/lomiri-app-launch-desktop.click-hook.in
  docs/Doxyfile
  docs/Makefile
  docs/index.rst
@@ -126,6 +132,7 @@ Files: .gitignore
  liblomiri-app-launch/abi-check/build.xml.in
  liblomiri-app-launch/abi-check/check-abi.sh.in
  liblomiri-app-launch/abi-check/installed.xml.in
+ liblomiri-app-launch/config.h.in
  liblomiri-app-launch/liblomiri-app-launch.map
  liblomiri-app-launch/lomiri-app-launch-trace.tp
  liblomiri-app-launch/lomiri-app-launch.pc.in
@@ -144,25 +151,27 @@ Files: .gitignore
  tests/applications/single.desktop
  tests/applications/terminal.desktop
  tests/applications/xmir.desktop
- tests/applications/xmir.png
- tests/data/home/test/.local/share/icons/hicolor/32x32/apps/steam_123456.png
- tests/data/usr/share/icons/app5.png
- tests/data/usr/share/icons/Humanity/16x16/apps/gedit.png
+ tests/click-app-dir/.click/info/chatter.robert-ancell.manifest
+ tests/click-app-dir/.click/info/com.test.bad-version.manifest
+ tests/click-app-dir/.click/info/com.test.good.manifest
+ tests/click-app-dir/.click/info/com.test.mir.manifest
+ tests/click-app-dir/.click/info/com.test.multiple.manifest
+ tests/click-app-dir/.click/info/com.test.no-app.manifest
+ tests/click-app-dir/.click/info/com.test.no-hooks.manifest
+ tests/click-app-dir/.click/info/com.test.no-json.manifest
+ tests/click-app-dir/.click/info/com.test.no-object.manifest
+ tests/click-app-dir/.click/info/com.test.no-version.manifest
+ tests/click-app-dir/application.desktop
+ tests/click-app-dir/chatter.desktop
+ tests/click-app-dir/noxmir.desktop
+ tests/click-app-dir/xmir.desktop
+ tests/click-db-dir/test.conf.in
+ tests/click-desktop-hook-db/test.conf.in
+ tests/click-root-dir/com.test.good/1.2.4/.click/info/com.test.good.manifest
+ tests/click-root-dir/com.test.good/1.2.5/.click/info/com.test.good.manifest
  tests/data/usr/share/icons/Humanity/index.theme
- tests/data/usr/share/icons/hicolor/16x16/actions/app.png
- tests/data/usr/share/icons/hicolor/16x16/apps/app.png
- tests/data/usr/share/icons/hicolor/16x16/apps/app3.png
- tests/data/usr/share/icons/hicolor/16x16/apps/steam_123456.png
- tests/data/usr/share/icons/hicolor/20x20/apps/app3.png
- tests/data/usr/share/icons/hicolor/22x22/apps/app1.png
- tests/data/usr/share/icons/hicolor/24x24/apps/app.xpm
- tests/data/usr/share/icons/hicolor/25x25/apps/app.png
- tests/data/usr/share/icons/hicolor/32x32/apps/app1.png
- tests/data/usr/share/icons/hicolor/app4.png
- tests/data/usr/share/icons/hicolor/scalable/apps/app.svg
  tests/data/usr/share/icons/hicolor/index.theme
- tests/data/usr/share/pixmaps/app2.png
- tests/snap-basedir/lomiri-package/x123/no-xmir.png
+ tests/desktop-hook-test.sh.in
  tests/libertine-data/libertine-container/container-name/rootfs/usr/share/applications/nested/test-nested.desktop
  tests/libertine-data/libertine-container/container-name/rootfs/usr/share/applications/test.desktop
  tests/libertine-home/libertine-container/user-data/container-name/.local/share/applications/user-app.desktop
@@ -178,13 +187,35 @@ Files: .gitignore
  tests/mir-mock.h
  tests/socket-tool.c
  tools/CMakeLists.txt
-  ubports.no_test
  utils/CMakeLists.txt
+ tests/applications/xmir.png
+ tests/data/home/test/.local/share/icons/hicolor/32x32/apps/steam_123456.png
+ tests/data/usr/share/icons/Humanity/16x16/apps/gedit.png
+ tests/data/usr/share/icons/app5.png
+ tests/data/usr/share/icons/hicolor/16x16/actions/app.png
+ tests/data/usr/share/icons/hicolor/16x16/apps/app.png
+ tests/data/usr/share/icons/hicolor/16x16/apps/app3.png
+ tests/data/usr/share/icons/hicolor/16x16/apps/steam_123456.png
+ tests/data/usr/share/icons/hicolor/20x20/apps/app3.png
+ tests/data/usr/share/icons/hicolor/22x22/apps/app1.png
+ tests/data/usr/share/icons/hicolor/24x24/apps/app.xpm
+ tests/data/usr/share/icons/hicolor/25x25/apps/app.png
+ tests/data/usr/share/icons/hicolor/32x32/apps/app1.png
+ tests/data/usr/share/icons/hicolor/app4.png
+ tests/data/usr/share/icons/hicolor/scalable/apps/app.svg
+ tests/data/usr/share/pixmaps/app2.png
+ tests/snap-basedir/lomiri-package/x123/no-xmir.png
 Copyright: 2013-2017, Canonical Ltd.
 License: GPL-3
 Comment:
  No explicit license headers. Assuming license and copyright
  holders from other project files (and COPYING file).
+
+Files: liblomiri-app-launch/application-info-desktop.cpp
+ tests/application-info-desktop.cpp
+Copyright: 2016, Canonical Ltd.
+  2022, Guido Berhoerster <guido+gitlab.com@berhoerster.name>
+License: GPL-3
 
 Files: ChangeLog
  docs/conf.py
@@ -196,6 +227,10 @@ Comment:
  No explicit license headers. Assuming license and copyright
  holders from other project files (and COPYING file).
 
+Files: tests/repeat-until-pass.sh
+Copyright: 2021, UBports Foundation
+License: LGPL-3
+
 Files: cmake/FindGObjectIntrospection.cmake
  cmake/UseGObjectIntrospection.cmake
 Copyright: 2010, Pino Toscano, <pino@kde.org>
@@ -203,24 +238,8 @@ License: BSD-3-clause
 
 Files: debian/*
 Copyright: 2013, Ted Gould <ted@ubuntu.com>
-           2020, Mike Gabriel <mike.gabriel@das-netzwerkteam.de
+           2020-2025, Mike Gabriel <mike.gabriel@das-netzwerkteam.de
 License: GPL-3
-
-License: GPL-3
- This program is free software: you can redistribute it and/or modify
- it under the terms of the GNU General Public License as published by
- the Free Software Foundation, version 3 of the License.
- .
- This program is distributed in the hope that it will be useful,
- but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- GNU General Public License for more details.
- .
- You should have received a copy of the GNU General Public License
- along with this program.  If not, see <http://www.gnu.org/licenses/>.
- .
- On Debian systems, the full text of the GNU General Public License
- version 3 can be found in the file /usr/share/common-licenses/GPL-3.
 
 License: BSD-3-clause
  Redistribution and use in source and binary forms, with or without
@@ -245,3 +264,37 @@ License: BSD-3-clause
  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, version 3 of the License.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the full text of the GNU General Public License
+ version 3 can be found in the file /usr/share/common-licenses/GPL-3.
+
+License: LGPL-3
+ This package is free software; you can redistribute it and/or
+ modify it under the terms of the GNU Lesser General Public
+ License as published by the Free Software Foundation; either
+ version 3 of the License, or (at your option) any later version.
+ .
+ This package is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ Lesser General Public License for more details.
+ .
+ You should have received a copy of the GNU Lesser General Public
+ License along with this package; if not, write to the Free Software
+ Foundation, Inc., 31 Milk Street, # 960789, Boston, MA 02196 USA
+ .
+ On Debian systems, the complete text of the GNU Lesser General
+ Public License can be found in `/usr/share/common-licenses/LGPL-3'.
