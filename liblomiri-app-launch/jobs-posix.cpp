@@ -102,12 +102,6 @@ void POSIX::stop()
 namespace manager
 {
 
-// static const char* SYSTEMD_DBUS_ADDRESS{"org.freedesktop.systemd1"};
-// static const char* SYSTEMD_DBUS_IFACE_MANAGER{"org.freedesktop.systemd1.Manager"};
-// static const char* SYSTEMD_DBUS_PATH_MANAGER{"/org/freedesktop/systemd1"};
-// static const char * SYSTEMD_DBUS_IFACE_UNIT{"org.freedesktop.systemd1.Unit"};
-// static const char* SYSTEMD_DBUS_IFACE_SERVICE{"org.freedesktop.systemd1.Service"};
-
 POSIX::POSIX(const std::shared_ptr<Registry::Impl>& registry)
     : Base(registry)
 {
@@ -140,16 +134,13 @@ void POSIX::copyEnv(const std::string& envname, std::list<std::pair<std::string,
     }
 }
 
-void POSIX::copyEnvByPrefix(const std::string& prefix, std::list<std::pair<std::string, std::string>>& env)
+void POSIX::copyAllEnv(std::list<std::pair<std::string, std::string>>& env)
 {
     for (unsigned int i = 0; environ[i] != nullptr; i++)
     {
-        if (g_str_has_prefix(environ[i], prefix.c_str()))
-        {
-            std::string envname = environ[i];
-            envname.erase(envname.find('='));
-            copyEnv(envname, env);
-        }
+        std::string envname = environ[i];
+        envname.erase(envname.find('='));
+        copyEnv(envname, env);
     }
 }
 
@@ -169,7 +160,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
 
     auto reg = getReg();
     return reg->thread.executeOnThread<std::shared_ptr<instance::POSIX>>([&]() -> std::shared_ptr<instance::POSIX> {
-        auto manager = std::dynamic_pointer_cast<manager::POSIX>(reg->jobs());
         std::string appIdStr{appId};
         g_debug("Initializing params for an new instance::POSIX for: %s", appIdStr.c_str());
 
@@ -195,33 +185,14 @@ std::shared_ptr<Application::Instance> POSIX::launch(
         /* Build up our environment */
         auto env = getenv();
 
-        env.emplace_back(std::make_pair("APP_ID", appIdStr));                           /* Application ID */
-        env.emplace_back(std::make_pair("APP_LAUNCHER_PID", std::to_string(getpid()))); /* Who we are, for bugs */
+        env.emplace_back(std::make_pair("APP_ID", appIdStr)); /* Application ID */
 
-        copyEnv("DISPLAY", env);
+        /* Base environment from the shell. */
+        copyAllEnv(env);
 
-        for (const auto& prefix : {"DBUS_", "MIR_", "LOMIRI_APP_LAUNCH_"})
-        {
-            copyEnvByPrefix(prefix, env);
-        }
-
-        /* If we're in deb mode and launching legacy apps, they're gonna need
-         * more context, they really have no other way to get it. */
-        if (g_getenv("SNAP") == nullptr && appId.package.value().empty())
-        {
-            copyEnvByPrefix("QT_", env);
-            copyEnvByPrefix("XDG_", env);
-
-            /* If we're in Lomiri we don't want to pass it's platform, we want
-             * an application platform. */
-            removeEnv("QT_QPA_PLATFORM", env);
-        }
-
-        /* Mir socket if we don't have one in our env */
-        if (findEnv("MIR_SOCKET", env).empty())
-        {
-            env.emplace_back(std::make_pair("MIR_SOCKET", g_get_user_runtime_dir() + std::string{"/mir_socket"}));
-        }
+        /* If we're in Lomiri we don't want to pass it's platform, we want
+         * an application platform. */
+        removeEnv("QT_QPA_PLATFORM", env);
 
         if (!urls.empty())
         {
@@ -252,11 +223,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
             env.emplace_back(std::make_pair("APP_URIS", urlstring));
         }
 
-        if (mode == launchMode::TEST)
-        {
-            env.emplace_back(std::make_pair("QT_LOAD_TESTABILITY", "1"));
-        }
-
         /* ExecStart */
         auto commands = parseExec(env);
         if (commands.empty())
@@ -266,14 +232,7 @@ std::shared_ptr<Application::Instance> POSIX::launch(
             return nullptr;
         }
 
-        /* Working Directory */
-        if (!findEnv("APP_DIR", env).empty())
-        {
-//             g_variant_builder_open(&builder, G_VARIANT_TYPE_TUPLE);
-//             g_variant_builder_add_value(&builder, g_variant_new_string("WorkingDirectory"));
-//             g_variant_builder_open(&builder, G_VARIANT_TYPE_VARIANT);
-//             g_variant_builder_add_value(&builder, g_variant_new_string(findEnv("APP_DIR", env).c_str()));
-        }
+        auto workdir = findEnv("APP_DIR", env);
 
         /* Clean up env before shipping it */
         for (const auto& rmenv :
@@ -282,19 +241,6 @@ std::shared_ptr<Application::Instance> POSIX::launch(
               "LOMIRI_APP_LAUNCH_OOM_HELPER", "LOMIRI_APP_LAUNCH_LEGACY_ROOT"})
         {
             removeEnv(rmenv, env);
-        }
-
-        g_debug("Environment length: %d", envSize(env));
-
-        /* Environment */
-        for (const auto& envvar : env)
-        {
-            if (!envvar.first.empty() && !envvar.second.empty())
-            {
-//                 g_variant_builder_add_value(&builder, g_variant_new_take_string(g_strdup_printf(
-//                                                           "%s=%s", envvar.first.c_str(), envvar.second.c_str())));
-                // g_debug("Setting environment: %s=%s", envvar.first.c_str(), envvar.second.c_str());
-            }
         }
 
         auto retval = std::make_shared<instance::POSIX>(appId, job, instance, urls, reg);
@@ -315,6 +261,7 @@ std::shared_ptr<Application::Instance> POSIX::launch(
 
         g_debug("PREPARING ENVP...");
         std::vector<std::string> envp_str;
+        envp_str.reserve(env.size());
         std::vector<char*> envp;
         for(auto loop = env.begin(); loop != env.end(); ++loop)
         {
@@ -327,20 +274,22 @@ std::shared_ptr<Application::Instance> POSIX::launch(
         }
         envp.push_back(NULL);
 
-        std::cout << "printing members of envp:" << std::endl;
-        for(char* n : envp) {
-            std::cout << n << std::endl;
+        if (!workdir.empty())
+        {
+            g_debug("Working directory: %s", workdir.c_str());
         }
 
         pid_t child_pid = fork();
         if(child_pid == 0) {
-            /* Call the job start function */
-            g_debug("argv[0]: %s", argv[0]);
+            if (!workdir.empty() && chdir(workdir.c_str()) != 0)
+                _exit(127);
             execvpe(argv[0], &argv[0], &envp[0]);
-
-            g_debug("execvpe failed from child.");
-            g_debug("errno: %d", errno);
-            g_debug("errmsg: %s", strerror(errno));
+            _exit(127);
+        }
+        if (child_pid < 0)
+        {
+            g_warning("Unable to fork process: %s", strerror(errno));
+            return nullptr;
         }
         g_debug("child_pid: %d", child_pid);
         launchedpids.emplace_back(child_pid);
@@ -445,22 +394,6 @@ void POSIX::removeEnv(const std::string& value, std::list<std::pair<std::string,
     {
         env.erase(entry);
     }
-}
-
-int POSIX::envSize(std::list<std::pair<std::string, std::string>>& env)
-{
-    int len = std::string{"Environment="}.length();
-
-    for (const auto& entry : env)
-    {
-        len += 3; /* two quotes, one space */
-        len += entry.first.length();
-        len += entry.second.length();
-    }
-
-    len -= 1; /* We account for a space each time but the first doesn't have */
-
-    return len;
 }
 
 std::vector<std::string> POSIX::parseExec(std::list<std::pair<std::string, std::string>>& env)
