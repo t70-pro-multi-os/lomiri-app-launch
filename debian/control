@@ -85,7 +85,6 @@ Depends: libglib2.0-dev,
          liblomiri-app-launch0 (= ${binary:Version}),
          libproperties-cpp-dev,
          ${gir:Depends},
-         ${libmir1client-dev},
          ${misc:Depends},
 Provides: ${gir:Provides},
 Description: library for sending requests to the Lomiri App Launch
