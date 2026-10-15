@@ -31,8 +31,7 @@ override_dh_click:
 
 override_dh_gencontrol:
 ifeq ($(UBUNTU_TOUCH),ON)
-	dh_gencontrol -- '-Vlibmir1client-dev=libmir1client-dev (>= 0.5)' \
-		'-Vlibertine-xmir-tools=libertine-xmir-tools [amd64 armhf arm64 i386]'
+	dh_gencontrol -- '-Vlibertine-xmir-tools=libertine-xmir-tools [amd64 armhf arm64 i386]'
 else
 	dh_gencontrol
 endif

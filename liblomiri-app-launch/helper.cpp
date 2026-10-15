@@ -31,6 +31,10 @@
 
 #include "lomiri-app-launch.h"
 
+#ifdef LAL_USE_MIRCLIENT
+#include <mir_toolkit/mir_prompt_session.h>
+#endif
+
 extern "C" {
 #include "proxy-socket-demangler.h"
 #include <gio/gunixfdlist.h>
