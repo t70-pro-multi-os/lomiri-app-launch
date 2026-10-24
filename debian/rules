@@ -7,6 +7,7 @@ export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 SOURCE_FORMAT = $(shell dpkg-source --print-format . | tr -d "3.0() ")
 DPKG_VENDOR = $(shell dpkg-vendor --query vendor)
 
+# Keep this for future reference
 UBUNTU_TOUCH = OFF
 ifeq ($(DPKG_VENDOR),Ubuntu)
 ifeq ($(SOURCE_FORMAT),native)
@@ -19,7 +20,6 @@ endif
 
 override_dh_auto_configure:
 	dh_auto_configure -- \
-		-DENABLE_MIRCLIENT=$(UBUNTU_TOUCH) \
 		-DENABLE_COVERAGE=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON) \
 		-DENABLE_TESTS=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON)
 
