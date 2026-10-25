@@ -19,7 +19,7 @@ set(ABI_VERSION ${SOVERSION_MAJOR})
 option (ENABLE_TESTS "Build tests" ON)
 option (ENABLE_COVERAGE "Enable coverage reports" ON)
 option (USE_SYSTEMD "Use systemd jobs manager instead of POSIX" ON)
-option (ENABLE_MIRCLIENT "Enable helper session using mirclient" ON)
+option (ENABLE_MIRCLIENT "Enable helper session using mirclient" OFF)
 
 set(AA_EXEC_PATH "/usr/bin/aa-exec" CACHE STRING "Path to aa-exec (AppArmor)")
 
