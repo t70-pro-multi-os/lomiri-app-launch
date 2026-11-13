@@ -781,7 +781,8 @@ std::shared_ptr<Application::Instance> SystemD::launch(
         for (const auto& rmenv :
              {"APP_URIS", "APP_EXEC", "APP_EXEC_POLICY", "APP_LAUNCHER_PID",
               "INSTANCE_ID", "MIR_SERVER_PLATFORM_PATH", "MIR_SERVER_PROMPT_FILE", "MIR_SERVER_HOST_SOCKET",
-              "LOMIRI_APP_LAUNCH_OOM_HELPER", "LOMIRI_APP_LAUNCH_LEGACY_ROOT"})
+              "LOMIRI_APP_LAUNCH_OOM_HELPER", "LOMIRI_APP_LAUNCH_LEGACY_ROOT",
+              "MIR_SERVER_WAYLAND_HOST", "QT_IM_MODULE"})
         {
             removeEnv(rmenv, env);
         }
