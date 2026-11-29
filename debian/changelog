@@ -1,3 +1,12 @@
+lomiri-app-launch (0.2.0+0~20261117041400.106+ubports26.04.1~1.gbp3981d4+t70pro1) resolute; urgency=medium
+
+  * hasPid: a process that left the instance cgroup but is the unit main
+    PID, or a child of it, still belongs to the instance. Chromium and
+    Electron move themselves into app-<name>-<pid>.scope, and Lomiri
+    then showed their windows as "Unknown App".
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 12:10:06 +0900
+
 lomiri-app-launch (0.2.0) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-app-launch. See upstream

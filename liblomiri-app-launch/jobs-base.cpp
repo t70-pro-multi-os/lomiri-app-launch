@@ -20,6 +20,7 @@
 #include <algorithm>
 #include <array>
 #include <cerrno>
+#include <cstdio>
 #include <cstring>
 #include <numeric>
 #include <lomiri/util/GObjectMemory.h>
@@ -712,8 +713,42 @@ bool Base::isRunning()
     return primaryPid() != 0;
 }
 
+/** The parent of @pid, from /proc/<pid>/stat, or 0 when it cannot be read. */
+static pid_t parentPid(pid_t pid)
+{
+    gchar* contents{nullptr};
+    auto path = g_strdup_printf("/proc/%d/stat", pid);
+    pid_t ppid = 0;
+    if (g_file_get_contents(path, &contents, nullptr, nullptr))
+    {
+        /* "pid (comm) state ppid ...": comm may hold spaces and parentheses,
+           so read after the last ')'. */
+        auto close = strrchr(contents, ')');
+        if (close != nullptr)
+        {
+            char state;
+            int parent;
+            if (sscanf(close + 1, " %c %d", &state, &parent) == 2)
+            {
+                ppid = parent;
+            }
+        }
+    }
+    g_free(contents);
+    g_free(path);
+    return ppid;
+}
+
 /** Looks at the PIDs in the instance cgroup and checks to see if @pid
     is in the set.
+
+    A process may also leave the cgroup while it stays the instance's
+    process: Chromium, and so every Electron app, moves its browser process
+    into a scope of its own (app-<name>-<pid>.scope, for xdg-desktop-portal)
+    and takes its children along. The unit's main PID is still that process,
+    and its windows come from it or from its children, so @pid also belongs
+    to the instance when it, or one of its parents, is the main PID or is in
+    the cgroup.
 
     @param pid PID to look for
 */
@@ -721,6 +756,17 @@ bool Base::hasPid(pid_t pid)
 {
     auto vpids = pids();
     bool hasit = std::find(vpids.begin(), vpids.end(), pid) != vpids.end();
+    if (!hasit)
+    {
+        auto mainpid = primaryPid();
+        pid_t p = pid;
+        /* The depth limit only guards against a loop through a recycled PID. */
+        for (int depth = 0; !hasit && p > 1 && depth < 32; depth++)
+        {
+            hasit = p == mainpid || std::find(vpids.begin(), vpids.end(), p) != vpids.end();
+            p = parentPid(p);
+        }
+    }
     g_debug("Checking for PID %d on AppID '%s' result: %s", pid, std::string(appId_).c_str(), hasit ? "YES" : "NO");
     return hasit;
 }
